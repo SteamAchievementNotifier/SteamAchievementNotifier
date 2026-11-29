@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "การถอดรหัสล้มเหลว",
+        radecryptfailuresub: [
+            "ไม่สามารถถอดรหัสคีย์ API ของ RetroAchievements ที่จัดเก็บไว้ในดิสก์ได้ ซึ่งขณะนี้ถูกลบออกจากการตั้งค่าแล้ว",
+            `โปรดป้อนคีย์ API ของ RetroAchievements อีกครั้งที่ <span class="hl">การตั้งค่า</span> > <span class="hl">RetroAchievements</span> > <span class="hl">คีย์ API</span>`
+        ],
         betaunsupported: "เบต้าไม่รองรับ",
         betaunsupportedsub: [
             "มีการปล่อยเวอร์ชันใหม่ของ Steam Achievement Notifier!",

@@ -170,6 +170,8 @@ export const executeaction = async (lastaction: LogAction): Promise<[string | nu
                 const config = sanconfig.get()
                 
                 racached = await cacheradata(gameid,config.get("rauser"),config.get("rakey"),config.get("nowtracking"),mode as "hard" | "soft")
+                if (!racached.length) throw new Error(`Unable to load RetroAchievements data for GameID ${gameid} - check RA username/API key under Settings > RetroAchievements`)
+                
                 sanhelper.devmode && console.log(racached)
                 nowtrackingshown = true
  
@@ -213,7 +215,7 @@ export const executeaction = async (lastaction: LogAction): Promise<[string | nu
                 return ["CONSOLE",[key,`[RA]: ${!emu ? "No emulator actions detected" : `"${emu || key}" is idle${gameid ? ` for GameID ${gameid}` : ""}`}`]]
         }
     } catch (err) {
-        return ["ERROR",[null,(err as Error).message]]
+        return ["ERROR",[key,`[RA]: ${(err as Error).message}`]]
     }
 }
  
@@ -338,7 +340,7 @@ export const testraunlock = (achid: number) => {
         const file = logmap.get(emu)
         if (!file) throw new Error(`"${emu}" not found in logmap`)
             
-        const line = `Achievement ${achid} awarded\n`
+        const line = `Awarding achievement ${achid}:\n`
         fs.appendFileSync(file,line)
     } catch (err) {
         log.write("WARN",`[RA]: ${(err as Error).message}`)

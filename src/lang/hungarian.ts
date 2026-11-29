@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Visszafejtési hiba",
+        radecryptfailuresub: [
+            "Nem sikerült visszafejteni a lemezen tárolt RetroAchievements API-kulcsot, amelyet most eltávolítottunk a konfigurációból",
+            `Kérjük, adja meg újra a RetroAchievements API-kulcsot a <span class="hl">Beállítások</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-kulcs</span> menüpontban`
+        ],
         betaunsupported: "Nem támogatott Beta",
         betaunsupportedsub: [
             "Új verzió jelent meg a Steam Achievement Notifierből!",

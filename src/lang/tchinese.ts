@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "解密失敗",
+        radecryptfailuresub: [
+            "無法解密儲存在磁碟上的 RetroAchievements API 金鑰，該金鑰現已從設定中清除",
+            `請前往 <span class="hl">設定</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API 金鑰</span> 重新輸入您的 RetroAchievements API 金鑰`
+        ],
         betaunsupported: "不支援的Beta版",
         betaunsupportedsub: [
             "Steam Achievement Notifier已發布新版本！",

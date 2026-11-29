@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "復号化に失敗しました",
+        radecryptfailuresub: [
+            "ディスクに保存されていたRetroAchievementsのAPIキーを復号化できませんでした。このキーは設定から削除されました",
+            ` <span class="hl">設定</span> > <span class="hl">RetroAchievements</span> > <span class="hl">APIキー</span> からRetroAchievementsのAPIキーを再入力してください`
+        ],
         betaunsupported: "サポートされていないBeta版",
         betaunsupportedsub: [
             "Steam Achievement Notifierの新しいバージョンがリリースされました！",

@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Eroare la decriptare",
+        radecryptfailuresub: [
+            "Nu s-a putut decripta cheia API RetroAchievements stocată pe disc, care a fost acum eliminată din configurație",
+            `Vă rugăm să reintroduceți cheia API RetroAchievements în <span class="hl">Setări</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Cheie API</span>`
+        ],
         betaunsupported: "Beta neregăsită",
         betaunsupportedsub: [
             "A fost lansată o nouă versiune a Steam Achievement Notifier!",

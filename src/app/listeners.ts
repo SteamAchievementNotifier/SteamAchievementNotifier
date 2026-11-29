@@ -1767,9 +1767,15 @@ export const listeners = {
         const decryptrakey = async (key: string): Promise<string | Error> => {
             try {
                 const { safeStorage } = await import("electron")
-                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : sanconfig.get().store.rakey                
+                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : sanconfig.get().store.rakey
             } catch (err) {
-                return err as Error
+                sanconfig.get().set("rakey","")
+                
+                win.show()
+                win.focus()
+                win.webContents.send("rakeydecryptfailure")
+                
+                return new Error(`Unable to decrypt RA API key: ${(err as Error).message}`)
             }
         }
 

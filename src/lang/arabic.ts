@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "فشل فك التشفير",
+        radecryptfailuresub: [
+            "تعذّر فك تشفير مفتاح API الخاص بـ RetroAchievements المخزّن على القرص، وقد تمت إزالته الآن من الإعدادات",
+            `يرجى إعادة إدخال مفتاح API الخاص بـ RetroAchievements ضمن <span class="hl">الإعدادات</span> > <span class="hl">RetroAchievements</span> > <span class="hl">مفتاح API</span>`
+        ],
         betaunsupported: "نسخة تجريبية غير مدعومة",
         betaunsupportedsub: [
             "تم إصدار نسخة جديدة من Steam Achievement Notifier!",

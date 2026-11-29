@@ -342,14 +342,48 @@ export const sanhelper = {
                 return fs.writeFileSync(shortcutpath,sanhelper.linuxshortcut)
             }
 
-            return shell.writeShortcutLink(shortcutpath,{
+            return shell.writeShortcutLink(shortcutpath,"create",{
                 target: process.execPath,
                 icon: sanhelper.icon,
+                iconIndex: 0,
                 cwd: path.join(process.execPath,"..")
             })
         }
 
         return fs.rmSync(shortcutpath)
+    },
+    repairshortcut: (): { repaired: boolean, err?: string } => {
+        if (sanhelper.devmode || (process.platform === "linux" && !process.env.APPIMAGE)) return { repaired: false, err: "Unable to repair desktop shortcut in devmode" }
+
+        const shortcutdir = sanhelper.desktopshortcutpath(process.platform)
+        if (!shortcutdir) return { repaired: false }
+
+        const shortcutpath = path.join(shortcutdir,`Steam Achievement Notifier (V${sanhelper.version}).${process.platform === "linux" ? "desktop" : "lnk"}`)
+        if (!fs.existsSync(shortcutpath)) return { repaired: false }
+
+        try {
+            if (process.platform === "linux") {
+                if (fs.readFileSync(shortcutpath).toString() === sanhelper.linuxshortcut) return { repaired: false }
+                
+                fs.writeFileSync(shortcutpath,sanhelper.linuxshortcut)
+                return { repaired: true }
+            }
+
+            const shortcut = shell.readShortcutLink(shortcutpath)
+            const { icon } = sanhelper
+            const cwd = path.join(process.execPath,"..")
+
+            if (shortcut.icon === icon && shortcut.iconIndex === 0 && shortcut.target === process.execPath && shortcut.cwd === cwd) return { repaired: false }
+
+            return { repaired: shell.writeShortcutLink(shortcutpath,"update",{
+                target: process.execPath,
+                cwd,
+                icon,
+                iconIndex: 0
+            }) }
+        } catch (err) {
+            return { repaired: false, err: (err as Error).message }
+        }
     },
     desktopshortcutpath: (platform: string) => {
         if (platform !== "win32" && platform !== "linux") return ""

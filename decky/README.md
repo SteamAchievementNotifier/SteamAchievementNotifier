@@ -6,10 +6,11 @@ Runs Steam Achievement Notifier (SAN) in Steam Deck/SteamOS **Game Mode**.
 
 Game Mode runs under the gamescope compositor, which only displays the focused game and Steam's own overlay. Ordinary "always on top" windows are never shown.
 
-gamescope does, however, composite any X11 window with the `GAMESCOPE_EXTERNAL_OVERLAY` atom set on top of the game (this is how `mangoapp`/the performance overlay works). When SAN detects a gamescope session (`--gamescope`, `$GAMESCOPE_WAYLAND_DISPLAY` or `XDG_CURRENT_DESKTOP=gamescope`), it:
+gamescope does, however, composite X11 windows with the `STEAM_OVERLAY` atom set on top of the game, as one of Steam's own overlay layers. When SAN detects a gamescope session (`--gamescope`, `$GAMESCOPE_WAYLAND_DISPLAY` or `XDG_CURRENT_DESKTOP=gamescope`), it:
 
-- Renders the notification, "Now Tracking" and error notification windows offscreen, and draws their frames in a single fullscreen overlay window at each notification's position (`src/app/gamescope.ts`). gamescope always draws an external overlay from the top-left of the screen, and only one at a time, so marking the notification windows directly would ignore the user's position setting
-- Sets `GAMESCOPE_EXTERNAL_OVERLAY` on that overlay window via `xprop`, falling back to `libX11` through Python `ctypes`
+- Renders the notification, "Now Tracking" and error notification windows offscreen, and draws their frames in a single overlay window covering the screen, at each notification's position (`src/app/gamescope.ts`). gamescope only draws one window per overlay layer at a time, so marking each notification window directly would only ever show one of them
+- Sets `STEAM_OVERLAY` on that overlay window via `xprop`, falling back to `libX11` through Python `ctypes`. The window is kept 1px narrower than the screen: gamescope treats a full-width `STEAM_OVERLAY` window as Steam's interactive overlay (the Steam menu/QAM), and draws narrower ones in Steam's notification layer
+- Uses Steam's notification layer rather than the "external overlay" layer (`GAMESCOPE_EXTERNAL_OVERLAY`) used by `mangoapp`, so notifications are shown alongside Steam's Performance Overlay. gamescope only draws one external overlay at a time and prefers `mangoapp`'s, so SAN can't share that layer
 - Keeps the main window hidden, so it doesn't steal focus from the game
 - Skips the "Release Game" dialog
 
@@ -31,7 +32,7 @@ When launched by the plugin, SAN also writes its PID there and listens for `SIGU
 
 ## Known limitations
 
-- **Notifications are not visible while Steam's Performance Overlay (MangoHud) is enabled.** gamescope only composites one external overlay window at a time, and prefers `mangoapp`'s (tagged via `GAMESCOPE_MANGOAPP_MSG_TYPE`) over any untagged window, so SAN's overlay is never drawn while it's active. Notification sounds still play.
+- **A SAN notification and one of Steam's own toasts can't be shown at the same moment.** gamescope draws one window in Steam's notification layer at a time, so if both appear together (e.g. Steam's own achievement toast), one may be hidden until the other finishes.
 
 ## Quick test without the plugin
 
@@ -43,7 +44,7 @@ DISPLAY=:0 ~/Applications/SteamAchievementNotifier_V2.0.0.AppImage --ozone-platf
 DISPLAY=:0 ~/Applications/SteamAchievementNotifier_V2.0.0.AppImage --ozone-platform=x11 --gamescope --testnotify
 ```
 
-If the test notification doesn't appear, try `DISPLAY=:1`, and check `~/.local/share/Steam Achievement Notifier (V2.0)/logs` for `GAMESCOPE_EXTERNAL_OVERLAY` warnings.
+If the test notification doesn't appear, try `DISPLAY=:1`, and check `~/.local/share/Steam Achievement Notifier (V2.0)/logs` for `STEAM_OVERLAY` warnings.
 
 ## Build & install
 

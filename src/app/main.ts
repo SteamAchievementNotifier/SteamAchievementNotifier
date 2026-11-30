@@ -24,7 +24,7 @@ export const main = async (starttime: string) => {
             const { steampath } = sanhelper // Check Steam is installed
             if (!steampath) throw new Error(`Steam installation path not found. Please install Steam before running Steam Achievement Notifier.`)
             log.write("INFO",`Steam installation path: ${steampath}`)
-            gamescope.active && log.write("INFO",`gamescope session detected - notifications will be displayed as gamescope external overlays`)
+            gamescope.active && log.write("INFO",`gamescope session detected - notifications will be displayed in Steam's overlay notification layer`)
         } catch (err) {
             if (err instanceof Error && err.message) throw err
             throw new Error(`Unable to start Steam Achievement Notifier: ${err}`)

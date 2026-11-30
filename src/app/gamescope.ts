@@ -17,10 +17,14 @@ const counted: Record<"steam" | "ra",Set<string>> = { steam: new Set(), ra: new 
 let testsignal = false // Whether `SIGUSR2` triggers a test notification (see `gamescope.listentestsignal()`)
 
 // Steam Deck/SteamOS "Game Mode" runs under the gamescope compositor, which only composites the focused game + Steam's own overlay layers.
-// X11 windows with the `GAMESCOPE_EXTERNAL_OVERLAY` atom set are composited on top of the game instead (the same mechanism used by `mangoapp`).
+// X11 windows with the `STEAM_OVERLAY` atom set are composited on top of the game as one of Steam's overlay layers:
+// - A window spanning the full screen width is treated as Steam's interactive overlay (the Steam menu/QAM), so the host is kept 1px narrower than the screen (see `gethost()`)
+// - Narrower windows are drawn in Steam's notification layer, which is composited independently of the "external overlay" layer (`GAMESCOPE_EXTERNAL_OVERLAY`)
+//   used by `mangoapp` (Steam's Performance Overlay). Using the external overlay layer instead would hide notifications while the Performance Overlay is shown,
+//   as gamescope only draws one external overlay at a time, and always prefers `mangoapp`'s
 // The atom is set via `xprop` if available, otherwise via `libX11` using Python's `ctypes` (both ship with SteamOS).
 
-const atom = "GAMESCOPE_EXTERNAL_OVERLAY"
+const atom = "STEAM_OVERLAY"
 
 const pyscript = `
 import ctypes, sys
@@ -41,8 +45,8 @@ x.XSync(d, 0)
 x.XCloseDisplay(d)
 `
 
-// gamescope always draws an external overlay window from the top-left of the screen (ignoring the window's position), and only one at a time.
-// So under gamescope, notification windows are rendered offscreen, and each frame is drawn by a single fullscreen overlay window ("host") at the notification's position.
+// gamescope only draws one window in each overlay layer at a time, so under gamescope, notification windows are rendered offscreen,
+// and each frame is drawn by a single overlay window ("host") covering the screen, at the notification's position.
 // Frames are sent as raw BGRA bitmaps (premultiplied alpha), converted to RGBA for `ImageData` here, to avoid PNG encoding every frame
 const hosthtml = `<!DOCTYPE html>
 <html>
@@ -105,6 +109,7 @@ const gethost = (): BrowserWindow => {
 
     host = new BrowserWindow({
         ...bounds,
+        width: bounds.width - 1, // gamescope treats a `STEAM_OVERLAY` window spanning the full screen width as Steam's interactive overlay, which would replace the Steam menu
         title: "Steam Achievement Notifier: gamescope overlay",
         frame: false,
         transparent: true,

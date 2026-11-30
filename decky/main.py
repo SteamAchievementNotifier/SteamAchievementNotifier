@@ -11,7 +11,7 @@ import time
 import decky
 
 # Launches the Steam Achievement Notifier AppImage inside the Game Mode (gamescope) session.
-# SAN itself detects gamescope and marks its notification windows with `GAMESCOPE_EXTERNAL_OVERLAY`, so they are composited above the running game.
+# SAN itself detects gamescope and draws its notifications in a window marked with `STEAM_OVERLAY` (Steam's notification layer), so they are composited above the running game.
 
 SETTINGS_PATH = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "settings.json")
 LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san.log")

@@ -235,13 +235,15 @@ export const gamescope = {
     // Lets the Decky plugin trigger a test notification by signalling this process, which is much faster than launching a second instance with `--testnotify`
     // Only enabled when launched by the plugin, and advertised in the status file, as an unhandled `SIGUSR2` would terminate the process (`SIGUSR1` is reserved by Node's inspector)
     listentestsignal: (trigger: () => void) => {
-        if (process.platform !== "linux" || !process.env.SAN_STATUS_FILE) return
+        if (!gamescope.active || !process.env.SAN_STATUS_FILE) return
 
         process.on("SIGUSR2",trigger)
         testsignal = true
         gamescope.writestatus()
     },
     updatestatus: ({ appid, gamename, achievements, ra }: StatsObj) => {
+        if (!gamescope.active) return
+
         const src = ra ? "ra" : "steam"
 
         counted[src].clear()
@@ -257,6 +259,8 @@ export const gamescope = {
     },
     // "stats" events are only sent when a game starts/stops being tracked, so increment the unlocked count on each achievement notification
     addunlock: ({ istestnotification, type, ra, apiname }: Notify) => {
+        if (!gamescope.active) return
+
         const src = ra ? "ra" : "steam"
         const status = tracking[src]
         if (!status || istestnotification || type === "plat" || type === "set" || counted[src].has(apiname)) return

@@ -56,4 +56,4 @@ pnpm build
 
 Copy `plugin.json`, `package.json`, `main.py` and `dist/` into `~/homebrew/plugins/SteamAchievementNotifier/` (requires `sudo`), then restart Decky - or zip that folder and use **Decky Settings > Developer > Install Plugin from ZIP**.
 
-Plugin logs: `~/homebrew/logs/SteamAchievementNotifier/` (SAN's console output is written to `san-output.log` there, and moved to `san-output.old.log` once it passes 2 MB). SAN's own log is in `~/.local/share/Steam Achievement Notifier (V2.0)/logs`.
+Plugin logs: `~/homebrew/logs/SteamAchievementNotifier/` (the plugin writes SAN's console output to `san-decky-plugin.log` there, and moves it to `san-decky-plugin.old.log` once it passes 2 MB). SAN's own log is in `~/.local/share/Steam Achievement Notifier (V2.0)/logs`.

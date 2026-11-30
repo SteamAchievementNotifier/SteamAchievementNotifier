@@ -27,7 +27,7 @@ When launched by the plugin, SAN also writes its PID there and listens for `SIGU
 ## Requirements
 
 - A SAN AppImage built from a version containing `src/app/gamescope.ts` (`npm run linux`, on Linux)
-- The AppImage placed in `~/Applications` (or `~/AppImages`, `~/Downloads`, `~/Desktop`, `~`). The most recently modified matching `SteamAchievementNotifier*.AppImage` is used, unless a specific one is chosen via **Settings > Choose AppImage...** in the panel. AppImages on an SD card or USB drive may not be executable - keep it on internal storage
+- The AppImage chosen in the panel via **Settings > Choose AppImage...** (e.g. placed in `~/Applications`). The plugin doesn't search for AppImages, so SAN can't be started until one is chosen. AppImages on an SD card or USB drive may not be executable - keep it on internal storage
 - SAN configured beforehand in Desktop Mode (the settings window isn't accessible in Game Mode). The "OS" notification preset is not supported in Game Mode - use any other preset
 
 ## Known limitations

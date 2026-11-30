@@ -3,7 +3,6 @@ import functools
 import json
 import os
 import re
-import pwd
 import signal
 import subprocess
 import time
@@ -18,7 +17,6 @@ LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san.log")
 # SAN writes the currently tracked game here (see `gamescope.writestatus()` in `src/app/gamescope.ts`)
 STATUS_PATH = os.path.join(decky.DECKY_PLUGIN_RUNTIME_DIR, "status.json")
 DEFAULT_SETTINGS = {"appimage": "", "autostart": True}
-SEARCH_SUBDIRS = ("Applications", "AppImages", "Downloads", "Desktop", "")
 
 SESSION_POLL = 3  # Seconds between checks for Game Mode starting/ending
 AUTOSTART_DELAY = 5  # Seconds to wait after Steam appears in Game Mode, so it can finish initialising
@@ -134,63 +132,32 @@ class Plugin:
 
     # ---- AppImage ----
 
-    def _search_dirs(self) -> list[str]:
-        # `DECKY_USER_HOME` alone isn't always the deck user's home (e.g. depending on how the plugin was installed), so check every likely candidate
-        homes = [decky.DECKY_USER_HOME, os.environ.get("HOME"), os.path.expanduser("~"), "/home/deck"]
-        try:
-            homes.append(pwd.getpwnam(decky.DECKY_USER).pw_dir)
-        except (KeyError, AttributeError):
-            pass
-
-        dirs = []
-        for home in filter(None, homes):
-            for sub in SEARCH_SUBDIRS:
-                d = os.path.normpath(os.path.join(home, sub))
-                d not in dirs and dirs.append(d)
-        return dirs
-
     @staticmethod
     def _is_san_appimage(name: str) -> bool:
         # Matches "SteamAchievementNotifier_V2.0.0.AppImage", "Steam Achievement Notifier (1).appimage" etc.
         normalised = name.lower().replace(" ", "").replace("_", "").replace("-", "")
         return normalised.endswith(".appimage") and "achievementnotifier" in normalised
 
-    @staticmethod
-    def _mtime(path: str) -> float:
-        # The file may be deleted between listing its folder and checking it
-        try:
-            return os.path.getmtime(path)
-        except OSError:
-            return 0
+    def _missing_appimage_message(self) -> str:
+        configured = self.settings.get("appimage")
+        if configured:
+            return f"{os.path.basename(configured)} no longer exists. Choose the AppImage again in Settings"
+        return "No AppImage chosen. Choose one in Settings"
 
     def _find_appimage(self) -> str | None:
+        # Only the AppImage chosen in the panel is used - there's no automatic search
         configured = self.settings.get("appimage")
-        if configured and os.path.isfile(configured):
-            return configured
-
-        matches, errors = [], []
-        for d in self._search_dirs():
-            try:
-                matches += [os.path.join(d, n) for n in os.listdir(d) if self._is_san_appimage(n) and os.path.isfile(os.path.join(d, n))]
-            except FileNotFoundError:
-                continue
-            except OSError as err:
-                errors.append(f"{d}: {err}")
-
-        # Prefer the most recently modified AppImage (usually the newest version)
-        found = max(matches, key=self._mtime) if matches else None
+        found = configured if configured and os.path.isfile(configured) else None
 
         # `get_status` is polled by the frontend, so only log when the result changes
         if found != self.last_found:
             self.last_found = found
             if found:
                 decky.logger.info(f"Using AppImage: {found}")
-            else:
-                decky.logger.warning(f"No SAN AppImage found (uid {os.getuid()}). Searched: {self._search_dirs()}")
-            if configured:
+            elif configured:
                 decky.logger.warning(f"Chosen AppImage no longer exists: {configured}")
-            for err in errors:
-                decky.logger.warning(f"Unable to read {err}")
+            else:
+                decky.logger.info("No AppImage chosen yet")
 
         return found
 
@@ -385,7 +352,6 @@ class Plugin:
             "autostart": self.settings.get("autostart", True),
             "log": LOG_PATH,
             "home": decky.DECKY_USER_HOME,
-            "searched": self._search_dirs(),
         }
 
     async def set_autostart(self, value: bool) -> bool:
@@ -396,15 +362,17 @@ class Plugin:
     @_safe
     async def set_appimage(self, path: str) -> dict:
         path = path.strip()
-        if path and not os.path.isfile(path):
+        if not path:
+            return {"ok": False, "message": "No file chosen"}
+        if not os.path.isfile(path):
             return {"ok": False, "message": f"File not found: {path}"}
-        if path and not self._is_san_appimage(os.path.basename(path)):
+        if not self._is_san_appimage(os.path.basename(path)):
             return {"ok": False, "message": f"{os.path.basename(path)} doesn't look like a Steam Achievement Notifier AppImage"}
 
         self.settings["appimage"] = path
         self._save_settings()
 
-        message = f"Using {os.path.basename(path)}" if path else "Using the newest AppImage found"
+        message = f"Using {os.path.basename(path)}"
         if self._own_running() or self._gamescope_sans():
             message += " - restart SAN to apply"
         return {"ok": True, "message": message}
@@ -421,7 +389,7 @@ class Plugin:
         steamenv = self._gamemode_steam()
         appimage = self._find_appimage()
         if not appimage:
-            return {"ok": False, "message": "SteamAchievementNotifier AppImage not found"}
+            return {"ok": False, "message": self._missing_appimage_message()}
 
         # Clear any stale status left over from a previous run
         os.makedirs(os.path.dirname(STATUS_PATH), exist_ok=True)
@@ -459,7 +427,7 @@ class Plugin:
         # Must be the same AppImage as the running instance - a different SAN version has its own single instance lock, so it would start a second copy instead of forwarding `--testnotify`
         appimage = (self.launched_appimage if self._own_running() else None) or (sans[0]["appimage"] if sans else None) or self._find_appimage()
         if not appimage:
-            return {"ok": False, "message": "SteamAchievementNotifier AppImage not found"}
+            return {"ok": False, "message": self._missing_appimage_message()}
         self._launch(appimage, self._gamemode_steam(), ["--testnotify"])
         return {"ok": True, "message": "Sent"}
 

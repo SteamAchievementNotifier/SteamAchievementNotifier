@@ -10,13 +10,12 @@ type Status = {
     gamemode: boolean,
     appimage: string | null,
     configured: string,
-    configured_missing: boolean, // The chosen AppImage no longer exists, so the newest one found is used instead
+    configured_missing: boolean, // The chosen AppImage no longer exists
     version: string | null,
     tracking: Tracking | null,
     autostart: boolean,
     log: string,
-    home: string,
-    searched: string[]
+    home: string
 }
 type Result = { ok: boolean, message: string }
 
@@ -49,12 +48,6 @@ const chooseAppimage = async (status: Status): Promise<Result> => {
     if (!path) return { ok: true, message: "Cancelled" }
 
     const result = await setAppimage(path)
-    result.ok && toast(result.message)
-    return result
-}
-
-const resetAppimage = async (): Promise<Result> => {
-    const result = await setAppimage("")
     result.ok && toast(result.message)
     return result
 }
@@ -94,7 +87,7 @@ const StatusRow = ({ status }: { status: Status }) => (
             {status.version && <span style={{ color: colors.muted }}>v{status.version}</span>}
         </Field>
         <div style={{ ...styles.small, marginTop: "-6px", paddingBottom: "8px" }}>
-            {status.appimage ? tidyPath(status.appimage) : `AppImage not found. Searched: ${status.searched.map(tidyPath).join(", ")}`}
+            {status.appimage ? tidyPath(status.appimage) : status.configured_missing ? `${tidyPath(status.configured)} no longer exists - choose it again in Settings` : "No AppImage chosen - choose one in Settings"}
             {!status.running && !status.gamemode && <div>Waiting for Steam to start in Game Mode...</div>}
             {status.external && <div>Started outside the plugin - stop and start it here to see the tracked game</div>}
         </div>
@@ -218,19 +211,12 @@ const Content = () => {
                     <ButtonItem
                         layout="below"
                         disabled={busy}
-                        description={!status.configured ? "Using the newest AppImage found" : status.configured_missing ? `${tidyPath(status.configured)} no longer exists - using the newest AppImage found` : tidyPath(status.configured)}
+                        description={!status.configured ? "No AppImage chosen" : status.configured_missing ? `${tidyPath(status.configured)} no longer exists` : tidyPath(status.configured)}
                         onClick={() => run(() => chooseAppimage(status))}
                     >
                         Choose AppImage...
                     </ButtonItem>
                 </PanelSectionRow>
-                {status.configured && (
-                    <PanelSectionRow>
-                        <ButtonItem layout="below" disabled={busy} onClick={() => run(resetAppimage)}>
-                            Use Newest AppImage
-                        </ButtonItem>
-                    </PanelSectionRow>
-                )}
             </PanelSection>
         </>
     )

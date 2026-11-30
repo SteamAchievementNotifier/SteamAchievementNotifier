@@ -49,6 +49,12 @@ export const listeners = {
             log.write("EXIT",reason || `No exit reason provided.`)
             app.exit()
         })
+
+        // Electron handles these by closing every window, but the main window's "close" event is cancelled (to hide to the tray instead), which aborts the quit
+        // So exit the same way as the tray's "Exit" option - e.g. when stopped by the Decky plugin, systemd, or Ctrl+C in a terminal
+        for (const signal of ["SIGTERM","SIGINT"] as const) {
+            process.once(signal,() => ipcMain.emit("exit",null,`${signal} received`))
+        }
     },
     set: (win: BrowserWindow): void => {
         listeners.setexit()

@@ -71,8 +71,7 @@ const styles: Record<string, CSSProperties> = {
     small: { fontSize: "12px", color: colors.muted, lineHeight: "16px", wordBreak: "break-all" },
     status: { display: "flex", alignItems: "center", gap: "8px", fontWeight: "bold" },
     dot: { width: "10px", height: "10px", borderRadius: "50%", flexShrink: 0 },
-    art: { width: "100%", aspectRatio: "460 / 215", objectFit: "cover", borderRadius: "4px", display: "block" },
-    gamename: { fontSize: "16px", fontWeight: "bold", margin: "8px 0 2px", lineHeight: "20px" },
+    gamename: { fontSize: "16px", fontWeight: "bold", margin: "0 0 2px", lineHeight: "20px" },
     track: { height: "6px", borderRadius: "3px", background: colors.track, overflow: "hidden", margin: "6px 0 4px" },
     progress: { height: "100%", background: colors.bar, transition: "width 0.3s ease" },
     progressinfo: { display: "flex", justifyContent: "space-between", fontSize: "12px", color: colors.muted }
@@ -102,35 +101,6 @@ const StatusRow = ({ status }: { status: Status }) => (
     </PanelSectionRow>
 )
 
-// Steam's library art is preferred (already cached locally, and works for newer games/non-Steam shortcuts), falling back to the store CDNs
-const artSources = (appid: number): string[] => {
-    const sources: string[] = []
-
-    try {
-        const { appStore } = window as any
-        const overview = appStore?.GetAppOverviewByAppID(appid)
-        const landscape = overview && appStore.GetLandscapeImageURLForApp?.(overview)
-        landscape && sources.push(landscape)
-    } catch (err) {
-        console.warn(`[SAN] Unable to get library art for AppID ${appid}:`, err)
-    }
-
-    sources.push(
-        `https://shared.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`,
-        `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`
-    )
-
-    return sources
-}
-
-const GameArt = ({ appid }: { appid: number }) => {
-    const [sources] = useState(() => artSources(appid))
-    const [index, setIndex] = useState(0)
-    if (index >= sources.length) return null
-
-    return <img src={sources[index]} style={styles.art} onError={() => setIndex(index + 1)} />
-}
-
 const TrackingCard = ({ tracking, external }: { tracking: Tracking | null, external: boolean }) => {
     if (external) return <div style={styles.small}>Game tracking info is only available when SAN is started from this panel</div>
     if (!tracking) return <div style={styles.small}>Waiting for a game to launch...</div>
@@ -140,7 +110,6 @@ const TrackingCard = ({ tracking, external }: { tracking: Tracking | null, exter
 
     return (
         <div>
-            {!ra && <GameArt key={appid} appid={appid} />}
             <div style={styles.gamename}>{gamename || `AppID ${appid}`}</div>
             {ra && <div style={styles.small}>RetroAchievements</div>}
             {total ? (

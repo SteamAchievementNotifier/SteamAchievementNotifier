@@ -1,6 +1,6 @@
 import { ButtonItem, PanelSection, PanelSectionRow, ToggleField, Field, staticClasses } from "@decky/ui"
 import { callable, definePlugin, openFilePicker, toaster } from "@decky/api"
-import { CSSProperties, useEffect, useState } from "react"
+import { CSSProperties, useEffect, useRef, useState } from "react"
 import { FaTrophy } from "react-icons/fa"
 
 type Tracking = { appid: number, gamename: string | null, ra: boolean, unlocked: number, total: number }
@@ -10,6 +10,7 @@ type Status = {
     gamemode: boolean,
     appimage: string | null,
     configured: string,
+    configured_missing: boolean, // The chosen AppImage no longer exists, so the newest one found is used instead
     version: string | null,
     tracking: Tracking | null,
     autostart: boolean,
@@ -162,19 +163,32 @@ const TrackingCard = ({ tracking, external }: { tracking: Tracking | null, exter
 const Content = () => {
     const [status, setStatus] = useState<Status | null>(null)
     const [busy, setBusy] = useState(false)
+    const latest = useRef(0) // Only the newest request's response is applied, so a slow response can't overwrite a newer status
 
     const refresh = async () => {
+        const request = ++latest.current
         try {
-            setStatus(await getStatus())
+            const result = await getStatus()
+            request === latest.current && setStatus(result)
         } catch (err) {
             console.error("[SAN] Unable to get status:", err)
         }
     }
 
     useEffect(() => {
-        refresh()
-        const timer = setInterval(refresh, 2000)
-        return () => clearInterval(timer)
+        // Polls with a delay after each response (rather than a fixed interval), so slow responses never pile up
+        let timer: ReturnType<typeof setTimeout> | undefined
+        let active = true
+        const poll = async () => {
+            await refresh()
+            if (active) timer = setTimeout(poll, 2000)
+        }
+
+        poll()
+        return () => {
+            active = false
+            clearTimeout(timer)
+        }
     }, [])
 
     const run = async (fn: () => Promise<Result>) => {
@@ -235,7 +249,7 @@ const Content = () => {
                     <ButtonItem
                         layout="below"
                         disabled={busy}
-                        description={status.configured ? tidyPath(status.configured) : "Using the newest AppImage found"}
+                        description={!status.configured ? "Using the newest AppImage found" : status.configured_missing ? `${tidyPath(status.configured)} no longer exists - using the newest AppImage found` : tidyPath(status.configured)}
                         onClick={() => run(() => chooseAppimage(status))}
                     >
                         Choose AppImage...

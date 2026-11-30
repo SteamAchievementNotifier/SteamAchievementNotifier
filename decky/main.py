@@ -116,6 +116,7 @@ class Plugin:
     session_pid: int | None = None  # PID of the Game Mode Steam process the current session was detected from
     session_seen: float = 0
     pending_autostart: bool = False
+    steam_cache: tuple[int, dict] | None = None
 
     # ---- Settings ----
 
@@ -196,6 +197,16 @@ class Plugin:
     # ---- Processes ----
 
     def _steam(self) -> tuple[int, dict] | None:
+        # Polled every few seconds, so the last Steam process found is reused while it's still running, instead of scanning every process again
+        # (a process's environment can't change after it starts, so the cached copy stays accurate)
+        if self.steam_cache:
+            try:
+                if _read_proc(str(self.steam_cache[0]), "comm").strip() == b"steam":
+                    return self.steam_cache
+            except (FileNotFoundError, PermissionError, ProcessLookupError):
+                pass
+            self.steam_cache = None
+
         # Lowest matching PID, so the same Steam process is picked on every scan
         for pid in _user_pids():
             try:
@@ -206,10 +217,11 @@ class Plugin:
                 continue
 
             if "DISPLAY" in env:
-                return int(pid), env
+                self.steam_cache = (int(pid), env)
+                return self.steam_cache
         return None
 
-    def _san_processes(self) -> list[dict]:
+    def _san_processes(self, status: dict | None = None) -> list[dict]:
         # Finds running SAN instances, including ones the plugin didn't start (e.g. launched over SSH, or still running after Decky restarted)
         # SAN is identified by its command line, as Chromium overwrites its processes' environment when it rewrites their titles, so `APPIMAGE` etc. can't be read
         # - SAN's main process runs from the mounted AppImage (`/tmp/.mount_<id>/steamachievementnotifier...`). Electron's helper processes have `--type=`, and `--testnotify` forwarders exit immediately
@@ -236,7 +248,7 @@ class Plugin:
                 mains.append((int(pid), args))
 
         # SAN only writes its PID to the status file when launched by this plugin
-        status_pid = self._read_status().get("pid")
+        status_pid = (status if status is not None else self._read_status()).get("pid")
 
         return [{
             "pid": pid,
@@ -247,8 +259,8 @@ class Plugin:
             "managed": pid == status_pid,
         } for pid, args in mains]
 
-    def _gamescope_sans(self) -> list[dict]:
-        return [p for p in self._san_processes() if p["gamescope"]]
+    def _gamescope_sans(self, status: dict | None = None) -> list[dict]:
+        return [p for p in self._san_processes(status) if p["gamescope"]]
 
     def _own_running(self) -> bool:
         return self.proc is not None and self.proc.poll() is None
@@ -348,7 +360,8 @@ class Plugin:
     # ---- Callables (frontend) ----
 
     async def get_status(self) -> dict:
-        sans = self._gamescope_sans()
+        status = self._read_status()
+        sans = self._gamescope_sans(status)
         own = self._own_running()
         steam = self._steam()
 
@@ -358,15 +371,17 @@ class Plugin:
         appimage = running_appimage if running else self._find_appimage()
         version = re.search(r"V(\d+(?:\.\d+)+)", os.path.basename(appimage)) if appimage else None
         managed = own or any(p["managed"] for p in sans)
+        configured = self.settings.get("appimage") or ""
 
         return {
             "running": running,
             "external": bool(sans) and not managed,
             "gamemode": bool(steam) and _is_gamescope_env(steam[1]),
             "appimage": appimage,
-            "configured": self.settings.get("appimage") or "",
+            "configured": configured,
+            "configured_missing": bool(configured) and not os.path.isfile(configured),
             "version": version.group(1) if version else None,
-            "tracking": self._read_status().get("tracking") if managed else None,
+            "tracking": status.get("tracking") if managed else None,
             "autostart": self.settings.get("autostart", True),
             "log": LOG_PATH,
             "home": decky.DECKY_USER_HOME,
@@ -458,7 +473,8 @@ class Plugin:
         pid, env = steam
         if not _is_gamescope_env(env):
             # Steam is running in Desktop Mode, so a SAN started for Game Mode has lost its display
-            if self._own_running() or self._gamescope_sans():
+            # Only scanned for when leaving Game Mode (or if the plugin's own SAN is still running), rather than on every poll
+            if (self.session_pid is not None or self._own_running()) and (self._own_running() or self._gamescope_sans()):
                 decky.logger.info("Steam is running outside Game Mode - stopping SAN")
                 await self._stop()
             self.session_pid = None

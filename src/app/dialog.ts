@@ -5,7 +5,7 @@ import { sanhelper } from "./sanhelper"
 import { sanconfig, shortcutkeys } from "./config"
 import { usertheme } from "./usertheme"
 import { language } from "./language"
-import { getgamenamefromgameid } from "./ra"
+import { getgamenamefromgameid, checkraconnection } from "./ra"
 
 const rathemeswitchvalue = "-100"
 
@@ -703,6 +703,31 @@ export const dialog = {
                     }
                 }]
             })
+
+            const ratestbtn = document.getElementById("ratestconnection") as HTMLButtonElement
+            
+            ratestbtn.onclick = async () => {
+                if (ratestbtn.disabled) return
+                ratestbtn.disabled = true // Prevents triggering multiple dialogs from repeated clicks
+
+                let raconnection: RAConnection
+
+                try {
+                    const { rauser, rakey } = sanconfig.get().store
+                    raconnection = await checkraconnection(rauser,rakey)
+                    
+                    if (!raconnection.ok) {
+                        const { log } = await import("./log")
+                        log.write("WARN",`[RA] Connection test failed: "${raconnection.reason}" | ${raconnection.msg}`)                  
+                    }
+                } catch (err) {
+                    raconnection = { ok: false, reason: "unknown", msg: (err as Error).message } as RAConnection
+                } finally {
+                    ratestbtn.disabled = false
+                }
+
+                await dialog.showraconnectiondialog(raconnection)
+            }
             
             sanhelper.sethelpdialog(document.querySelector("button#raloghelp")!,"raenablelog")
 
@@ -820,5 +845,18 @@ export const dialog = {
         !noanim && settransitionlistener()
     
         !noanim ? dialog.addEventListener("animationend",({ animationName }: AnimationEvent) => animationName === "dialogout" && resetdialog(),{ once: true }) : resetdialog()
+    },
+    showraconnectiondialog: async (raconnection: RAConnection) => {
+        const status = raconnection.ok ? "success" : "failure"
+        const reason = raconnection.ok ? null : ["raconnection","failure","reason",raconnection.reason]
+        const rauser = document.getElementById("rauser") as HTMLInputElement
+
+        dialog.open({
+            title: await language.get("title",["raconnection",status]),
+            type: "default",
+            icon: sanhelper.setfilepath("icon","wifi.svg"),
+            sub: await language.get("sub",["raconnection",status]),
+            ...(reason ? { addHTML: `<div class="wrapper" id="raconnection"><code style="font-weight: bold;">${await language.get("title",reason)}</code><code>${(await language.get("sub",reason) as string).replace(/\$rauser/,rauser.value)}</code></div>` } : undefined)
+        })
     }
 }

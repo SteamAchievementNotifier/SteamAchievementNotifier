@@ -1469,6 +1469,15 @@ button.optbtn#restorepath:empty {
     justify-items: right;
 }
 
+.addhtml div#raconnection {
+    row-gap: 0.25rem;
+    background-color: var(--mediumgrey);
+    padding: 0.5rem;
+    border-radius: var(--elembr);
+    font-size: 0.55rem;
+    text-align: center;
+}
+
 @media (orientation: portrait) {
     dialog[default] > #content {
         width: 75%;

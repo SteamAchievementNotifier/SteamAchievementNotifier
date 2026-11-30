@@ -153,11 +153,6 @@ export const translations = {
                 </div>
             </details>`
         ],
-        radecryptfailure: "Decryption failure",
-        radecryptfailuresub: [
-            "Unable to decrypt the RetroAchievements API key stored on disk, which has now been cleared from config",
-            `Please re-enter your RetroAchievements API Key under <span class="hl">Settings</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API Key</span>`
-        ],
         betaunsupported: "Unsupported Beta",
         betaunsupportedsub: [
             "A new version of Steam Achievement Notifier has been released!",
@@ -916,7 +911,8 @@ export const translations = {
         setplat: "Display notifications for completing each achievement set in compatible games",
         platsubtype: `Select the <span class="hl">100%</span> notification subtype to customise<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: The notification displayed when all achievements in the game are unlocked</li><li><span class="hl">Set</span>: The notification displayed when all achievements in a single achievement set are unlocked</li></ul></span>`,
         plugins: `Enable support for loading in-app plugins<br><br><span class="ttdesc">Plugins extend functionality for other platforms/games to track achievements and display notifications within the app</span>`,
-        loadplugin: "Load a plugin from disk and extract into the app's plugin directory"
+        loadplugin: "Load a plugin from disk and extract into the app's plugin directory",
+        ratestconnection: "Test connection to the RetroAchievements API with the provided credentials"
     },
     update: {
         updateavailable: "Update available",
@@ -1035,6 +1031,43 @@ export const translations = {
                 `The <span class="hl">URL</span> of the <span class="hl">game page</span> on the RetroAchievements site - it will be the number listed after <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Set as default for RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Test Connection",
+        success: {
+            title: "Connected",
+            sub: "Successfully connected to RetroAchievements."
+        },
+        failure: {
+            title: "Not connected",
+            sub: "Unable to connect to the RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "Credentials error",
+                    sub: "Both a RetroAchievements username and API Key must be provided."
+                },
+                decrypt: {
+                    title: "Decryption failure",
+                    sub: "Unable to decrypt the RetroAchievements API Key stored on disk. Please re-enter your RetroAchievements API Key."
+                },
+                auth: {
+                    title: "Authorisation error",
+                    sub: "Unable to reach RetroAchievements with the provided credentials. Please check your RetroAchievements username/API Key."
+                },
+                user: {
+                    title: "User not found",
+                    sub: `No RetroAchievements user matching "$rauser" was found. Please check your RetroAchievements username.`
+                },
+                network: {
+                    title: "Network error",
+                    sub: "Unable to reach RetroAchievements. Please check your internet connection and try again."
+                },
+                server: {
+                    title: "Server error",
+                    sub: "Unable to connect to RetroAchievements due to a server error. Please try again later."
+                }
+            }
         }
     }
 }

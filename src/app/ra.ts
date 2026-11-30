@@ -31,21 +31,43 @@ export const getlogmap = () => {
  
     return logmap
 }
+
+const decryptkey = (apikey: string) => new Promise<string | Error>(resolve => {
+    ipcRenderer.once("decryptrakey",(event,decrypted: string | Error) => resolve(decrypted))
+    ipcRenderer.send("decryptrakey",apikey)
+})
+
+const getuserdata = async (username: string,apikey: string): Promise<{ ok: true, key: string } | Exclude<RAConnection,{ ok: true }>> => {
+    if (!username || !apikey) return { ok: false, reason: "credentials", msg: `Unable to locate "${!username ? "username" : "apikey"}" in config` }
+
+    const decrypted = await decryptkey(apikey)
+    if (decrypted instanceof Error) return { ok: false, reason: "decrypt", msg: decrypted.message }
+
+    return { ok: true, key: decrypted }
+}
  
 const getauth = async (username: string,apikey: string) => {
-    if (!username || !apikey) throw new Error(`Unable to locate "${!username ? "username" : "apikey"}" in config`)
+    const userdata = await getuserdata(username,apikey)
+    if (userdata.ok) return buildAuthorization({ username, webApiKey: userdata.key })
+
+    if (userdata.reason === "credentials") throw new Error(userdata.msg)
+
+    log.write("ERROR",`Unable to decrypt "apikey" in config: ${userdata.msg}`)
+    return null
+}
+
+export const checkraconnection = async (username: string,apikey: string): Promise<RAConnection> => {
+    const userdata = await getuserdata(username,apikey)
+    if (!userdata.ok) return userdata
+
+    const res = await fetch(`https://retroachievements.org/API/API_GetUserProfile.php?${new URLSearchParams({ z: username, y: userdata.key, u: username })}`,{ signal: AbortSignal.timeout(10000) }).catch((err: Error) => err) // Fetch instead of using `getUserProfile`, as the RA lib just throws a generic `Error` with the status code in `err.message`
  
-    const decrypted = await new Promise<string | Error>(resolve => {
-        ipcRenderer.once("decryptrakey",(event,decryptedkey: string | Error) => resolve(decryptedkey))
-        ipcRenderer.send("decryptrakey",apikey)
-    })
+    if (res instanceof Error) return { ok: false, reason: "network", msg: res.message }
+    if (res.ok) return { ok: true }
+    if (res.status === 401 || res.status === 403) return { ok: false, reason: "auth", msg: `${res.status} ${res.statusText}` }
+    if (res.status === 404) return { ok: false, reason: "user", msg: `${res.status} ${res.statusText}` }
  
-    if (decrypted instanceof Error) {
-        log.write("ERROR",`Unable to decrypt "apikey" in config: ${decrypted.message}`)
-        return null
-    }
- 
-    return buildAuthorization({ username, webApiKey: decrypted })
+    return { ok: false, reason: "server", msg: `${res.status} ${res.statusText}` }
 }
  
 // Custom action overrides for specific emulators that do not follow the standard default log file pattern

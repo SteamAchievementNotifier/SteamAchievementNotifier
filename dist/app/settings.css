@@ -1118,6 +1118,16 @@ dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt >  .o
     filter: invert();
 }
 
+button#ratestconnection {
+    --icon: url("../../icon/wifi.svg");
+    background-color: var(--defaultbtn);
+    margin-block: 0.25rem 0.5rem;
+}
+
+button#ratestconnection:hover {
+    background-color: var(--defaultbtnhover);
+}
+
 @media (orientation: portrait) {
     dialog[menu] > #content {
         width: 100%;

@@ -1186,11 +1186,4 @@ ipcRenderer.on("creategametimerentry",async (event,appid: number) => {
     }
 })
 
-ipcRenderer.on("rakeydecryptfailure",async () => dialog.open({
-    title: await language.get("radecryptfailure"),
-    type: "default",
-    icon: sanhelper.setfilepath("img",path.join("ra","ra.png")),
-    sub: await language.get("radecryptfailuresub")
-}))
-
 // plugins.listeners.renderer()

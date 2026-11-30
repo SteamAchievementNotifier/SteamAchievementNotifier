@@ -277,12 +277,14 @@ class Plugin:
                 # e.g. an SD card or USB drive mounted with `noexec`
                 raise LaunchError(f"Unable to launch {name} ({err.strerror}). If it's on an SD card or USB drive, move it to ~/Applications")
 
-    def _tracking(self) -> dict | None:
+    def _read_status(self) -> dict:
+        # Written by SAN when launched by the plugin: `{tracking, pid, testsignal, updated}`
         try:
             with open(STATUS_PATH) as f:
-                return json.load(f).get("tracking")
+                status = json.load(f)
+            return status if isinstance(status, dict) else {}
         except (FileNotFoundError, json.JSONDecodeError):
-            return None
+            return {}
 
     def _alive(self, own: subprocess.Popen | None, pids: list[int]) -> bool:
         own_alive = own is not None and own.poll() is None  # `poll()` first, so an exited child is reaped before its PID is checked
@@ -343,7 +345,7 @@ class Plugin:
             "appimage": appimage,
             "configured": self.settings.get("appimage") or "",
             "version": version.group(1) if version else None,
-            "tracking": self._tracking() if managed else None,
+            "tracking": self._read_status().get("tracking") if managed else None,
             "autostart": self.settings.get("autostart", True),
             "log": LOG_PATH,
             "home": decky.DECKY_USER_HOME,
@@ -406,6 +408,18 @@ class Plugin:
         if not sans and not self._own_running():
             return {"ok": False, "message": "SAN is not running"}
 
+        # Signal the running SAN directly if it supports it - much faster than launching a second instance, which has to start Electron before it hands over
+        # Only sent to the PID SAN wrote to the status file, and only if it's still a running SAN, as an unhandled `SIGUSR2` would terminate the process
+        status = self._read_status()
+        pid = status.get("pid")
+        if status.get("testsignal") == "SIGUSR2" and any(p["pid"] == pid for p in sans):
+            try:
+                os.kill(pid, signal.SIGUSR2)
+                return {"ok": True, "message": "Sent"}
+            except ProcessLookupError:
+                return {"ok": False, "message": "SAN is not running"}
+
+        # Older SAN versions, or a SAN not started by the plugin: forward `--testnotify` via a second instance
         # Must be the same AppImage as the running instance - a different SAN version has its own single instance lock, so it would start a second copy instead of forwarding `--testnotify`
         appimage = sans[0]["appimage"] if sans else self.launched_appimage
         self._launch(appimage, self._gamemode_steam(), ["--testnotify"])

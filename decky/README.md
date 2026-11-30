@@ -21,6 +21,8 @@ This plugin is just a launcher: it starts the SAN AppImage with the Game Mode se
 
 The tracked game is shared via a JSON status file: the plugin passes its path to SAN in `SAN_STATUS_FILE`, and SAN writes the game's AppID, name and achievement progress there whenever a game starts/stops being tracked or an achievement is unlocked.
 
+When launched by the plugin, SAN also writes its PID there and listens for `SIGUSR2`, which the panel's **Show Test Notification** button sends to trigger a test notification instantly. SAN versions without this (or a SAN not started by the plugin) fall back to launching a second instance with `--testnotify`, which takes a few seconds as it has to start Electron first.
+
 ## Requirements
 
 - A SAN AppImage built from a version containing `src/app/gamescope.ts` (`npm run linux`, on Linux)

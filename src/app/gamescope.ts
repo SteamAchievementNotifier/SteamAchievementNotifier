@@ -14,6 +14,7 @@ declare interface TrackingStatus {
 // Tracked separately, as the Worker and RAWorker both send "stats" events independently (e.g. RAWorker sends `appid: 0` while idle)
 const tracking: Record<"steam" | "ra",TrackingStatus | null> = { steam: null, ra: null }
 const counted: Record<"steam" | "ra",Set<string>> = { steam: new Set(), ra: new Set() } // Prevents replayed notifications being counted twice
+let testsignal = false // Whether `SIGUSR2` triggers a test notification (see `gamescope.listentestsignal()`)
 
 // Steam Deck/SteamOS "Game Mode" runs under the gamescope compositor, which only composites the focused game + Steam's own overlay layers.
 // X11 windows with the `GAMESCOPE_EXTERNAL_OVERLAY` atom set are composited on top of the game instead (the same mechanism used by `mangoapp`).
@@ -215,11 +216,25 @@ export const gamescope = {
 
         try {
             // Written to a temp file first, so the plugin never reads a partially written file
-            fs.writeFileSync(`${file}.tmp`,JSON.stringify({ tracking: tracking.steam ?? tracking.ra, updated: Date.now() }))
+            fs.writeFileSync(`${file}.tmp`,JSON.stringify({
+                tracking: tracking.steam ?? tracking.ra,
+                pid: process.pid,
+                testsignal: testsignal ? "SIGUSR2" : null,
+                updated: Date.now()
+            }))
             fs.renameSync(`${file}.tmp`,file)
         } catch (err) {
             log.write("WARN",`Unable to write status file "${file}": ${err instanceof Error ? err.message : err}`)
         }
+    },
+    // Lets the Decky plugin trigger a test notification by signalling this process, which is much faster than launching a second instance with `--testnotify`
+    // Only enabled when launched by the plugin, and advertised in the status file, as an unhandled `SIGUSR2` would terminate the process (`SIGUSR1` is reserved by Node's inspector)
+    listentestsignal: (trigger: () => void) => {
+        if (process.platform !== "linux" || !process.env.SAN_STATUS_FILE) return
+
+        process.on("SIGUSR2",trigger)
+        testsignal = true
+        gamescope.writestatus()
     },
     updatestatus: ({ appid, gamename, achievements, ra }: StatsObj) => {
         const src = ra ? "ra" : "steam"

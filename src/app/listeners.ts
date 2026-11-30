@@ -65,11 +65,18 @@ export const listeners = {
 
         sanconfig.get().store.logresourceusage && resourceusage.init()
 
-        // `--testnotify` allows a test notification to be triggered externally (e.g. from the Decky plugin in Game Mode, where the main window can't be used)
+        // `--testnotify`/`SIGUSR2` allow a test notification to be triggered externally (e.g. from the Decky plugin in Game Mode, where the main window can't be used)
+        const testnotify = () => {
+            win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
+            .catch(err => log.write("WARN",`Unable to trigger test notification: ${err instanceof Error ? err.message : err}`))
+        }
+
         app.on("second-instance",(event,argv) => {
-            if (argv.includes("--testnotify")) return win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
+            if (argv.includes("--testnotify")) return testnotify()
             !gamescope.active && win.show()
         })
+
+        gamescope.listentestsignal(testnotify)
 
         win.webContents.on("before-input-event",(event,input) => ((input.code === "Minus" || input.code === "Equal") && (input.control || input.meta)) && event.preventDefault()) // Prevent page zoom
 

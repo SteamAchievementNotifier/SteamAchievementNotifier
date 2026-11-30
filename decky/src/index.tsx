@@ -1,16 +1,20 @@
 import { ButtonItem, PanelSection, PanelSectionRow, ToggleField, Field, staticClasses } from "@decky/ui"
-import { callable, definePlugin, toaster } from "@decky/api"
+import { callable, definePlugin, openFilePicker, toaster } from "@decky/api"
 import { CSSProperties, useEffect, useState } from "react"
 import { FaTrophy } from "react-icons/fa"
 
 type Tracking = { appid: number, gamename: string | null, ra: boolean, unlocked: number, total: number }
 type Status = {
     running: boolean,
+    external: boolean, // Running, but not started by the plugin, so the tracked game is unavailable
+    gamemode: boolean,
     appimage: string | null,
+    configured: string,
     version: string | null,
     tracking: Tracking | null,
     autostart: boolean,
     log: string,
+    home: string,
     searched: string[]
 }
 type Result = { ok: boolean, message: string }
@@ -20,8 +24,39 @@ const setAutostart = callable<[value: boolean], boolean>("set_autostart")
 const start = callable<[], Result>("start")
 const stop = callable<[], Result>("stop")
 const testNotification = callable<[], Result>("test_notification")
+const setAppimage = callable<[path: string], Result>("set_appimage")
 
-const notifyResult = (result: Result) => !result.ok && toaster.toast({ title: "Steam Achievement Notifier", body: result.message })
+const toast = (body: string) => toaster.toast({ title: "Steam Achievement Notifier", body })
+const notifyResult = (result: Result) => !result.ok && toast(result.message)
+const errorMessage = (err: unknown) => err instanceof Error ? err.message : String(err)
+
+const FILE_SELECTION_FILE = 0 // `FileSelectionType.FILE` - a type-only `const enum` in `@decky/api`, so it can't be imported at runtime
+
+// Resolves to `null` if the picker is closed without choosing a file
+const pickFile = async (startPath: string): Promise<string | null> => {
+    try {
+        return (await openFilePicker(FILE_SELECTION_FILE, startPath, true, true)).realpath
+    } catch (err) {
+        console.log("[SAN] File picker closed:", err)
+        return null
+    }
+}
+
+const chooseAppimage = async (status: Status): Promise<Result> => {
+    const current = status.configured || status.appimage
+    const path = await pickFile(current ? current.replace(/\/[^/]*$/, "") : status.home)
+    if (!path) return { ok: true, message: "Cancelled" }
+
+    const result = await setAppimage(path)
+    result.ok && toast(result.message)
+    return result
+}
+
+const resetAppimage = async (): Promise<Result> => {
+    const result = await setAppimage("")
+    result.ok && toast(result.message)
+    return result
+}
 
 const colors = {
     muted: "#8b929a",
@@ -60,6 +95,8 @@ const StatusRow = ({ status }: { status: Status }) => (
         </Field>
         <div style={{ ...styles.small, marginTop: "-6px", paddingBottom: "8px" }}>
             {status.appimage ? tidyPath(status.appimage) : `AppImage not found. Searched: ${status.searched.map(tidyPath).join(", ")}`}
+            {!status.running && !status.gamemode && <div>Waiting for Steam to start in Game Mode...</div>}
+            {status.external && <div>Started outside the plugin - stop and start it here to see the tracked game</div>}
         </div>
     </PanelSectionRow>
 )
@@ -93,7 +130,8 @@ const GameArt = ({ appid }: { appid: number }) => {
     return <img src={sources[index]} style={styles.art} onError={() => setIndex(index + 1)} />
 }
 
-const TrackingCard = ({ tracking }: { tracking: Tracking | null }) => {
+const TrackingCard = ({ tracking, external }: { tracking: Tracking | null, external: boolean }) => {
+    if (external) return <div style={styles.small}>Game tracking info is only available when SAN is started from this panel</div>
     if (!tracking) return <div style={styles.small}>Waiting for a game to launch...</div>
 
     const { appid, gamename, ra, unlocked, total } = tracking
@@ -125,7 +163,13 @@ const Content = () => {
     const [status, setStatus] = useState<Status | null>(null)
     const [busy, setBusy] = useState(false)
 
-    const refresh = async () => setStatus(await getStatus())
+    const refresh = async () => {
+        try {
+            setStatus(await getStatus())
+        } catch (err) {
+            console.error("[SAN] Unable to get status:", err)
+        }
+    }
 
     useEffect(() => {
         refresh()
@@ -137,6 +181,8 @@ const Content = () => {
         setBusy(true)
         try {
             notifyResult(await fn())
+        } catch (err) {
+            toast(`Something went wrong: ${errorMessage(err)}`)
         } finally {
             await refresh()
             setBusy(false)
@@ -153,13 +199,13 @@ const Content = () => {
             {status.running && (
                 <PanelSection title="Now Tracking">
                     <PanelSectionRow>
-                        <TrackingCard tracking={status.tracking} />
+                        <TrackingCard tracking={status.tracking} external={status.external} />
                     </PanelSectionRow>
                 </PanelSection>
             )}
             <PanelSection title="Controls">
                 <PanelSectionRow>
-                    <ButtonItem layout="below" disabled={busy || !status.appimage} onClick={() => run(status.running ? stop : start)}>
+                    <ButtonItem layout="below" disabled={busy || (!status.running && (!status.appimage || !status.gamemode))} onClick={() => run(status.running ? stop : start)}>
                         {status.running ? "Stop" : "Start"}
                     </ButtonItem>
                 </PanelSectionRow>
@@ -176,11 +222,32 @@ const Content = () => {
                         description="Launch SAN when Game Mode starts"
                         checked={status.autostart}
                         onChange={async value => {
-                            await setAutostart(value)
+                            try {
+                                await setAutostart(value)
+                            } catch (err) {
+                                toast(`Unable to save setting: ${errorMessage(err)}`)
+                            }
                             await refresh()
                         }}
                     />
                 </PanelSectionRow>
+                <PanelSectionRow>
+                    <ButtonItem
+                        layout="below"
+                        disabled={busy}
+                        description={status.configured ? tidyPath(status.configured) : "Using the newest AppImage found"}
+                        onClick={() => run(() => chooseAppimage(status))}
+                    >
+                        Choose AppImage...
+                    </ButtonItem>
+                </PanelSectionRow>
+                {status.configured && (
+                    <PanelSectionRow>
+                        <ButtonItem layout="below" disabled={busy} onClick={() => run(resetAppimage)}>
+                            Use Newest AppImage
+                        </ButtonItem>
+                    </PanelSectionRow>
+                )}
             </PanelSection>
         </>
     )

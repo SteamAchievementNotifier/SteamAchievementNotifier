@@ -1,6 +1,6 @@
 {
     "name": "decky-steamachievementnotifier",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Decky Loader launcher for Steam Achievement Notifier in Game Mode",
     "type": "module",
     "scripts": {

@@ -15,12 +15,16 @@ gamescope does, however, composite any X11 window with the `GAMESCOPE_EXTERNAL_O
 
 This plugin is just a launcher: it starts the SAN AppImage with the Game Mode session's environment (copied from the running `steam` process), and adds a Quick Access Menu panel to start/stop SAN, trigger a test notification, and show the currently tracked game.
 
+- SAN is only started (automatically or from the panel) while Steam is running in Game Mode, and a SAN started for Game Mode is stopped when Steam switches to Desktop Mode. A normal Desktop Mode SAN is never touched
+- "Start Automatically" is applied once per Game Mode session, so stopping SAN from the panel keeps it stopped until the next session
+- A Game Mode SAN that the plugin didn't start (e.g. launched over SSH, or left running after Decky restarted) is detected and can be stopped from the panel, but its tracked game isn't shown
+
 The tracked game is shared via a JSON status file: the plugin passes its path to SAN in `SAN_STATUS_FILE`, and SAN writes the game's AppID, name and achievement progress there whenever a game starts/stops being tracked or an achievement is unlocked.
 
 ## Requirements
 
 - A SAN AppImage built from a version containing `src/app/gamescope.ts` (`npm run linux`, on Linux)
-- The AppImage placed in `~/Applications` (or `~/AppImages`, `~/Downloads`, `~/Desktop`, `~`). The newest matching `SteamAchievementNotifier*.AppImage` is used
+- The AppImage placed in `~/Applications` (or `~/AppImages`, `~/Downloads`, `~/Desktop`, `~`). The most recently modified matching `SteamAchievementNotifier*.AppImage` is used, unless a specific one is chosen via **Settings > Choose AppImage...** in the panel. AppImages on an SD card or USB drive may not be executable - keep it on internal storage
 - SAN configured beforehand in Desktop Mode (the settings window isn't accessible in Game Mode). The "OS" notification preset is not supported in Game Mode - use any other preset
 
 ## Known limitations

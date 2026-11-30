@@ -23,7 +23,6 @@ type Status = {
     version: string | null,
     tracking: Tracking | null,
     autostart: boolean,
-    log: string,
     home: string
 }
 type Result = { ok: boolean, message: string }

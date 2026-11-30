@@ -21,6 +21,7 @@ DEFAULT_SETTINGS = {"appimage": "", "autostart": True}
 SESSION_POLL = 3  # Seconds between checks for Game Mode starting/ending
 AUTOSTART_DELAY = 5  # Seconds to wait after Steam appears in Game Mode, so it can finish initialising
 STOP_TIMEOUT = 10  # Seconds to wait for SAN to exit before killing it
+LOG_MAX_BYTES = 2 * 1024 * 1024  # `san.log` is rotated to `san.log.1` when SAN is launched, once it's grown past this (SAN keeps its own log too)
 STARTUP_TIMEOUT = 30  # Seconds to show SAN as "Starting" for, if it never reports in (e.g. an older SAN version that doesn't write its PID to the status file)
 
 # Only these vars are copied from Steam's environment - Steam's own `LD_PRELOAD`/`LD_LIBRARY_PATH` (overlay renderer, Steam Runtime)
@@ -123,14 +124,22 @@ class Plugin:
     def _load_settings(self):
         try:
             with open(SETTINGS_PATH) as f:
-                self.settings = {**DEFAULT_SETTINGS, **json.load(f)}
-        except (FileNotFoundError, json.JSONDecodeError):
+                saved = json.load(f)
+            if not isinstance(saved, dict):
+                raise ValueError(f"expected an object, got {type(saved).__name__}")
+            self.settings = {**DEFAULT_SETTINGS, **saved}
+        except FileNotFoundError:
+            self.settings = dict(DEFAULT_SETTINGS)
+        except ValueError as err:  # Includes `json.JSONDecodeError`
+            decky.logger.warning(f"Ignoring invalid settings file ({err}) - using defaults")
             self.settings = dict(DEFAULT_SETTINGS)
 
     def _save_settings(self):
+        # Written to a temp file first, so a crash mid-write can't leave a partially written settings file
         os.makedirs(os.path.dirname(SETTINGS_PATH), exist_ok=True)
-        with open(SETTINGS_PATH, "w") as f:
+        with open(f"{SETTINGS_PATH}.tmp", "w") as f:
             json.dump(self.settings, f, indent=4)
+        os.replace(f"{SETTINGS_PATH}.tmp", SETTINGS_PATH)
 
     # ---- AppImage ----
 
@@ -262,6 +271,12 @@ class Plugin:
         cmd = [appimage, "--ozone-platform=x11", "--gamescope", *(args or [])]
         decky.logger.info(f"Launching: {cmd} (DISPLAY={steamenv.get('DISPLAY')})")
 
+        try:
+            if os.path.getsize(LOG_PATH) > LOG_MAX_BYTES:
+                os.replace(LOG_PATH, f"{LOG_PATH}.1")
+        except FileNotFoundError:
+            pass
+
         with open(LOG_PATH, "a") as log:
             try:
                 return subprocess.Popen(
@@ -355,7 +370,6 @@ class Plugin:
             "version": version.group(1) if version else None,
             "tracking": status.get("tracking") if managed else None,
             "autostart": self.settings.get("autostart", True),
-            "log": LOG_PATH,
             "home": decky.DECKY_USER_HOME,
         }
 

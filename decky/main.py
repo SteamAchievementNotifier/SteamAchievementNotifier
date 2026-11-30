@@ -13,7 +13,9 @@ import decky
 # SAN itself detects gamescope and draws its notifications in a window marked with `STEAM_OVERLAY` (Steam's notification layer), so they are composited above the running game.
 
 SETTINGS_PATH = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "settings.json")
-LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san.log")
+# SAN's console output, as captured by the plugin - named distinctly from SAN's own `san.log` (in SAN's app data folder)
+LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san-output.log")
+OLD_LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san-output.old.log")
 # SAN writes the currently tracked game here (see `gamescope.writestatus()` in `src/app/gamescope.ts`)
 STATUS_PATH = os.path.join(decky.DECKY_PLUGIN_RUNTIME_DIR, "status.json")
 DEFAULT_SETTINGS = {"appimage": "", "autostart": True}
@@ -21,7 +23,7 @@ DEFAULT_SETTINGS = {"appimage": "", "autostart": True}
 SESSION_POLL = 3  # Seconds between checks for Game Mode starting/ending
 AUTOSTART_DELAY = 5  # Seconds to wait after Steam appears in Game Mode, so it can finish initialising
 STOP_TIMEOUT = 10  # Seconds to wait for SAN to exit before killing it
-LOG_MAX_BYTES = 2 * 1024 * 1024  # `san.log` is rotated to `san.log.1` when SAN is launched, once it's grown past this (SAN keeps its own log too)
+LOG_MAX_BYTES = 2 * 1024 * 1024  # `san-output.log` is rotated to `san-output.old.log` when SAN is launched, once it's grown past this
 STARTUP_TIMEOUT = 30  # Seconds to show SAN as "Starting" for, if it never reports in (e.g. an older SAN version that doesn't write its PID to the status file)
 
 # Only these vars are copied from Steam's environment - Steam's own `LD_PRELOAD`/`LD_LIBRARY_PATH` (overlay renderer, Steam Runtime)
@@ -273,7 +275,7 @@ class Plugin:
 
         try:
             if os.path.getsize(LOG_PATH) > LOG_MAX_BYTES:
-                os.replace(LOG_PATH, f"{LOG_PATH}.1")
+                os.replace(LOG_PATH, OLD_LOG_PATH)
         except FileNotFoundError:
             pass
 

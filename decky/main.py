@@ -85,6 +85,14 @@ def _read_proc(pid: str, name: str) -> bytes:
         return f.read()
 
 
+def _read_cmdline(pid: str) -> list[str]:
+    args = [a for a in _read_proc(pid, "cmdline").decode(errors="replace").split("\0") if a]
+    # Chromium rewrites its processes' titles as a single space-separated string (e.g. "/tmp/.mount_x/san --type=zygote"), rather than separate arguments
+    if len(args) == 1 and " --" in args[0]:
+        return args[0].split(" ")
+    return args
+
+
 def _parse_environ(raw: bytes) -> dict:
     return dict(e.decode(errors="replace").split("=", 1) for e in raw.split(b"\0") if b"=" in e)
 
@@ -203,30 +211,41 @@ class Plugin:
 
     def _san_processes(self) -> list[dict]:
         # Finds running SAN instances, including ones the plugin didn't start (e.g. launched over SSH, or still running after Decky restarted)
-        # The AppImage runtime sets `APPIMAGE` for SAN and everything it spawns, so Electron's helper processes and `--testnotify` forwarders are skipped
-        found = []
+        # SAN is identified by its command line, as Chromium overwrites its processes' environment when it rewrites their titles, so `APPIMAGE` etc. can't be read
+        # - SAN's main process runs from the mounted AppImage (`/tmp/.mount_<id>/steamachievementnotifier...`). Electron's helper processes have `--type=`, and `--testnotify` forwarders exit immediately
+        # - The AppImage runtime is a separate process (its command line is the AppImage's path) that serves the mounted image. It's only used to find which AppImage is running, and is never signalled
+        mains, appimages = [], []
         for pid in _user_pids():
+            if int(pid) == os.getpid():
+                continue
             try:
-                args = _read_proc(pid, "cmdline").decode(errors="replace").split("\0")
-                if not args[0] or "crashpad" in os.path.basename(args[0]) or any(a.startswith("--type=") or a == "--testnotify" for a in args):
-                    continue
-                env = _parse_environ(_read_proc(pid, "environ"))
+                args = _read_cmdline(pid)
             except (FileNotFoundError, PermissionError, ProcessLookupError):
                 continue
-
-            appimage = env.get("APPIMAGE")
-            if not appimage or not self._is_san_appimage(os.path.basename(appimage)):
+            if not args or "--testnotify" in args:
                 continue
 
-            found.append({
-                "pid": int(pid),
-                "appimage": appimage,
-                # Only Game Mode instances are managed by the plugin - a normal Desktop Mode SAN is never stopped
-                "gamescope": "--gamescope" in args or _is_gamescope_env(env),
-                # Started by this plugin, so it writes the tracked game to `STATUS_PATH`
-                "managed": env.get("SAN_STATUS_FILE") == STATUS_PATH,
-            })
-        return found
+            name = os.path.basename(args[0])
+            if self._is_san_appimage(name):
+                appimages.append(args[0])
+                continue
+
+            mounted = "/.mount_" in args[0] or "/appimage_extracted_" in args[0]
+            normalised = name.lower().replace(" ", "").replace("_", "").replace("-", "")
+            if mounted and "achievementnotifier" in normalised and "crashpad" not in normalised and not any(a.startswith("--type=") for a in args):
+                mains.append((int(pid), args))
+
+        # SAN only writes its PID to the status file when launched by this plugin
+        status_pid = self._read_status().get("pid")
+
+        return [{
+            "pid": pid,
+            "appimage": appimages[0] if appimages else None,
+            # Only Game Mode instances are managed by the plugin - a normal Desktop Mode SAN is never stopped
+            "gamescope": "--gamescope" in args,
+            # Started by this plugin, so it writes the tracked game to `STATUS_PATH`
+            "managed": pid == status_pid,
+        } for pid, args in mains]
 
     def _gamescope_sans(self) -> list[dict]:
         return [p for p in self._san_processes() if p["gamescope"]]
@@ -334,12 +353,14 @@ class Plugin:
         steam = self._steam()
 
         # Show the AppImage that's actually running, rather than the one that would be picked on the next launch
-        appimage = sans[0]["appimage"] if sans else (self.launched_appimage if own else self._find_appimage())
+        running = own or bool(sans)
+        running_appimage = (self.launched_appimage if own else None) or (sans[0]["appimage"] if sans else None)
+        appimage = running_appimage if running else self._find_appimage()
         version = re.search(r"V(\d+(?:\.\d+)+)", os.path.basename(appimage)) if appimage else None
         managed = own or any(p["managed"] for p in sans)
 
         return {
-            "running": own or bool(sans),
+            "running": running,
             "external": bool(sans) and not managed,
             "gamemode": bool(steam) and _is_gamescope_env(steam[1]),
             "appimage": appimage,
@@ -421,7 +442,9 @@ class Plugin:
 
         # Older SAN versions, or a SAN not started by the plugin: forward `--testnotify` via a second instance
         # Must be the same AppImage as the running instance - a different SAN version has its own single instance lock, so it would start a second copy instead of forwarding `--testnotify`
-        appimage = sans[0]["appimage"] if sans else self.launched_appimage
+        appimage = (self.launched_appimage if self._own_running() else None) or (sans[0]["appimage"] if sans else None) or self._find_appimage()
+        if not appimage:
+            return {"ok": False, "message": "SteamAchievementNotifier AppImage not found"}
         self._launch(appimage, self._gamemode_steam(), ["--testnotify"])
         return {"ok": True, "message": "Sent"}
 

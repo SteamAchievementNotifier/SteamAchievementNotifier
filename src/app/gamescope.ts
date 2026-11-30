@@ -8,7 +8,9 @@ declare interface TrackingStatus {
     gamename: string | null,
     ra: boolean,
     unlocked: number,
-    total: number
+    total: number,
+    loading?: boolean, // Game detected, but its achievement stats haven't loaded yet
+    nostats?: boolean // Game detected, but no achievement stats file exists for it
 }
 
 // Tracked separately, as the Worker and RAWorker both send "stats" events independently (e.g. RAWorker sends `appid: 0` while idle)
@@ -255,6 +257,17 @@ export const gamescope = {
             total: achievements?.length ?? 0
         } : null
 
+        gamescope.writestatus()
+    },
+    // Called when the Worker detects a Steam game ("appid"), before its achievement stats have loaded, or finds no stats file for it ("nostats")
+    // Lets the Decky plugin show the game straight away, instead of waiting for "stats"
+    gamedetected: ({ appid, gamename }: WorkerInfo,nostats?: boolean) => {
+        if (!gamescope.active || !appid) return
+
+        const current = tracking.steam
+        if (current && current.appid === appid && !current.loading && !current.nostats) return // Stats have already loaded for this game
+
+        tracking.steam = { appid, gamename: gamename ?? null, ra: false, unlocked: 0, total: 0, loading: !nostats, nostats: !!nostats }
         gamescope.writestatus()
     },
     // "stats" events are only sent when a game starts/stops being tracked, so increment the unlocked count on each achievement notification

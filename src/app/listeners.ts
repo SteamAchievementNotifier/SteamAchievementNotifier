@@ -361,7 +361,10 @@ export const listeners = {
             return appid
         }
 
-        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => appid = updategameinfo(workerinfo))
+        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => {
+            appid = updategameinfo(workerinfo)
+            gamescope.gamedetected(workerinfo)
+        })
         ipcMain.on("gameid",(event,workerinfo: WorkerInfo) => gameid = updategameinfo(workerinfo,!sanconfig.get().store.raui))
 
         ipcMain.on("nostats",(event,workerinfo: WorkerInfo) => {
@@ -372,6 +375,7 @@ export const listeners = {
             }
 
             refreshgamedisplay()
+            gamescope.gamedetected(workerinfo,true)
         })
         
         // Update Game Display/system tray UI on `raui` option toggle

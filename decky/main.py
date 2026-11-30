@@ -21,6 +21,7 @@ DEFAULT_SETTINGS = {"appimage": "", "autostart": True}
 SESSION_POLL = 3  # Seconds between checks for Game Mode starting/ending
 AUTOSTART_DELAY = 5  # Seconds to wait after Steam appears in Game Mode, so it can finish initialising
 STOP_TIMEOUT = 10  # Seconds to wait for SAN to exit before killing it
+STARTUP_TIMEOUT = 30  # Seconds to show SAN as "Starting" for, if it never reports in (e.g. an older SAN version that doesn't write its PID to the status file)
 
 # Only these vars are copied from Steam's environment - Steam's own `LD_PRELOAD`/`LD_LIBRARY_PATH` (overlay renderer, Steam Runtime)
 # and Decky's PyInstaller `LD_LIBRARY_PATH` would otherwise break the AppImage
@@ -108,6 +109,7 @@ def _pid_alive(pid: int) -> bool:
 class Plugin:
     proc: subprocess.Popen | None = None
     launched_appimage: str | None = None
+    launched_at: float = 0
     settings: dict = dict(DEFAULT_SETTINGS)
     last_found: str | None = ""
     watcher: asyncio.Task | None = None
@@ -339,9 +341,12 @@ class Plugin:
         version = re.search(r"V(\d+(?:\.\d+)+)", os.path.basename(appimage)) if appimage else None
         managed = own or any(p["managed"] for p in sans)
         configured = self.settings.get("appimage") or ""
+        # Launched, but SAN hasn't finished starting yet - it writes its PID to the status file once it's ready
+        starting = own and not any(p["managed"] for p in sans) and time.monotonic() - self.launched_at < STARTUP_TIMEOUT
 
         return {
             "running": running,
+            "ready": running and not starting,
             "external": bool(sans) and not managed,
             "gamemode": bool(steam) and _is_gamescope_env(steam[1]),
             "appimage": appimage,
@@ -371,11 +376,21 @@ class Plugin:
 
         self.settings["appimage"] = path
         self._save_settings()
+        name = os.path.basename(path)
 
-        message = f"Using {os.path.basename(path)}"
-        if self._own_running() or self._gamescope_sans():
-            message += " - restart SAN to apply"
-        return {"ok": True, "message": message}
+        # Restart SAN if it's running a different AppImage, so the chosen one is used straight away
+        sans = self._gamescope_sans()
+        own = self._own_running()
+        if not own and not sans:
+            return {"ok": True, "message": f"Using {name}"}
+
+        running_appimage = (self.launched_appimage if own else None) or (sans[0]["appimage"] if sans else None)
+        if running_appimage and os.path.realpath(running_appimage) == os.path.realpath(path):
+            return {"ok": True, "message": f"Using {name}"}
+
+        await self._stop()
+        result = await self.start()
+        return {"ok": result["ok"], "message": f"Using {name} - SAN restarted" if result["ok"] else result["message"]}
 
     @_safe
     async def start(self) -> dict:
@@ -400,6 +415,7 @@ class Plugin:
 
         self.proc = self._launch(appimage, steamenv)
         self.launched_appimage = appimage
+        self.launched_at = time.monotonic()
         return {"ok": True, "message": "Started"}
 
     @_safe

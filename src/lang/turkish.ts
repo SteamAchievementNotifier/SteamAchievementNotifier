@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Şifre çözme başarısız oldu",
+        radecryptfailuresub: [
+            "Diskte kayıtlı olan RetroAchievements API anahtarının şifresi çözülemedi. Anahtar artık yapılandırmadan kaldırıldı",
+            `Lütfen RetroAchievements API anahtarınızı <span class="hl">Ayarlar</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API Anahtarı</span> bölümünden yeniden girin`
+        ],
         betaunsupported: "Desteklenmeyen Beta",
         betaunsupportedsub: [
             "Steam Achievement Notifier'ın yeni bir sürümü yayımlandı!",

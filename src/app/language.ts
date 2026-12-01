@@ -90,6 +90,7 @@ export const language = {
                     })
 
                     langmap.set(settingscontent.querySelector(".wrapper:has(.lbl#raemus) > .lbl")!,settings.ra.content.raemus)
+                    langmap.set(settingscontent.querySelector("button#ratestconnection")!,await language.get("title",["raconnection"]))
                     langmap.set(settingscontent.querySelector("button#raloghelp")!,global.raloghelp)
 
                     ;(["status","game","lastachievement"] as const).forEach(id => langmap.set(settingscontent.querySelector(`.wrapper#rastatuswrapper > div#ra${id} > span:nth-child(1)`)!,`${settings.ra.content[id]}:`))
@@ -156,8 +157,8 @@ export const language = {
 
             langmap.forEach((value,elem) => {
                 if (!elem) {
-                    log.write("WARN",`Error loading element "${elem}" in language file "${lang}.js"`)
-                    return console.log(elem)
+                    log.write("WARN",`Error loading element "${value}" in language file "${lang}.js"`)
+                    return
                 }
 
                 elem.textContent = value

@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Salauksen purkaminen epäonnistui",
+        radecryptfailuresub: [
+            "Levylle tallennetun RetroAchievements-API-avaimen salauksen purkaminen epäonnistui. Avain on nyt poistettu asetuksista",
+            `Anna RetroAchievements-API-avaimesi uudelleen kohdassa <span class="hl">Asetukset</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-avain</span>`
+        ],
         betaunsupported: "Beta-versio ei ole tuettu",
         betaunsupportedsub: [
             "Uusi versio Steam Achievement Notifierista on julkaistu!",

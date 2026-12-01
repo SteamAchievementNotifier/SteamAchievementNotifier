@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Dekrypteringsfejl",
+        radecryptfailuresub: [
+            "Kunne ikke dekryptere RetroAchievements API-nøglen, der er gemt på disken. Den er nu blevet fjernet fra konfigurationen",
+            `Indtast venligst din RetroAchievements API-nøgle igen under <span class="hl">Indstillinger</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-nøgle</span>`
+        ],
         betaunsupported: "Ikke-understøttet Beta",
         betaunsupportedsub: [
             "En ny version af Steam Achievement Notifier er blevet udgivet!",

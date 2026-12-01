@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Errore di decrittografia",
+        radecryptfailuresub: [
+            "Impossibile decrittografare la chiave API di RetroAchievements memorizzata sul disco, che è stata ora rimossa dalla configurazione",
+            `Inserisci nuovamente la chiave API di RetroAchievements in <span class="hl">Impostazioni</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Chiave API</span>`
+        ],
         betaunsupported: "Beta non supportata",
         betaunsupportedsub: [
             "È stata rilasciata una nuova versione di Steam Achievement Notifier!",

@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "복호화 실패",
+        radecryptfailuresub: [
+            "디스크에 저장된 RetroAchievements API 키를 복호화할 수 없어 설정에서 삭제되었습니다",
+            `<span class="hl">설정</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API 키</span>에서 RetroAchievements API 키를 다시 입력해 주세요`
+        ],
         betaunsupported: "지원되지 않는 Beta",
         betaunsupportedsub: [
             "Steam Achievement Notifier의 새로운 버전이 출시되었습니다!",

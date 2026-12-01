@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Giải mã thất bại",
+        radecryptfailuresub: [
+            "Không thể giải mã khóa API RetroAchievements được lưu trên ổ đĩa. Khóa này hiện đã bị xóa khỏi cấu hình",
+            `Vui lòng nhập lại khóa API RetroAchievements của bạn trong <span class="hl">Cài đặt</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Khóa API</span>`
+        ],
         betaunsupported: "Beta không được hỗ trợ",
         betaunsupportedsub: [
             "Một phiên bản mới của Steam Achievement Notifier đã được phát hành!",

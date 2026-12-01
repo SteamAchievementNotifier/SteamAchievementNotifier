@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Ontsleutelingsfout",
+        radecryptfailuresub: [
+            "Kan de RetroAchievements API-sleutel die op de schijf is opgeslagen niet ontsleutelen. Deze is nu verwijderd uit de configuratie",
+            `Voer je RetroAchievements API-sleutel opnieuw in onder <span class="hl">Instellingen</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-sleutel</span>`
+        ],
         betaunsupported: "Niet-ondersteunde Beta",
         betaunsupportedsub: [
             "Er is een nieuwe versie van Steam Achievement Notifier uitgebracht!",

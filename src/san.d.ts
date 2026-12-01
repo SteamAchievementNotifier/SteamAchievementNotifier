@@ -615,6 +615,8 @@ declare interface RAActions {
 }
 
 declare type RAStatus = "wait" | "idle" | "start" | "stop" | "achievement"
+declare type RAConnectionReason = "credentials" | "decrypt" | "auth" | "user" | "network" | "server" | "unknown"
+declare type RAConnection = { ok: true } | { ok: false, reason: RAConnectionReason, msg?: string }
 
 declare interface ScreenshotConfig {
     config: any,

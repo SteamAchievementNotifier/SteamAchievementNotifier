@@ -18,9 +18,7 @@ export const rasupported = [
 ]
  
 export const raelems = [...rasupported].flatMap(id => [id,`${id}path`])
- 
 export let emu: string | null = null
- 
 const logmap = new Map<string,string>()
  
 export const getlogmap = () => {
@@ -34,21 +32,43 @@ export const getlogmap = () => {
  
     return logmap
 }
+
+const decryptkey = (apikey: string) => new Promise<string | Error>(resolve => {
+    ipcRenderer.once("decryptrakey",(event,decrypted: string | Error) => resolve(decrypted))
+    ipcRenderer.send("decryptrakey",apikey)
+})
+
+const getuserdata = async (username: string,apikey: string): Promise<{ ok: true, key: string } | Exclude<RAConnection,{ ok: true }>> => {
+    if (!username || !apikey) return { ok: false, reason: "credentials", msg: `Unable to locate "${!username ? "username" : "apikey"}" in config` }
+
+    const decrypted = await decryptkey(apikey)
+    if (decrypted instanceof Error) return { ok: false, reason: "decrypt", msg: decrypted.message }
+
+    return { ok: true, key: decrypted }
+}
  
 const getauth = async (username: string,apikey: string) => {
-    if (!username || !apikey) throw new Error(`Unable to locate "${!username ? "username" : "apikey"}" in config`)
+    const userdata = await getuserdata(username,apikey)
+    if (userdata.ok) return buildAuthorization({ username, webApiKey: userdata.key })
+
+    if (userdata.reason === "credentials") throw new Error(userdata.msg)
+
+    log.write("ERROR",`Unable to decrypt "apikey" in config: ${userdata.msg}`)
+    return null
+}
+
+export const checkraconnection = async (username: string,apikey: string): Promise<RAConnection> => {
+    const userdata = await getuserdata(username,apikey)
+    if (!userdata.ok) return userdata
+
+    const res = await fetch(`https://retroachievements.org/API/API_GetUserProfile.php?${new URLSearchParams({ z: username, y: userdata.key, u: username })}`,{ signal: AbortSignal.timeout(10000) }).catch((err: Error) => err) // Fetch instead of using `getUserProfile`, as the RA lib just throws a generic `Error` with the status code in `err.message`
  
-    const decrypted = await new Promise<string | Error>(resolve => {
-        ipcRenderer.once("decryptrakey",(event,decryptedkey: string | Error) => resolve(decryptedkey))
-        ipcRenderer.send("decryptrakey",apikey)
-    })
+    if (res instanceof Error) return { ok: false, reason: "network", msg: res.message }
+    if (res.ok) return { ok: true }
+    if (res.status === 401 || res.status === 403) return { ok: false, reason: "auth", msg: `${res.status} ${res.statusText}` }
+    if (res.status === 404) return { ok: false, reason: "user", msg: `${res.status} ${res.statusText}` }
  
-    if (decrypted instanceof Error) {
-        log.write("ERROR",`Unable to decrypt "apikey" in config: ${decrypted.message}`)
-        return null
-    }
- 
-    return buildAuthorization({ username, webApiKey: decrypted })
+    return { ok: false, reason: "server", msg: `${res.status} ${res.statusText}` }
 }
  
 // Custom action overrides for specific emulators that do not follow the standard default log file pattern
@@ -175,6 +195,8 @@ export const executeaction = async (lastaction: LogAction): Promise<[string | nu
                 const config = sanconfig.get()
                 
                 racached = await cacheradata(gameid,config.get("rauser"),config.get("rakey"),config.get("nowtracking"),mode as "hard" | "soft")
+                if (!racached.length) throw new Error(`Unable to load RetroAchievements data for GameID ${gameid} - check RA username/API key under Settings > RetroAchievements`)
+                
                 sanhelper.devmode && console.log(racached)
                 nowtrackingshown = true
  
@@ -218,13 +240,12 @@ export const executeaction = async (lastaction: LogAction): Promise<[string | nu
                 return ["CONSOLE",[key,`[RA]: ${!emu ? "No emulator actions detected" : `"${emu || key}" is idle${gameid ? ` for GameID ${gameid}` : ""}`}`]]
         }
     } catch (err) {
-        return ["ERROR",[null,(err as Error).message]]
+        return ["ERROR",[key,`[RA]: ${(err as Error).message}`]]
     }
 }
  
 const raurl = `https://media.retroachievements.org`
- 
-const geticon = async (type: "gameicon" | "gameartlibhero" | "achievement",label: string | number,url: string,format = "png") => (await sanachievement.downloadicon([url],path.join(sanhelper.temp,`${type !== "achievement" ? `${label}_${type}` : `${label}`}.${format}`)) ?? sanhelper.setfilepath("img","sanlogosquare.svg")).replace(/\\/g,"/")
+const geticon = async (gameid: number,type: "gameicon" | "gameartlibhero" | "achievement",label: string | number,url: string,format = "png") => (await sanachievement.downloadicon([url],path.join(sanhelper.temp,"RetroAchievements",`${gameid}`,`${type !== "achievement" ? type : label}.${format}`)) ?? sanhelper.setfilepath("img","sanlogosquare.svg")).replace(/\\/g,"/") // Cache RA icons to "temp/RetroAchievements/<GameID>" to prevent clashes with Steam AppID dirs
  
 export const getgamenamefromgameid = async (gameid: number,username: string,apikey: string) => {
     if (!gameid) throw new Error(`No "gameid" provided`)
@@ -242,11 +263,11 @@ const cacheradata = async (gameid: number,username: string,apikey: string,nowtra
     const { imageBoxArt, imageIcon, title: gamename, achievements, numDistinctPlayersCasual, numDistinctPlayersHardcore } = await getGameInfoAndUserProgress(auth,{ username, gameId: gameid })
     const [iconurl,gameartlibherourl] = [imageIcon,imageBoxArt].map(asset => `${raurl}${asset}`)
  
-    const gameicon = await geticon("gameicon",gameid,iconurl)
-    const gameartlibhero = await geticon("gameartlibhero",gameid,gameartlibherourl)
+    const gameicon = await geticon(gameid,"gameicon",gameid,iconurl)
+    const gameartlibhero = await geticon(gameid,"gameartlibhero",gameid,gameartlibherourl)
  
     const raachievements = await Promise.all(Object.values(achievements).map(async achievement => {
-        const icon = await geticon("achievement",achievement.badgeName,`${raurl}/Badge/${achievement.badgeName}.png`).catch(err => {
+        const icon = await geticon(gameid,"achievement",achievement.badgeName,`${raurl}/Badge/${achievement.badgeName}.png`).catch(err => {
             log.write("WARN",`Unable to cache RA icon: ${(err as Error).message}`);
             return ""
         })
@@ -344,9 +365,9 @@ export const testraunlock = (achid: number) => {
         const file = logmap.get(emu)
         if (!file) throw new Error(`"${emu}" not found in logmap`)
             
-        const line = `Achievement ${achid} awarded\n`
+        const line = `Awarding achievement ${achid}:\n`
         fs.appendFileSync(file,line)
     } catch (err) {
-        console.log(`[RA]: ${(err as Error).message}`)
+        log.write("WARN",`[RA]: ${(err as Error).message}`)
     }
 }

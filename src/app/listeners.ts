@@ -316,7 +316,7 @@ export const listeners = {
 
             try {
                 fs.rmSync(temp,{ recursive: true, force: true })
-                fs.mkdirSync(temp)
+                fs.mkdirSync(temp,{ recursive: true })
                 return log.write("INFO",`"${temp}" directory cleared successfully`)
             } catch (err) {
                 return log.write("ERROR",`Error clearing "${temp}" directory: ${err as Error}`)
@@ -1767,8 +1767,9 @@ export const listeners = {
         const decryptrakey = async (key: string): Promise<string | Error> => {
             try {
                 const { safeStorage } = await import("electron")
-                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : sanconfig.get().store.rakey                
+                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : key
             } catch (err) {
+                sanconfig.get().set("rakey","") // Reset "rakey" in config on decryption failure to prompt user to re-enter
                 return err as Error
             }
         }

@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Błąd deszyfrowania",
+        radecryptfailuresub: [
+            "Nie można odszyfrować klucza API RetroAchievements zapisanego na dysku. Został on teraz usunięty z konfiguracji",
+            `Wprowadź ponownie klucz API RetroAchievements w sekcji <span class="hl">Ustawienia</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Klucz API</span>`
+        ],
         betaunsupported: "Nieobsługiwana wersja Beta",
         betaunsupportedsub: [
             "Wydano nową wersję Steam Achievement Notifier!",

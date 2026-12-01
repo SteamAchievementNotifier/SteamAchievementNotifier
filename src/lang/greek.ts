@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Αποτυχία αποκρυπτογράφησης",
+        radecryptfailuresub: [
+            "Δεν ήταν δυνατή η αποκρυπτογράφηση του κλειδιού API του RetroAchievements που είναι αποθηκευμένο στον δίσκο, το οποίο έχει πλέον διαγραφεί από τις ρυθμίσεις παραμέτρων",
+            `Παρακαλώ εισαγάγετε ξανά το κλειδί API του RetroAchievements στην ενότητα <span class="hl">Ρυθμίσεις</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Κλειδί API</span>`
+        ],
         betaunsupported: "Μη υποστηριζόμενη Beta",
         betaunsupportedsub: [
             "Δημοσιεύτηκε νέα έκδοση του Steam Achievement Notifier!",

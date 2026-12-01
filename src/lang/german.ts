@@ -153,6 +153,11 @@ export const translations = {
                 </div>
             </details>`
         ],
+        radecryptfailure: "Entschlüsselung fehlgeschlagen",
+        radecryptfailuresub: [
+            "Der auf der Festplatte gespeicherte RetroAchievements-API-Schlüssel konnte nicht entschlüsselt werden und wurde nun aus der Konfiguration entfernt",
+            `Bitte gib deinen RetroAchievements-API-Schlüssel erneut unter <span class="hl">Einstellungen</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-Schlüssel</span> ein`
+        ],
         betaunsupported: "Nicht unterstützte Beta",
         betaunsupportedsub: [
             "Eine neue Version von Steam Achievement Notifier wurde veröffentlicht!",

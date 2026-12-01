@@ -104,6 +104,12 @@ config.set("logtype","san") // Reset App Log to "san.log" on launch
     }
 })().catch(err => log.write("WARN",`Unable to verify localStorage: ${(err as Error).message}`))
 
+// If present, checks/repairs each property of the desktop shortcut
+if (config.get("desktop")) {
+    const { repaired, err } = sanhelper.repairshortcut()
+    repaired ? log.write("INFO",`Desktop shortcut repaired successfully`) : (!repaired && err ? log.write("WARN",`Unable to repair desktop shortcut: ${err}`) : null)
+}
+
 sanhelper.beta && sanhelper.checkbetastatus()
 
 ipcRenderer.on("noshortcuts",(event,value: boolean) => document.body.toggleAttribute("noshortcuts",value))

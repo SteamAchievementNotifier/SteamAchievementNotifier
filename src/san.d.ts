@@ -126,6 +126,7 @@ declare interface Config {
     pcsx2path: string,
     duckstationpath: string,
     ppsspppath: string,
+    flycastpath: string,
     rauser: string,
     rakey: string,
     rauseemudir: boolean,

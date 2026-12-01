@@ -807,6 +807,10 @@ body[trophymode] .multiselect .wrapper:has(> input[id$="rare"]) > span::before {
     --trophy: url("../../img/ra/ppsspp.png");
 }
 
+.multiselect#raemuswrapper .wrapper:has(> input#flycast) > span::before {
+    --trophy: url("../../img/ra/flycast.png");
+}
+
 .opt#raemuswrapper input[type="text"] {
     grid-column-start: 1;
     background-color: var(--mediumgrey);

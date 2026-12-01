@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Kasım 2026) veya daha yeni bir sürüm gerektirir
+                    <br>
+                    <br>
+                    RetroAchievements etkinleştirilmiş ve oturum açılmış olarak <span class="hl">Flycast > Settings > Advanced > Log to File</span> seçeneği etkinleştirilmelidir
+                    <br>
+                    <br>
+                    Varsayılan kurulum ayarları kullanıldığında <span class="hl">"flycast.log"</span> şu konumda saklanır:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast kurulum dizini</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Şifre çözme başarısız oldu",
-        radecryptfailuresub: [
-            "Diskte kayıtlı olan RetroAchievements API anahtarının şifresi çözülemedi. Anahtar artık yapılandırmadan kaldırıldı",
-            `Lütfen RetroAchievements API anahtarınızı <span class="hl">Ayarlar</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API Anahtarı</span> bölümünden yeniden girin`
         ],
         betaunsupported: "Desteklenmeyen Beta",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Medya",
             content: {
-                steamss: "Steam Ekran Görüntüsü Al",
-                screenshots: "Ek Medya",
+                screenshots: "Medya Türü",
                 off: "Kapalı",
                 ssonly: "Yalnızca Ekran Görüntüsü",
                 overlay: "Bildirim Üzerine Ekran Görüntüsü",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Klavye Kısayollarını Devre Dışı Bırak"
             }
         },
+        plugins: {
+            title: "Eklentiler",
+            content: {
+                plugins: "Eklentileri Kullan",
+                loadplugin: "Eklenti Yükle"
+            }
+        },
         advanced: {
             title: "Gelişmiş",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Log Dosyası Yolu",
                 rapercenttype: "Yüzde Türü",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Takip bildirim konumunu ayarlayın`,
         shortcuts: "Bir klavye kısayolu aracılığıyla bir Test Bildirimi tetikle. Her bildirim türü için özelleştirilebilir kısayollar",
         noiconcache: `Oyunları başlatırken başarı simgelerinin önbelleğini devre dışı bırakır.<br><br><span class="ttdesc">Bu, uygulamanın oyunları başlatırken performansını önemli ölçüde artırabilir ve aynı zamanda büyük miktarda başarıya sahip oyunlardaki takip sorunlarını çözebilir. Ancak, simge önbelleğini devre dışı bırakma nadir durumlarda bildirimlerde başarı simgelerinin eksik olmasına neden olabilir</span>`,
-        steamss: "Bir başarı kilidini açtığında Steam ekran görüntüsü al",
         screenshots: "Bir bildirim görüntülendiğinde oluşturulacak Ek Medya türünü seçin",
         monitors: "Ekran görüntüsü alınacak monitör",
         hdrmode: `Yüksek Dinamik Aralık (HDR) destekleyen monitörlerle uyumlu bir yöntem kullanarak ekran görüntüsü al`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `RetroAchievements bildirimlerini PCSX2 ile simüle edilen oyunlar için göster<br><br><span class="ttdesc"><span class="hl">PCSX2 > Araçlar > Dosya Kaydı Etkinleştir</span> etkinleştirilmelidir</span>`,
         duckstation: `Duckstation üzerinden emüle edilen oyunlar için RetroAchievements bildirimlerini göster<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> dosyasının indirilip <span class="hl">Duckstation'ın kurulum dizinine</span> taşınması gerekir</span><br><br><span class="ttdesc"><span class="hl">Duckstation > Ayarlar > Başarılar > RAIntegration (Sadece geliştiriciler için)</span> etkinleştirilmiş olmalıdır</span>`,
         ppsspp: `PPSSPP aracılığıyla emüle edilen oyunlar için RetroAchievements bildirimlerini göster<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> etkinleştirilmeli ve aşağıdaki ayarlarla yapılandırılmalıdır:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Flycast aracılığıyla emüle edilen oyunlar için RetroAchievements bildirimlerini görüntüle<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Kasım 2026) veya daha yeni bir sürüm gerektirir</span><br><br><span class="ttdesc">RetroAchievements etkinleştirilmiş ve oturum açılmış olarak <span class="hl">Flycast > Settings > Advanced > Log to File</span> seçeneği etkinleştirilmelidir</span>`,
         retroarchpath: `RetroArch'ın <span class="hl">"retroarch.log"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"retroarch.log"</span> şu konumda saklanır: <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Dolphin'in <span class="hl">"dolphin.log"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"dolphin.log"</span> şu konumlarda saklanır:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `PCSX2'in <span class="hl">"emulog.txt"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"emulog.txt"</span> şu konumda saklanır: <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Duckstation'ın <span class="hl">"RALog.txt"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"RALog.txt"</span> <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span> içinde saklanır</span>`,
         ppsspppath: `PPSSPP'nin <span class="hl">"log.txt"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarları kullanıldığında, <span class="hl">"log.txt"</span> şu konumda saklanır: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Flycast <span class="hl">"flycast.log"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarları kullanıldığında <span class="hl">"flycast.log"</span>, <span class="hllb">Flycast kurulum dizininde</span> saklanır</span>`,
         usecustomfontcolors: "Bildirim içindeki metin öğelerinin rengini ayrı ayrı ayarlayın",
         unlockmsgfontcolor: "İlk metin öğesinin rengini ayarlayın",
         titlefontcolor: "İkinci metin öğesinin rengini ayarlayın",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Bildirimlerde taşan metnin nasıl davranacağını ayarla",
         scrollrepeat: `Bildirim ekrandayken taşan metnin kaç kez kaydırılacağını ayarla<br><br><span class="ttdesc">Kaydırma hızı Görüntüleme Süresine bağlıdır, ancak yüksek tekrar değerleri tüm ön ayarlar için uygun olmayabilir</span>`,
         setplat: "Uyumlu oyunlarda her başarı seti tamamlandığında bildirimleri göster",
-        platsubtype: `Özelleştirilecek <span class="hl">100%</span> bildirim alt türünü seç<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Oyun</span>: Oyundaki tüm başarımlar açıldığında gösterilen bildirim</li><li><span class="hl">Set</span>: Tek bir başarı setindeki tüm başarımlar açıldığında gösterilen bildirim</li></ul></span>`
+        platsubtype: `Özelleştirilecek <span class="hl">100%</span> bildirim alt türünü seç<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Oyun</span>: Oyundaki tüm başarımlar açıldığında gösterilen bildirim</li><li><span class="hl">Set</span>: Tek bir başarı setindeki tüm başarımlar açıldığında gösterilen bildirim</li></ul></span>`,
+        plugins: `Uygulama içi eklentilerin yüklenmesi için desteği etkinleştir<br><br><span class="ttdesc">Eklentiler, diğer platformların/oyunların işlevselliğini genişleterek başarımların takip edilmesini ve uygulama içinde bildirimlerin görüntülenmesini sağlar</span>`,
+        loadplugin: "Diskten bir eklenti yükle ve uygulamanın eklenti dizinine çıkart",
+        ratestconnection: "Sağlanan kimlik bilgileriyle RetroAchievements API bağlantısını test et"
     },
     update: {
         updateavailable: "Güncelleme mevcut",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `RetroAchievements sitesindeki <span class="hl">oyun sayfasının</span> URL'sine bakın — <span class="hl">game/</span> ifadesinden sonra gelen sayı GameID'dir: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "RetroAchievements için varsayılan olarak ayarla"
+        }
+    },
+    raconnection: {
+        title: "Bağlantıyı Test Et",
+        success: {
+            title: "Bağlandı",
+            sub: "RetroAchievements bağlantısı başarıyla kuruldu."
+        },
+        failure: {
+            title: "Bağlanılamadı",
+            sub: "RetroAchievements API bağlantısı kurulamadı.",
+            reason: {
+                credentials: {
+                    title: "Kimlik bilgileri hatası",
+                    sub: "Hem bir RetroAchievements kullanıcı adı hem de API Anahtarı girilmelidir."
+                },
+                decrypt: {
+                    title: "Şifre çözme hatası",
+                    sub: "Diskte saklanan RetroAchievements API Anahtarının şifresi çözülemedi. Lütfen RetroAchievements API Anahtarınızı yeniden girin."
+                },
+                auth: {
+                    title: "Yetkilendirme hatası",
+                    sub: "Sağlanan kimlik bilgileriyle RetroAchievements sunucusuna erişilemedi. Lütfen RetroAchievements kullanıcı adınızı/API Anahtarınızı kontrol edin."
+                },
+                user: {
+                    title: "Kullanıcı bulunamadı",
+                    sub: `"$rauser" ile eşleşen bir RetroAchievements kullanıcısı bulunamadı. Lütfen RetroAchievements kullanıcı adınızı kontrol edin.`
+                },
+                network: {
+                    title: "Ağ hatası",
+                    sub: "RetroAchievements sunucusuna erişilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin."
+                },
+                server: {
+                    title: "Sunucu hatası",
+                    sub: "Bir sunucu hatası nedeniyle RetroAchievements bağlantısı kurulamadı. Lütfen daha sonra tekrar deneyin."
+                }
+            }
         }
     }
 }

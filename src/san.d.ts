@@ -50,7 +50,6 @@ declare interface Config {
     nowtrackingscale: number,
     nowtrackingpos: "bottomcenter" | "topcenter" | "topleft" | "topright" | "bottomleft" | "bottomright",
     shortcuts: boolean,
-    steamss: boolean,
     screenshots: "off" | "ssonly" | "overlay" | "notifyimg",
     ssmode: "screen" | "window",
     hdrmode: boolean,
@@ -615,8 +614,20 @@ declare interface RAActions {
 }
 
 declare type RAStatus = "wait" | "idle" | "start" | "stop" | "achievement"
+
+declare interface RAConnectionSuccess {
+    ok: true
+}
+
 declare type RAConnectionReason = "credentials" | "decrypt" | "auth" | "user" | "network" | "server" | "unknown"
-declare type RAConnection = { ok: true } | { ok: false, reason: RAConnectionReason, msg?: string }
+
+declare interface RAConnectionFailure {
+    ok: false,
+    reason: RAConnectionReason,
+    msg?: string
+}
+
+declare type RAConnection = RAConnectionSuccess | RAConnectionFailure
 
 declare interface ScreenshotConfig {
     config: any,

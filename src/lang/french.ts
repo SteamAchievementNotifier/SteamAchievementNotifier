@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Nécessite Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 novembre 2026) ou une version ultérieure
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> doit être activé, ainsi que RetroAchievements, et vous devez être connecté
+                    <br>
+                    <br>
+                    Avec les paramètres d'installation par défaut, <span class="hl">"flycast.log"</span> est stocké dans :
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Le répertoire d'installation de Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Échec du déchiffrement",
-        radecryptfailuresub: [
-            "Impossible de déchiffrer la clé API RetroAchievements stockée sur le disque. Elle a maintenant été supprimée de la configuration",
-            `Veuillez saisir à nouveau votre clé API RetroAchievements dans <span class="hl">Paramètres</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Clé API</span>`
         ],
         betaunsupported: "Beta non supportée",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Médias",
             content: {
-                steamss: "Prendre une capture d'écran de Steam",
-                screenshots: "Médias supplémentaires",
+                screenshots: "Type de média",
                 off: "Désactivé",
                 ssonly: "Capture d’écran uniquement",
                 overlay: "Capture d'écran avec superposition de notification",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Désactiver les raccourcis clavier"
             }
         },
+        plugins: {
+            title: "Plugins",
+            content: {
+                plugins: "Utiliser les plugins",
+                loadplugin: "Charger un plugin"
+            }
+        },
         advanced: {
             title: "Avancé",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Chemin du fichier log",
                 rapercenttype: "Type de pourcentage",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingscale: `Définir la taille de la notification de suivi`,
         shortcuts: "Déclenche une notification de test via un raccourci clavier. Les raccourcis peuvent être personnalisés pour chaque type de notification",
         noiconcache: `Désactive le cache des icônes de succès lors du lancement des jeux.<br><br><span class="ttdesc">Cela peut grandement améliorer les performances de l'application lors du lancement des jeux et résoudre également les problèmes de suivi avec les jeux comportant un grand nombre de succès. Cependant, dans de rares cas, la désactivation du cache des icônes peut entraîner l'absence d'icônes de succès dans les notifications</span>`,
-        steamss: "Prendre une capture d'écran Steam lorsqu'un succès est déverrouillé",
         screenshots: "Sélectionnez le type de média supplémentaire à créer lorsqu'une notification est affichée",
         monitors: "L'écran qui sera capturé lors de la prise de capture d'écran",
         hdrmode: `Prendre des captures d'écran en utilisant une méthode compatible avec les moniteurs utilisant la plage dynamique élevée (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `Afficher les notifications RetroAchievements pour les jeux émulés via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Outils > Activer la journalisation des fichiers</span> doit être activé</span>`,
         duckstation: `Afficher les notifications RetroAchievements pour les jeux émulés via Duckstation<br><br><span class="ttdesc">❗ Le fichier <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> doit être téléchargé et déplacé dans le <span class="hl">répertoire d'installation de Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Paramètres > Succès > RAIntegration (Développeurs uniquement)</span> doit être activé</span>`,
         ppsspp: `Afficher les notifications RetroAchievements pour les jeux émulés via PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> doit être activé et configuré avec les paramètres suivants :<br><br><ul><li><span class="hllb">Achievements</span> : <span class="hlgreen">Info</span></span>`,
+        flycast: `Afficher les notifications RetroAchievements pour les jeux émulés via Flycast<br><br><span class="ttdesc">❗ Nécessite Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 novembre 2026) ou une version ultérieure</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> doit être activé, ainsi que RetroAchievements, et vous devez être connecté</span>`,
         retroarchpath: `Définir le chemin du fichier journal <span class="hl">"retroarch.log"</span> de RetroArch<br><br><span class="ttdesc">Avec les paramètres d'installation par défaut, <span class="hl">"retroarch.log"</span> est enregistré dans <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Définir le chemin du fichier journal <span class="hl">"dolphin.log"</span> de Dolphin<br><br><span class="ttdesc">Avec les paramètres d'installation par défaut, <span class="hl">"dolphin.log"</span> est enregistré dans l'un des emplacements suivants :<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Définir le chemin du fichier journal <span class="hl">"emulog.txt"</span> de PCSX2<br><br><span class="ttdesc">Avec les paramètres d'installation par défaut, <span class="hl">"emulog.txt"</span> est enregistré dans <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Définissez le chemin vers le fichier journal <span class="hl">"RALog.txt"</span> de Duckstation<br><br><span class="ttdesc">Avec les paramètres d'installation par défaut, <span class="hl">"RALog.txt"</span> est enregistré dans <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Définir le chemin vers le fichier journal <span class="hl">"log.txt"</span> de PPSSPP<br><br><span class="ttdesc">Avec les paramètres d’installation par défaut, le fichier <span class="hl">"log.txt"</span> est enregistré dans <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Définir le chemin d'accès au fichier journal <span class="hl">"flycast.log"</span> de Flycast<br><br><span class="ttdesc">Avec les paramètres d'installation par défaut, <span class="hl">"flycast.log"</span> est stocké dans le <span class="hllb">répertoire d'installation de Flycast</span></span>`,
         usecustomfontcolors: "Définir individuellement la couleur des éléments de texte dans la notification",
         unlockmsgfontcolor: "Définir la couleur du premier élément de texte",
         titlefontcolor: "Définir la couleur du deuxième élément de texte",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Définir le comportement du texte qui dépasse l'espace disponible dans les notifications",
         scrollrepeat: `Définir le nombre de fois que le texte excédentaire défile pendant que la notification est affichée à l'écran<br><br><span class="ttdesc">La vitesse de défilement dépend de la durée d'affichage, mais des valeurs de répétition plus élevées peuvent ne pas convenir à tous les préréglages</span>`,
         setplat: "Afficher des notifications lorsque chaque série de succès est terminée dans les jeux compatibles",
-        platsubtype: `Sélectionnez le sous-type de notification <span class="hl">100%</span> à personnaliser<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jeu</span> : La notification affichée lorsque tous les succès du jeu sont débloqués</li><li><span class="hl">Série</span> : La notification affichée lorsque tous les succès d'une seule série sont débloqués</li></ul></span>`
+        platsubtype: `Sélectionnez le sous-type de notification <span class="hl">100%</span> à personnaliser<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jeu</span> : La notification affichée lorsque tous les succès du jeu sont débloqués</li><li><span class="hl">Série</span> : La notification affichée lorsque tous les succès d'une seule série sont débloqués</li></ul></span>`,
+        plugins: `Activer la prise en charge du chargement de plugins dans l'application<br><br><span class="ttdesc">Les plugins étendent les fonctionnalités à d'autres plateformes/jeux afin de suivre les succès et d'afficher des notifications dans l'application</span>`,
+        loadplugin: "Charger un plugin depuis le disque et l'extraire dans le répertoire des plugins de l'application",
+        ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis"
     },
     update: {
         updateavailable: "Mise à jour disponible",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `L'<span class="hl">URL</span> de la <span class="hl">page du jeu</span> sur le site RetroAchievements : il s'agit du numéro indiqué après <span class="hl">game/</span> : <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Définir comme valeur par défaut pour RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Tester la connexion",
+        success: {
+            title: "Connecté",
+            sub: "Connexion à RetroAchievements établie avec succès."
+        },
+        failure: {
+            title: "Non connecté",
+            sub: "Impossible de se connecter à l'API RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Erreur d'identifiants",
+                    sub: "Un nom d'utilisateur RetroAchievements et une clé API doivent tous deux être fournis."
+                },
+                decrypt: {
+                    title: "Échec du déchiffrement",
+                    sub: "Impossible de déchiffrer la clé API RetroAchievements stockée sur le disque. Veuillez saisir à nouveau votre clé API RetroAchievements."
+                },
+                auth: {
+                    title: "Erreur d'authentification",
+                    sub: "Impossible d'accéder à RetroAchievements avec les identifiants fournis. Veuillez vérifier votre nom d'utilisateur et votre clé API RetroAchievements."
+                },
+                user: {
+                    title: "Utilisateur introuvable",
+                    sub: `Aucun utilisateur RetroAchievements correspondant à "$rauser" n'a été trouvé. Veuillez vérifier votre nom d'utilisateur RetroAchievements.`
+                },
+                network: {
+                    title: "Erreur réseau",
+                    sub: "Impossible d'accéder à RetroAchievements. Veuillez vérifier votre connexion Internet et réessayer."
+                },
+                server: {
+                    title: "Erreur du serveur",
+                    sub: "Impossible de se connecter à RetroAchievements en raison d'une erreur du serveur. Veuillez réessayer plus tard."
+                }
+            }
         }
     }
 }

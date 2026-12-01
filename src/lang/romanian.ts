@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Este necesară versiunea Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) sau o versiune mai nouă
+                    <br>
+                    <br>
+                    Opțiunea <span class="hl">Flycast > Settings > Advanced > Log to File</span> trebuie activată, iar RetroAchievements trebuie să fie activat și să fiți autentificat
+                    <br>
+                    <br>
+                    Cu setările implicite de instalare, <span class="hl">"flycast.log"</span> este stocat în:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Directorul de instalare Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Eroare la decriptare",
-        radecryptfailuresub: [
-            "Nu s-a putut decripta cheia API RetroAchievements stocată pe disc, care a fost acum eliminată din configurație",
-            `Vă rugăm să reintroduceți cheia API RetroAchievements în <span class="hl">Setări</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Cheie API</span>`
         ],
         betaunsupported: "Beta neregăsită",
         betaunsupportedsub: [
@@ -173,6 +184,7 @@ export const translations = {
             title: "Titlul realizării",
             desc: "Descrierea realizării",
             percent: "Procentajul de deblocare a realizării",
+            total: "Realizări deblocate/total realizări",
             totalpercent: "Procentaj deblocat/total"
         },
         customtextvarsset: "Numele setului de realizări",
@@ -253,8 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Fă Captură Steam",
-                screenshots: "Media Suplimentară",
+                screenshots: "Tip de media",
                 off: "Oprit",
                 ssonly: "Doar Captură de Ecran",
                 overlay: "Captură cu Suprapunere Notificare",
@@ -332,6 +343,13 @@ export const translations = {
                 noshortcuts: "Dezactivează Scurtăturile de la Tastatură"
             }
         },
+        plugins: {
+            title: "Pluginuri",
+            content: {
+                plugins: "Folosește pluginuri",
+                loadplugin: "Încarcă plugin"
+            }
+        },
         advanced: {
             title: "Avansat",
             content: {
@@ -374,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Calea fișierului de log",
                 rapercenttype: "Tipul procentajului",
                 hard: "Hardcore",
@@ -655,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Setează poziția notificării de urmărire`,
         shortcuts: "Declanșați o notificare de test printr-o comandă rapidă de tastatură. Comenzile rapide pot fi personalizate pentru fiecare tip de notificare",
         noiconcache: `Dezactivează cache-ul de pictograme pentru realizări la pornirea jocurilor.<br><br><span class="ttdesc">Acest lucru poate îmbunătăți semnificativ performanța aplicației la pornirea jocurilor și poate rezolva, de asemenea, problemele de urmărire cu jocurile care au un număr mare de realizări. Cu toate acestea, în cazuri rare, dezactivarea cache-ului de pictograme poate duce la lipsa pictogramelor de realizări în notificări</span>`,
-        steamss: "Faceți o captură de ecran Steam atunci când se deblochează o realizare",
         screenshots: "Selectați tipul de Media suplimentară de creat atunci când se afișează o notificare",
         monitors: "Monitorul care va fi capturat atunci când se face captura de ecran",
         hdrmode: `Captură de ecran utilizând o metodă compatibilă cu monitoarele care folosesc High Dynamic Range (HDR)`,
@@ -849,11 +867,13 @@ export const translations = {
         pcsx2: `Afișează notificările RetroAchievements pentru jocurile emulate prin PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Unelte > Activare jurnalizare fișiere</span> trebuie să fie activat</span>`,
         duckstation: `Afișează notificările RetroAchievements pentru jocurile emulate prin Duckstation<br><br><span class="ttdesc">❗ Fișierul <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> trebuie descărcat și mutat în <span class="hl">directorul de instalare al Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Setări > Realizări > RAIntegration (Doar pentru dezvoltatori)</span> trebuie să fie activat</span>`,
         ppsspp: `Afișează notificările RetroAchievements pentru jocurile emulate prin PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> trebuie să fie activat și configurat cu următoarele setări:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Afișează notificările RetroAchievements pentru jocurile emulate prin Flycast<br><br><span class="ttdesc">❗ Este necesară versiunea Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) sau o versiune mai nouă</span><br><br><span class="ttdesc">Opțiunea <span class="hl">Flycast > Settings > Advanced > Log to File</span> trebuie activată, iar RetroAchievements trebuie să fie activat și să fiți autentificat</span>`,
         retroarchpath: `Setează calea către fișierul de log <span class="hl">"retroarch.log"</span> al RetroArch<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"retroarch.log"</span> este stocat în <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Setează calea către fișierul de log <span class="hl">"dolphin.log"</span> al Dolphin<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"dolphin.log"</span> este stocat în una dintre următoarele locații:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Setează calea către fișierul de log <span class="hl">"emulog.txt"</span> al PCSX2<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"emulog.txt"</span> este stocat în <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Setează calea către fișierul jurnal <span class="hl">"RALog.txt"</span> al Duckstation<br><br><span class="ttdesc">Cu setările de instalare implicite, <span class="hl">"RALog.txt"</span> este salvat în <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Setează calea către fișierul jurnal <span class="hl">"log.txt"</span> al PPSSPP<br><br><span class="ttdesc">Folosind setările implicite de instalare, <span class="hl">"log.txt"</span> este stocat în <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Setează calea către fișierul jurnal Flycast <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"flycast.log"</span> este stocat în <span class="hllb">directorul de instalare Flycast</span></span>`,
         usecustomfontcolors: "Setează individual culoarea elementelor de text din notificare",
         unlockmsgfontcolor: "Setează culoarea primului element de text",
         titlefontcolor: "Setează culoarea celui de-al doilea element de text",
@@ -906,7 +926,10 @@ export const translations = {
         notifyoverflow: "Setează comportamentul textului care depășește spațiul disponibil în notificări",
         scrollrepeat: `Setează de câte ori va derula textul care depășește spațiul disponibil cât timp notificarea este afișată pe ecran<br><br><span class="ttdesc">Viteza de derulare depinde de timpul de afișare, însă valorile mai mari ale repetării pot să nu fie potrivite pentru toate presetările</span>`,
         setplat: "Afișează notificări pentru completarea fiecărui set de realizări în jocurile compatibile",
-        platsubtype: `Selectează subtipul notificării de <span class="hl">100%</span> pentru personalizare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Joc</span>: Notificarea afișată atunci când toate realizările din joc sunt deblocate</li><li><span class="hl">Set</span>: Notificarea afișată atunci când toate realizările dintr-un singur set sunt deblocate</li></ul></span>`
+        platsubtype: `Selectează subtipul notificării de <span class="hl">100%</span> pentru personalizare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Joc</span>: Notificarea afișată atunci când toate realizările din joc sunt deblocate</li><li><span class="hl">Set</span>: Notificarea afișată atunci când toate realizările dintr-un singur set sunt deblocate</li></ul></span>`,
+        plugins: `Activează suportul pentru încărcarea pluginurilor în aplicație<br><br><span class="ttdesc">Pluginurile extind funcționalitatea aplicației, permițând urmărirea realizărilor și afișarea notificărilor pentru alte platforme și jocuri în cadrul aplicației</span>`,
+        loadplugin: "Încarcă un plugin de pe disc și extrage-l în directorul de pluginuri al aplicației",
+        ratestconnection: "Testează conexiunea la API-ul RetroAchievements folosind datele de autentificare furnizate"
     },
     update: {
         updateavailable: "Actualizare disponibilă",
@@ -1025,6 +1048,43 @@ export const translations = {
                 `URL-ul <span class="hl">paginii jocului</span> de pe site-ul RetroAchievements — este numărul după <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Setează ca implicit pentru RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Testează conexiunea",
+        success: {
+            title: "Conectat",
+            sub: "Conectarea la RetroAchievements a fost realizată cu succes."
+        },
+        failure: {
+            title: "Neconectat",
+            sub: "Conectarea la API-ul RetroAchievements nu a reușit.",
+            reason: {
+                credentials: {
+                    title: "Eroare privind datele de autentificare",
+                    sub: "Trebuie furnizate atât un nume de utilizator RetroAchievements, cât și o cheie API."
+                },
+                decrypt: {
+                    title: "Eroare la decriptare",
+                    sub: "Nu s-a putut decripta cheia API RetroAchievements stocată pe disc. Vă rugăm să introduceți din nou cheia API RetroAchievements."
+                },
+                auth: {
+                    title: "Eroare de autorizare",
+                    sub: "Nu s-a putut accesa RetroAchievements folosind datele de autentificare furnizate. Verificați numele de utilizator și cheia API RetroAchievements."
+                },
+                user: {
+                    title: "Utilizator negăsit",
+                    sub: `Nu a fost găsit niciun utilizator RetroAchievements care să corespundă cu "$rauser". Verificați numele de utilizator RetroAchievements.`
+                },
+                network: {
+                    title: "Eroare de rețea",
+                    sub: "Nu s-a putut accesa RetroAchievements. Verificați conexiunea la internet și încercați din nou."
+                },
+                server: {
+                    title: "Eroare de server",
+                    sub: "Conectarea la RetroAchievements nu a fost posibilă din cauza unei erori de server. Încercați din nou mai târziu."
+                }
+            }
         }
     }
 }

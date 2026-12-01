@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ يتطلب Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 نوفمبر 2026) أو إصدارًا أحدث
+                    <br>
+                    <br>
+                    يجب تفعيل <span class="hl">Flycast > Settings > Advanced > Log to File</span>، مع تفعيل RetroAchievements وتسجيل الدخول
+                    <br>
+                    <br>
+                    باستخدام إعدادات التثبيت الافتراضية، يتم تخزين <span class="hl">"flycast.log"</span> في:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">مجلد تثبيت Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "فشل فك التشفير",
-        radecryptfailuresub: [
-            "تعذّر فك تشفير مفتاح API الخاص بـ RetroAchievements المخزّن على القرص، وقد تمت إزالته الآن من الإعدادات",
-            `يرجى إعادة إدخال مفتاح API الخاص بـ RetroAchievements ضمن <span class="hl">الإعدادات</span> > <span class="hl">RetroAchievements</span> > <span class="hl">مفتاح API</span>`
         ],
         betaunsupported: "نسخة تجريبية غير مدعومة",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "وسائط",
             content: {
-                steamss: "التقاط لقطة شاشة Steam",
-                screenshots: "وسائط إضافية",
+                screenshots: "نوع الوسائط",
                 off: "إيقاف",
                 ssonly: "لقطة شاشة فقط",
                 overlay: "التقاط لقطة شاشة مع تراكب الإشعار",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "تعطيل اختصارات لوحة المفاتيح"
             }
         },
+        plugins: {
+            title: "الإضافات",
+            content: {
+                plugins: "استخدام الإضافات",
+                loadplugin: "تحميل إضافة"
+            }
+        },
         advanced: {
             title: "متقدم",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "مسار ملف السجل",
                 rapercenttype: "نوع النسبة المئوية",
                 hard: "المتقدمة",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `تحديد موقع إشعار التتبع`,
         shortcuts: "تشغيل إشعار اختبار عبر اختصار لوحة المفاتيح. يمكن تخصيص الاختصارات لكل نوع من أنواع الإشعارات",
         noiconcache: `تعطيل تخزين ذاكرة التخزين المؤقت لرموز الإنجازات أثناء تشغيل الألعاب.<br><br><span class="ttdesc">يمكن أن يحسن ذلك بشكل كبير من أداء التطبيق عند تشغيل الألعاب، وقد يحل أيضًا مشكلات التتبع مع الألعاب التي تحتوي على عدد كبير من الإنجازات. ومع ذلك، في الحالات النادرة، قد يؤدي تعطيل ذاكرة التخزين المؤقت للرموز إلى عدم ظهور رموز الإنجازات في الإشعارات</span>`,
-        steamss: "التقاط لقطة شاشة من Steam عند فتح إنجاز",
         screenshots: "حدد نوع الوسائط الإضافية التي سيتم إنشاؤها عند عرض إشعار",
         monitors: "الشاشة التي سيتم التقاطها عند التقاط لقطة الشاشة",
         hdrmode: `التقاط لقطات شاشة باستخدام طريقة متوافقة مع الشاشات التي تستخدم نطاق ديناميكي عالي (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `عرض إشعارات RetroAchievements للألعاب التي يتم محاكاتها عبر PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > الأدوات > تمكين تسجيل الملفات</span> يجب أن تكون مفعّلة</span>`,
         duckstation: `عرض إشعارات RetroAchievements للألعاب التي يتم محاكاتها عبر Duckstation<br><br><span class="ttdesc">❗ يجب تنزيل <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> ونقله إلى <span class="hl">دليل تثبيت Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > الإعدادات > الإنجازات > RAIntegration (للمطورين فقط)</span> يجب تفعيله</span>`,
         ppsspp: `عرض إشعارات RetroAchievements للألعاب المُحاكة عبر PPSSPP<br><br><span class="ttdesc">يجب تمكين <span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> وتكوينه بالإعدادات التالية:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `عرض إشعارات RetroAchievements للألعاب التي تتم محاكاتها عبر Flycast<br><br><span class="ttdesc">❗ يتطلب Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 نوفمبر 2026) أو إصدارًا أحدث</span><br><br><span class="ttdesc">يجب تفعيل <span class="hl">Flycast > Settings > Advanced > Log to File</span>، مع تفعيل RetroAchievements وتسجيل الدخول</span>`,
         retroarchpath: `تحديد مسار <span class="hl">"retroarch.log"</span> الخاص بـ RetroArch<br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم تخزين <span class="hl">"retroarch.log"</span> في <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `تحديد مسار ملف السجل <span class="hl">"dolphin.log"</span> الخاص بـ Dolphin<br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم حفظ <span class="hl">"dolphin.log"</span> في أحد المواقع التالية:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `تحديد مسار ملف السجل <span class="hl">"emulog.txt"</span> الخاص بـ PCSX2<br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم حفظ <span class="hl">"emulog.txt"</span> في <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `تعيين مسار ملف السجل <span class="hl">"RALog.txt"</span> الخاص بـ Duckstation<br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم حفظ <span class="hl">"RALog.txt"</span> في <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `تعيين المسار إلى ملف سجل PPSSPP <span class="hl">"log.txt"</span><br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم تخزين <span class="hl">"log.txt"</span> في <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `تعيين مسار ملف السجل <span class="hl">"flycast.log"</span> الخاص بـ Flycast<br><br><span class="ttdesc">باستخدام إعدادات التثبيت الافتراضية، يتم تخزين <span class="hl">"flycast.log"</span> في <span class="hllb">مجلد تثبيت Flycast</span></span>`,
         usecustomfontcolors: "تحديد لون عناصر النص داخل الإشعار بشكل فردي",
         unlockmsgfontcolor: "تحديد لون عنصر النص الأول",
         titlefontcolor: "تحديد لون عنصر النص الثاني",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "تعيين سلوك النص الذي يتجاوز المساحة المتاحة داخل الإشعارات",
         scrollrepeat: `تعيين عدد مرات تمرير النص الزائد أثناء ظهور الإشعار على الشاشة<br><br><span class="ttdesc">تعتمد سرعة التمرير على مدة العرض، ولكن قد لا تكون قيم التكرار المرتفعة مناسبة لجميع الإعدادات المسبقة</span>`,
         setplat: "عرض إشعارات عند إكمال كل مجموعة إنجازات في الألعاب المتوافقة",
-        platsubtype: `حدد النوع الفرعي لإشعار <span class="hl">100%</span> المراد تخصيصه<br><br><span class="ttdesc" nostar><ul><li><span class="hl">اللعبة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في اللعبة</li><li><span class="hl">المجموعة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في مجموعة إنجازات واحدة</li></ul></span>`
+        platsubtype: `حدد النوع الفرعي لإشعار <span class="hl">100%</span> المراد تخصيصه<br><br><span class="ttdesc" nostar><ul><li><span class="hl">اللعبة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في اللعبة</li><li><span class="hl">المجموعة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في مجموعة إنجازات واحدة</li></ul></span>`,
+        plugins: `تفعيل دعم تحميل الإضافات داخل التطبيق<br><br><span class="ttdesc">تعمل الإضافات على توسيع الوظائف لدعم منصات وألعاب أخرى، مما يتيح تتبع الإنجازات وعرض الإشعارات داخل التطبيق</span>`,
+        loadplugin: "تحميل إضافة من القرص واستخراجها إلى مجلد الإضافات الخاص بالتطبيق",
+        ratestconnection: "اختبار الاتصال بواجهة RetroAchievements API باستخدام بيانات الاعتماد المقدمة"
     },
     update: {
         updateavailable: "تحديث متاح",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `عنوان <span class="hl">URL</span> الخاص <span class="hl">بصفحة اللعبة</span> على موقع RetroAchievements — سيكون الرقم الموجود بعد <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "تعيين كافتراضي لـ RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "اختبار الاتصال",
+        success: {
+            title: "متصل",
+            sub: "تم الاتصال بنجاح بـ RetroAchievements."
+        },
+        failure: {
+            title: "غير متصل",
+            sub: "تعذر الاتصال بواجهة RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "خطأ في بيانات الاعتماد",
+                    sub: "يجب تقديم اسم مستخدم RetroAchievements ومفتاح API."
+                },
+                decrypt: {
+                    title: "فشل فك التشفير",
+                    sub: "تعذر فك تشفير مفتاح RetroAchievements API المخزن على القرص. يُرجى إدخال مفتاح RetroAchievements API مرة أخرى."
+                },
+                auth: {
+                    title: "خطأ في المصادقة",
+                    sub: "تعذر الوصول إلى RetroAchievements باستخدام بيانات الاعتماد المقدمة. يُرجى التحقق من اسم مستخدم RetroAchievements ومفتاح API."
+                },
+                user: {
+                    title: "المستخدم غير موجود",
+                    sub: `لم يتم العثور على أي مستخدم في RetroAchievements يطابق "$rauser". يُرجى التحقق من اسم مستخدم RetroAchievements.`
+                },
+                network: {
+                    title: "خطأ في الشبكة",
+                    sub: "تعذر الوصول إلى RetroAchievements. يُرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى."
+                },
+                server: {
+                    title: "خطأ في الخادم",
+                    sub: "تعذر الاتصال بـ RetroAchievements بسبب خطأ في الخادم. يُرجى المحاولة مرة أخرى لاحقًا."
+                }
+            }
         }
     }
 }

@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ 需要 Flycast <span class="hl">v2.7-308-g40e9377fa</span>（2026 年 11 月 23 日）或更新版本
+                    <br>
+                    <br>
+                    必須啟用 <span class="hl">Flycast > Settings > Advanced > Log to File</span>，並啟用 RetroAchievements 且登入帳號
+                    <br>
+                    <br>
+                    使用預設安裝設定時，<span class="hl">"flycast.log"</span> 會儲存於：
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast 的安裝目錄</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "解密失敗",
-        radecryptfailuresub: [
-            "無法解密儲存在磁碟上的 RetroAchievements API 金鑰，該金鑰現已從設定中清除",
-            `請前往 <span class="hl">設定</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API 金鑰</span> 重新輸入您的 RetroAchievements API 金鑰`
         ],
         betaunsupported: "不支援的Beta版",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "媒體",
             content: {
-                steamss: "進行 Steam 截圖",
-                screenshots: "其他媒體",
+                screenshots: "媒體類型",
                 off: "關閉",
                 ssonly: "僅截圖",
                 overlay: "帶通知疊加的截圖",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "停用鍵盤快捷鍵"
             }
         },
+        plugins: {
+            title: "外掛程式",
+            content: {
+                plugins: "使用外掛程式",
+                loadplugin: "載入外掛程式"
+            }
+        },
         advanced: {
             title: "進階",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "日志文件路徑",
                 rapercenttype: "百分比類型",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `設置追蹤通知的位置`,
         shortcuts: "通過鍵盤快捷鍵觸發測試通知。可以為每種通知類型自定義快捷鍵",
         noiconcache: `啟動遊戲時停用成就圖示快取。<br><br><span class="ttdesc">這可以顯著提升應用程式在啟動遊戲時的效能，也可能解決具有大量成就的遊戲中的追蹤問題。然而，在罕見的情況下，停用圖示快取可能導致通知中缺少成就圖示</span>`,
-        steamss: "解鎖成就時拍攝 Steam 截圖",
         screenshots: "顯示通知時創建的其他媒體類型",
         monitors: "拍攝截圖的顯示器",
         hdrmode: `使用與支援高動態範圍（HDR）顯示器兼容的方法進行截圖`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `顯示 RetroAchievements 通知，適用於透過 PCSX2 模擬的遊戲<br><br><span class="ttdesc"><span class="hl">PCSX2 > 工具 > 啟用文件日誌</span> 必須啟用</span>`,
         duckstation: `顯示透過 Duckstation 模擬的遊戲的 RetroAchievements 通知<br><br><span class="ttdesc">❗ 檔案 <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> 必須下載並移動到 <span class="hl">Duckstation 的安裝目錄</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > 設定 > 成就 > RAIntegration（僅限開發者）</span> 必須啟用</span>`,
         ppsspp: `為透過 PPSSPP 模擬的遊戲顯示 RetroAchievements 通知<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> 必須啟用並依照以下設定進行配置：<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `為透過 Flycast 模擬的遊戲顯示 RetroAchievements 通知<br><br><span class="ttdesc">❗ 需要 Flycast <span class="hl">v2.7-308-g40e9377fa</span>（2026 年 11 月 23 日）或更新版本</span><br><br><span class="ttdesc">必須啟用 <span class="hl">Flycast > Settings > Advanced > Log to File</span>，並啟用 RetroAchievements 且登入帳號</span>`,
         retroarchpath: `設置 RetroArch 的 <span class="hl">"retroarch.log"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"retroarch.log"</span> 儲存在 <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `設置 Dolphin 的 <span class="hl">"dolphin.log"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"dolphin.log"</span> 儲存在以下位置之一：<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `設定 PCSX2 的 <span class="hl">"emulog.txt"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"emulog.txt"</span> 檔案儲存於 <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `設置 Duckstation 的 <span class="hl">"RALog.txt"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"RALog.txt"</span> 檔案保存在 <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `設定 PPSSPP 的日誌檔案 <span class="hl">"log.txt"</span> 路徑<br><br><span class="ttdesc">使用預設安裝設定時，<span class="hl">"log.txt"</span> 會儲存在 <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `設定 Flycast 的 <span class="hl">"flycast.log"</span> 記錄檔路徑<br><br><span class="ttdesc">使用預設安裝設定時，<span class="hl">"flycast.log"</span> 會儲存於 <span class="hllb">Flycast 的安裝目錄</span></span>`,
         usecustomfontcolors: "單獨設定通知內文字元素的顏色",
         unlockmsgfontcolor: "設定第一個文字元素的顏色",
         titlefontcolor: "設定第二個文字元素的顏色",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "設定通知中文字溢出時的處理方式",
         scrollrepeat: `設定通知顯示期間溢出文字的捲動次數<br><br><span class="ttdesc">捲動速度取決於顯示時間，但較高的重複次數可能不適用於所有預設設定</span>`,
         setplat: "在相容的遊戲中，於每個成就組合完成時顯示通知",
-        platsubtype: `選擇要自訂的 <span class="hl">100%</span> 通知子類型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">遊戲</span>：當遊戲中的所有成就都解鎖時顯示的通知</li><li><span class="hl">組合</span>：當單一成就組合中的所有成就都解鎖時顯示的通知</li></ul></span>`
+        platsubtype: `選擇要自訂的 <span class="hl">100%</span> 通知子類型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">遊戲</span>：當遊戲中的所有成就都解鎖時顯示的通知</li><li><span class="hl">組合</span>：當單一成就組合中的所有成就都解鎖時顯示的通知</li></ul></span>`,
+        plugins: `啟用應用程式內載入外掛程式的支援<br><br><span class="ttdesc">外掛程式可擴充其他平台／遊戲的功能，以便在應用程式內追蹤成就並顯示通知</span>`,
+        loadplugin: "從磁碟載入外掛程式，並將其解壓縮至應用程式的外掛程式目錄",
+        ratestconnection: "使用提供的憑證測試與 RetroAchievements API 的連線"
     },
     update: {
         updateavailable: "有可用更新",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `RetroAchievements 網站上的 <span class="hl">遊戲頁面</span> URL —— 即 <span class="hl">game/</span> 之後的數字：<code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "設為 RetroAchievements 預設項目"
+        }
+    },
+    raconnection: {
+        title: "測試連線",
+        success: {
+            title: "已連線",
+            sub: "已成功連線至 RetroAchievements。"
+        },
+        failure: {
+            title: "未連線",
+            sub: "無法連線至 RetroAchievements API。",
+            reason: {
+                credentials: {
+                    title: "憑證錯誤",
+                    sub: "必須同時提供 RetroAchievements 使用者名稱和 API 金鑰。"
+                },
+                decrypt: {
+                    title: "解密失敗",
+                    sub: "無法解密儲存在磁碟上的 RetroAchievements API 金鑰。請重新輸入您的 RetroAchievements API 金鑰。"
+                },
+                auth: {
+                    title: "授權錯誤",
+                    sub: "無法使用提供的憑證連線至 RetroAchievements。請檢查您的 RetroAchievements 使用者名稱／API 金鑰。"
+                },
+                user: {
+                    title: "找不到使用者",
+                    sub: `找不到符合 "$rauser" 的 RetroAchievements 使用者。請檢查您的 RetroAchievements 使用者名稱。`
+                },
+                network: {
+                    title: "網路錯誤",
+                    sub: "無法連線至 RetroAchievements。請檢查您的網際網路連線，然後再試一次。"
+                },
+                server: {
+                    title: "伺服器錯誤",
+                    sub: "由於伺服器錯誤，無法連線至 RetroAchievements。請稍後再試。"
+                }
+            }
         }
     }
 }

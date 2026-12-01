@@ -1478,8 +1478,17 @@ button.optbtn#restorepath:empty {
     background-color: var(--mediumgrey);
     padding: 0.5rem;
     border-radius: var(--elembr);
-    font-size: 0.55rem;
     text-align: center;
+}
+
+.wrapper#contentcontainer:has(.addhtml div#raconnection[failure]) > .contenttitle {
+    --primary: red;
+    --primarygradient: radial-gradient(circle,var(--primary),color-mix(in srgb,var(--primary),black 35%));
+}
+
+.addhtml div#raconnection > span:first-child {
+    font-weight: bold;
+    text-transform: uppercase;
 }
 
 @media (orientation: portrait) {

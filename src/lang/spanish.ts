@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Requiere Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 de nov. de 2026) o una versión posterior
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> debe estar habilitado, con RetroAchievements activado y con la sesión iniciada
+                    <br>
+                    <br>
+                    Con la configuración de instalación predeterminada, <span class="hl">"flycast.log"</span> se almacena en:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">El directorio de instalación de Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Error de descifrado",
-        radecryptfailuresub: [
-            "No se ha podido descifrar la clave API de RetroAchievements almacenada en el disco, que ahora se ha eliminado de la configuración",
-            `Vuelve a introducir tu clave API de RetroAchievements en <span class="hl">Configuración</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Clave API</span>`
         ],
         betaunsupported: "Beta no soportada",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Medios",
             content: {
-                steamss: "Tomar captura de pantalla de Steam",
-                screenshots: "Medios adicionales",
+                screenshots: "Tipo de medio",
                 off: "Apagado",
                 ssonly: "Solo Captura de Pantalla",
                 overlay: "Captura de pantalla con superposición de notificación",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Desactivar atajos de teclado"
             }
         },
+        plugins: {
+            title: "Complementos",
+            content: {
+                plugins: "Usar complementos",
+                loadplugin: "Cargar complemento"
+            }
+        },
         advanced: {
             title: "Avanzado",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Ruta del archivo de registro",
                 rapercenttype: "Tipo de porcentaje",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Establecer la posición de la notificación de seguimiento`,
         shortcuts: "Activar una notificación de prueba a través de un acceso directo de teclado. Los accesos directos se pueden personalizar para cada tipo de notificación",
         noiconcache: `Desactiva la caché de iconos de logros al iniciar los juegos.<br><br><span class="ttdesc">Esto puede mejorar significativamente el rendimiento de la aplicación al iniciar los juegos y también puede resolver problemas de seguimiento con juegos que tienen un gran número de logros. Sin embargo, en casos raros, desactivar la caché de iconos puede resultar en la ausencia de iconos de logros en las notificaciones</span>`,
-        steamss: "Tomar una captura de pantalla de Steam cuando se desbloquee un logro",
         screenshots: "Seleccionar el tipo de medios adicionales que se crearán cuando se muestre una notificación",
         monitors: "El monitor que se capturará al tomar la captura de pantalla",
         hdrmode: `Captura de pantalla utilizando un método compatible con monitores que utilizan High Dynamic Range (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `Mostrar notificaciones de RetroAchievements para los juegos emulados a través de PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Herramientas > Habilitar registro de archivos</span> debe estar habilitado</span>`,
         duckstation: `Mostrar notificaciones de RetroAchievements para juegos emulados a través de Duckstation<br><br><span class="ttdesc">❗ El archivo <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> debe ser descargado y movido a <span class="hl">el directorio de instalación de Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Configuración > Logros > RAIntegration (Solo para desarrolladores)</span> debe estar habilitado</span>`,
         ppsspp: `Mostrar notificaciones de RetroAchievements para juegos emulados a través de PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> debe estar habilitado y configurado con los siguientes ajustes:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Mostrar notificaciones de RetroAchievements para juegos emulados mediante Flycast<br><br><span class="ttdesc">❗ Requiere Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 de nov. de 2026) o una versión posterior</span><br><br><span class="ttdesc">Debe estar habilitado <span class="hl">Flycast > Settings > Advanced > Log to File</span>, con RetroAchievements activado y con la sesión iniciada</span>`,
         retroarchpath: `Establecer la ruta al archivo de registro <span class="hl">"retroarch.log"</span> de RetroArch<br><br><span class="ttdesc">Usando la configuración de instalación predeterminada, <span class="hl">"retroarch.log"</span> se guarda en <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Establecer la ruta al archivo de registro <span class="hl">"dolphin.log"</span> de Dolphin<br><br><span class="ttdesc">Usando la configuración de instalación predeterminada, <span class="hl">"dolphin.log"</span> se guarda en una de las siguientes ubicaciones:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Establecer la ruta al archivo de registro <span class="hl">"emulog.txt"</span> de PCSX2<br><br><span class="ttdesc">Usando la configuración de instalación predeterminada, <span class="hl">"emulog.txt"</span> se guarda en <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Establece la ruta al archivo de registro <span class="hl">"RALog.txt"</span> de Duckstation<br><br><span class="ttdesc">Con la configuración predeterminada de instalación, el archivo <span class="hl">"RALog.txt"</span> se guarda en <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Establecer la ruta al archivo de registro <span class="hl">"log.txt"</span> de PPSSPP<br><br><span class="ttdesc">Usando la configuración de instalación predeterminada, <span class="hl">"log.txt"</span> se guarda en <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Establecer la ruta al archivo de registro <span class="hl">"flycast.log"</span> de Flycast<br><br><span class="ttdesc">Con la configuración de instalación predeterminada, <span class="hl">"flycast.log"</span> se almacena en el <span class="hllb">directorio de instalación de Flycast</span></span>`,
         usecustomfontcolors: "Configurar individualmente el color de los elementos de texto en la notificación",
         unlockmsgfontcolor: "Configurar el color del primer elemento de texto",
         titlefontcolor: "Configurar el color del segundo elemento de texto",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Establece el comportamiento del texto que se desborda en las notificaciones",
         scrollrepeat: `Establece cuántas veces se desplazará el texto desbordado mientras la notificación esté en pantalla<br><br><span class="ttdesc">La velocidad de desplazamiento depende del tiempo de visualización, pero los valores de repetición más altos pueden no ser adecuados para todos los ajustes preestablecidos</span>`,
         setplat: "Mostrar notificaciones al completar cada conjunto de logros en juegos compatibles",
-        platsubtype: `Selecciona el subtipo de notificación <span class="hl">100%</span> que deseas personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Juego</span>: La notificación que se muestra cuando se desbloquean todos los logros del juego</li><li><span class="hl">Conjunto</span>: La notificación que se muestra cuando se desbloquean todos los logros de un único conjunto de logros</li></ul></span>`
+        platsubtype: `Selecciona el subtipo de notificación <span class="hl">100%</span> que deseas personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Juego</span>: La notificación que se muestra cuando se desbloquean todos los logros del juego</li><li><span class="hl">Conjunto</span>: La notificación que se muestra cuando se desbloquean todos los logros de un único conjunto de logros</li></ul></span>`,
+        plugins: `Habilitar la compatibilidad con la carga de complementos dentro de la aplicación<br><br><span class="ttdesc">Los complementos amplían la funcionalidad de otras plataformas/juegos para realizar un seguimiento de los logros y mostrar notificaciones dentro de la aplicación</span>`,
+        loadplugin: "Cargar un complemento desde el disco y extraerlo en el directorio de complementos de la aplicación",
+        ratestconnection: "Probar la conexión a la API de RetroAchievements con las credenciales proporcionadas"
     },
     update: {
         updateavailable: "Actualización disponible",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `La <span class="hl">URL</span> de la <span class="hl">página del juego</span> en el sitio de RetroAchievements: es el número que aparece después de <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Establecer como predeterminado para RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Probar conexión",
+        success: {
+            title: "Conectado",
+            sub: "Se ha conectado correctamente a RetroAchievements."
+        },
+        failure: {
+            title: "No conectado",
+            sub: "No se ha podido conectar a la API de RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Error de credenciales",
+                    sub: "Se deben proporcionar tanto un nombre de usuario de RetroAchievements como una clave API."
+                },
+                decrypt: {
+                    title: "Error de descifrado",
+                    sub: "No se ha podido descifrar la clave API de RetroAchievements almacenada en el disco. Vuelve a introducir tu clave API de RetroAchievements."
+                },
+                auth: {
+                    title: "Error de autorización",
+                    sub: "No se ha podido acceder a RetroAchievements con las credenciales proporcionadas. Comprueba tu nombre de usuario/clave API de RetroAchievements."
+                },
+                user: {
+                    title: "Usuario no encontrado",
+                    sub: `No se ha encontrado ningún usuario de RetroAchievements que coincida con "$rauser". Comprueba tu nombre de usuario de RetroAchievements.`
+                },
+                network: {
+                    title: "Error de red",
+                    sub: "No se ha podido acceder a RetroAchievements. Comprueba tu conexión a Internet e inténtalo de nuevo."
+                },
+                server: {
+                    title: "Error del servidor",
+                    sub: "No se ha podido conectar a RetroAchievements debido a un error del servidor. Inténtalo de nuevo más tarde."
+                }
+            }
         }
     }
 }

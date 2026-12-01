@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Требуется Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 ноября 2026 г.) или новее
+                    <br>
+                    <br>
+                    Необходимо включить параметр <span class="hl">Flycast > Settings > Advanced > Log to File</span>, а также активировать RetroAchievements и войти в аккаунт
+                    <br>
+                    <br>
+                    При стандартных настройках установки файл <span class="hl">"flycast.log"</span> находится в:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Папке установки Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Ошибка расшифровки",
-        radecryptfailuresub: [
-            "Не удалось расшифровать сохранённый на диске API-ключ RetroAchievements. Он был удалён из конфигурации",
-            `Пожалуйста, повторно введите свой API-ключ RetroAchievements в разделе <span class="hl">Настройки</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-ключ</span>`
         ],
         betaunsupported: "Неподдерживаемая Beta-версия",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Медиа",
             content: {
-                steamss: "Сделать скриншот Steam",
-                screenshots: "Дополнительные медиа",
+                screenshots: "Тип медиа",
                 off: "Отключено",
                 ssonly: "Только скриншот",
                 overlay: "Скриншот с наложением уведомления",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Отключить сочетания клавиш"
             }
         },
+        plugins: {
+            title: "Плагины",
+            content: {
+                plugins: "Использовать плагины",
+                loadplugin: "Загрузить плагин"
+            }
+        },
         advanced: {
             title: "Расширенные настройки",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Путь к лог-файлу",
                 rapercenttype: "Тип процента",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Установите позицию уведомления отслеживания`,
         shortcuts: "Вызвать тестовое уведомление с помощью сочетания клавиш. Сочетания клавиш можно настроить для каждого типа уведомления",
         noiconcache: `Отключает кэширование иконок достижений при запуске игр.<br><br><span class="ttdesc">Это может значительно улучшить производительность приложения при запуске игр и также решить проблемы с отслеживанием в играх, которые имеют большое количество достижений. Однако в редких случаях отключение кэширования иконок может привести к отсутствию иконок достижений в уведомлениях</span>`,
-        steamss: "Сделать скриншот Steam при разблокировке достижения",
         screenshots: "Выберите тип дополнительных медиафайлов, создаваемых при отображении уведомления",
         monitors: "Монитор, который будет захвачен при создании скриншота",
         hdrmode: `Сделать скриншоты с использованием метода, совместимого с мониторами, поддерживающими High Dynamic Range (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `Отображать уведомления RetroAchievements для игр, эмулируемых через PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Инструменты > Включить запись в файл</span> должен быть включен</span>`,
         duckstation: `Отображать уведомления RetroAchievements для игр, эмулируемых через Duckstation<br><br><span class="ttdesc">❗ Файл <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> должен быть загружен и перемещен в <span class="hl">каталог установки Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Настройки > Достижения > RAIntegration (Только для разработчиков)</span> должен быть включен</span>`,
         ppsspp: `Отображать уведомления RetroAchievements для игр, эмулируемых через PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> должно быть включено и настроено со следующими параметрами:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Отображать уведомления RetroAchievements для игр, эмулируемых через Flycast<br><br><span class="ttdesc">❗ Требуется Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 ноября 2026 г.) или новее</span><br><br><span class="ttdesc">Необходимо включить параметр <span class="hl">Flycast > Settings > Advanced > Log to File</span>, а также активировать RetroAchievements и войти в аккаунт</span>`,
         retroarchpath: `Установите путь к файлу журнала RetroArch <span class="hl">"retroarch.log"</span><br><br><span class="ttdesc">При установке по умолчанию, <span class="hl">"retroarch.log"</span> сохраняется в <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Установите путь к файлу журнала Dolphin <span class="hl">"dolphin.log"</span><br><br><span class="ttdesc">При установке по умолчанию, <span class="hl">"dolphin.log"</span> сохраняется в одном из следующих мест:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Установите путь к файлу журнала <span class="hl">"emulog.txt"</span> PCSX2<br><br><span class="ttdesc">При установке по умолчанию, <span class="hl">"emulog.txt"</span> сохраняется в <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Установите путь к файлу журнала <span class="hl">"RALog.txt"</span> Duckstation<br><br><span class="ttdesc">С настройками по умолчанию, <span class="hl">"RALog.txt"</span> сохраняется в <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Укажите путь к файлу журнала PPSSPP <span class="hl">"log.txt"</span><br><br><span class="ttdesc">При использовании настроек установки по умолчанию, <span class="hl">"log.txt"</span> сохраняется в <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Укажите путь к файлу журнала Flycast <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">При стандартных настройках установки файл <span class="hl">"flycast.log"</span> находится в <span class="hllb">папке установки Flycast</span></span>`,
         usecustomfontcolors: "Индивидуально установить цвет текстовых элементов в уведомлении",
         unlockmsgfontcolor: "Установить цвет первого текстового элемента",
         titlefontcolor: "Установить цвет второго текстового элемента",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Задать поведение текста, выходящего за пределы доступной области уведомлений",
         scrollrepeat: `Задать количество прокруток переполняющегося текста, пока уведомление находится на экране<br><br><span class="ttdesc">Скорость прокрутки зависит от времени отображения, однако высокие значения повтора могут подходить не для всех предустановок</span>`,
         setplat: "Отображать уведомления о завершении каждого набора достижений в совместимых играх",
-        platsubtype: `Выберите подтип уведомления <span class="hl">100%</span> для настройки<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Игра</span>: Уведомление, отображаемое при разблокировке всех достижений в игре</li><li><span class="hl">Набор</span>: Уведомление, отображаемое при разблокировке всех достижений в одном наборе</li></ul></span>`
+        platsubtype: `Выберите подтип уведомления <span class="hl">100%</span> для настройки<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Игра</span>: Уведомление, отображаемое при разблокировке всех достижений в игре</li><li><span class="hl">Набор</span>: Уведомление, отображаемое при разблокировке всех достижений в одном наборе</li></ul></span>`,
+        plugins: `Включить поддержку загрузки плагинов в приложении<br><br><span class="ttdesc">Плагины расширяют функциональность приложения, позволяя отслеживать достижения и отображать уведомления для других платформ и игр</span>`,
+        loadplugin: "Загрузить плагин с диска и распаковать его в папку плагинов приложения",
+        ratestconnection: "Проверить подключение к API RetroAchievements с использованием указанных учётных данных"
     },
     update: {
         updateavailable: "Доступно обновление",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `URL <span class="hl">страницы игры</span> на сайте RetroAchievements — это число после <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Использовать по умолчанию для RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Проверить подключение",
+        success: {
+            title: "Подключено",
+            sub: "Подключение к RetroAchievements успешно установлено."
+        },
+        failure: {
+            title: "Не подключено",
+            sub: "Не удалось подключиться к API RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Ошибка учётных данных",
+                    sub: "Необходимо указать имя пользователя RetroAchievements и API-ключ."
+                },
+                decrypt: {
+                    title: "Ошибка расшифровки",
+                    sub: "Не удалось расшифровать API-ключ RetroAchievements, сохранённый на диске. Пожалуйста, введите API-ключ RetroAchievements повторно."
+                },
+                auth: {
+                    title: "Ошибка авторизации",
+                    sub: "Не удалось подключиться к RetroAchievements с указанными учётными данными. Проверьте имя пользователя и API-ключ RetroAchievements."
+                },
+                user: {
+                    title: "Пользователь не найден",
+                    sub: `Пользователь RetroAchievements с именем "$rauser" не найден. Проверьте имя пользователя RetroAchievements.`
+                },
+                network: {
+                    title: "Ошибка сети",
+                    sub: "Не удалось подключиться к RetroAchievements. Проверьте подключение к Интернету и попробуйте снова."
+                },
+                server: {
+                    title: "Ошибка сервера",
+                    sub: "Не удалось подключиться к RetroAchievements из-за ошибки сервера. Пожалуйста, попробуйте позже."
+                }
+            }
         }
     }
 }

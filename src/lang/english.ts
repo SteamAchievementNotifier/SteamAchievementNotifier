@@ -265,8 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Take Steam Screenshot",
-                screenshots: "Additional Media",
+                screenshots: "Media Type",
                 off: "Off",
                 ssonly: "Screenshot Only",
                 overlay: "Screenshot with Notification Overlay",
@@ -675,8 +674,7 @@ export const translations = {
         nowtrackingpos: `Set the position of the tracking notification`,
         shortcuts: "Trigger a Test Notification via a keyboard shortcut. Shortcuts can be customised for each notification type",
         noiconcache: `Disable caching achievement icons while launching games<br><br><span class="ttdesc">This can greatly improve in-app performance when launching games, and may also resolve tracking issues with games that have a large number of achievements. However, in rare instances, disabling icon caching may result in missing achievement icons in notifications</span>`,
-        steamss: "Take a Steam screenshot when an achievement is unlocked",
-        screenshots: "Select the type of Additional Media to create when a notification is displayed",
+        screenshots: "Select the type of media to create when a notification is displayed",
         monitors: "The monitor that will be captured when taking the screenshot",
         hdrmode: `Take screenshots using a method compatible with monitors using High Dynamic Range (HDR)`,
         ovpos: "The position of the notification overlay within the screenshot",

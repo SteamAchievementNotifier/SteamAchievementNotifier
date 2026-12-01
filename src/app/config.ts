@@ -266,7 +266,6 @@ export const sanconfig = {
                 nowtrackingscale: 100,
                 nowtrackingpos: "bottomright",
                 shortcuts: false,
-                steamss: false,
                 screenshots: "off",
                 ssmode: "screen",
                 hdrmode: false,

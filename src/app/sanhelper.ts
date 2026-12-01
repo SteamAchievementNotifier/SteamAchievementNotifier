@@ -50,7 +50,6 @@ const noreload = (elem: HTMLElement) => {
 
 const deps = new Map<string,(string | null)[][]>([
     ["keypressrs",[
-        ["steamss",null],
         ["customtrigger","notifications"]
     ]],
     ["hdr",[
@@ -832,7 +831,7 @@ export const sanhelper = {
                 #settingscontent .rect:not([plugin]),
                 #settingscontent > .cont:has(button${settingsbtns.map(id => `#${id}`).join(",")}) > .optcont > button
             `)!.forEach(elem => {
-                if (!elem) return
+                if (!elem || elem.closest("#raemuswrapper")) return // Prevents duplicate tooltips for `#raemuswrapper`, which are set in `loadadditionaltooltips()`
 
                 requestAnimationFrame(async () => {
                     const tt = tippy(settingsbtns.includes(elem.id) ? `#${elem.id}` : `
@@ -1208,7 +1207,7 @@ export const sanhelper = {
     presskeys: (keys: (string | number)[]) => setTimeout(() => process.platform === "win32" ? sanhelper_rs.pressKeysWin32(keys as number[]) : sanhelper_rs.pressKeysLinux(keys as string[]),100),
     triggerkeypress: async (hotkeys: (string | number)[]) => {
         const { log } = await import("./log")
-        if (process.platform === "linux" && sanhelper.depsinstalled("keypressrs","media")) return log.write("WARN",`Unable to trigger keypress: "xdotool" dependency not installed`) // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        if (process.platform === "linux" && sanhelper.depsinstalled("keypressrs","notifications")) return log.write("WARN",`Unable to trigger keypress: "xdotool" dependency not installed`) // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
         if (!hotkeys?.length) return log.write("WARN",`No valid keys provided to trigger keypress/combo`)
 
         sanhelper.presskeys(hotkeys)

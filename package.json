@@ -26,7 +26,7 @@
         "@types/fs-extra": "^11.0.4",
         "@types/semver": "^7.8.0",
         "@types/sortablejs": "^1.15.8",
-        "electron": "^44.5.1",
+        "electron": "^45.5.0",
         "electron-builder": "^26.15.7",
         "patch-package": "^8.0.1",
         "typescript": "^6.0.2"

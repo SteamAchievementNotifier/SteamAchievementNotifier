@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Απαιτείται το Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Νοεμβρίου 2026) ή νεότερη έκδοση
+                    <br>
+                    <br>
+                    Η επιλογή <span class="hl">Flycast > Settings > Advanced > Log to File</span> πρέπει να είναι ενεργοποιημένη, όπως και το RetroAchievements, και πρέπει να είστε συνδεδεμένοι
+                    <br>
+                    <br>
+                    Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"flycast.log"</span> αποθηκεύεται στη θέση:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Κατάλογος εγκατάστασης του Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Αποτυχία αποκρυπτογράφησης",
-        radecryptfailuresub: [
-            "Δεν ήταν δυνατή η αποκρυπτογράφηση του κλειδιού API του RetroAchievements που είναι αποθηκευμένο στον δίσκο, το οποίο έχει πλέον διαγραφεί από τις ρυθμίσεις παραμέτρων",
-            `Παρακαλώ εισαγάγετε ξανά το κλειδί API του RetroAchievements στην ενότητα <span class="hl">Ρυθμίσεις</span> > <span class="hl">RetroAchievements</span> > <span class="hl">Κλειδί API</span>`
         ],
         betaunsupported: "Μη υποστηριζόμενη Beta",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Πολυμέσα",
             content: {
-                steamss: "Λήψη στιγμιότυπου Steam",
-                screenshots: "Πρόσθετα μέσα",
+                screenshots: "Τύπος πολυμέσων",
                 off: "Απενεργοποίηση",
                 ssonly: "Μόνο στιγμιότυπο οθόνης",
                 overlay: "Στιγμιότυπο με επικάλυψη ειδοποιήσεων",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Απενεργοποίηση Συντομεύσεων Πληκτρολογίου"
             }
         },
+        plugins: {
+            title: "Πρόσθετα",
+            content: {
+                plugins: "Χρήση πρόσθετων",
+                loadplugin: "Φόρτωση πρόσθετου"
+            }
+        },
         advanced: {
             title: "Προχωρημένες ρυθμίσεις",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Διαδρομή αρχείου καταγραφής",
                 rapercenttype: "Τύπος ποσοστού",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Ορίστε τη θέση της ειδοποίησης καταγραφής`,
         shortcuts: "Ενεργοποίηση δοκιμαστικής ειδοποίησης μέσω συντόμευσης πληκτρολογίου. Οι συντομεύσεις μπορούν να προσαρμοστούν για κάθε τύπο ειδοποίησης",
         noiconcache: `Απενεργοποιεί την προσωρινή μνήμη εικονιδίων επιτευγμάτων κατά την εκκίνηση των παιχνιδιών.<br><br><span class="ttdesc">Αυτό μπορεί να βελτιώσει σημαντικά την απόδοση της εφαρμογής κατά την εκκίνηση των παιχνιδιών και μπορεί επίσης να λύσει προβλήματα παρακολούθησης με παιχνίδια που έχουν μεγάλο αριθμό επιτευγμάτων. Ωστόσο, σε σπάνιες περιπτώσεις, η απενεργοποίηση της προσωρινής μνήμης εικονιδίων μπορεί να οδηγήσει σε ελλείψεις εικονιδίων επιτευγμάτων στις ειδοποιήσεις</span>`,
-        steamss: "Λήψη στιγμιότυπου Steam όταν ξεκλειδώνεται ένα επίτευγμα",
         screenshots: "Επιλέξτε τον τύπο Πρόσθετων Πολυμέσων που θα δημιουργηθεί όταν εμφανίζεται μια ειδοποίηση",
         monitors: "Ο οθονη που θα καταγραφεί κατά τη λήψη του στιγμιότυπου",
         hdrmode: `Λήψη στιγμιοτύπων οθόνης χρησιμοποιώντας μέθοδο συμβατή με οθόνες που χρησιμοποιούν Υψηλή Δυναμική Περιοχή (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `Εμφάνιση ειδοποιήσεων RetroAchievements για παιχνίδια που προσομοιώνονται μέσω του PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Εργαλεία > Ενεργοποίηση καταγραφής αρχείων</span> πρέπει να είναι ενεργοποιημένο</span>`,
         duckstation: `Εμφάνιση ειδοποιήσεων RetroAchievements για παιχνίδια που προσομοιώνονται μέσω του Duckstation<br><br><span class="ttdesc">❗ Το αρχείο <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> πρέπει να κατέβει και να μεταφερθεί στον <span class="hl">φάκελο εγκατάστασης του Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Ρυθμίσεις > Επιτεύγματα > RAIntegration (Μόνο για προγραμματιστές)</span> πρέπει να είναι ενεργοποιημένο</span>`,
         ppsspp: `Εμφάνιση ειδοποιήσεων RetroAchievements για παιχνίδια που εξομοιώνονται μέσω PPSSPP<br><br><span class="ttdesc"><span class="hl">Ρυθμίσεις > Εργαλεία > Εργαλεία προγραμματιστή > Γενικά > Καταγραφή σε αρχείο</span> πρέπει να είναι ενεργοποιημένο και ρυθμισμένο με τις ακόλουθες ρυθμίσεις:<br><br><ul><li><span class="hllb">Επιτεύγματα</span>: <span class="hlgreen">Πληροφορίες</span></span>`,
+        flycast: `Εμφάνιση ειδοποιήσεων RetroAchievements για παιχνίδια που εξομοιώνονται μέσω του Flycast<br><br><span class="ttdesc">❗ Απαιτείται το Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Νοεμβρίου 2026) ή νεότερη έκδοση</span><br><br><span class="ttdesc">Η επιλογή <span class="hl">Flycast > Settings > Advanced > Log to File</span> πρέπει να είναι ενεργοποιημένη, όπως και το RetroAchievements, και πρέπει να είστε συνδεδεμένοι</span>`,
         retroarchpath: `Ορίστε τη διαδρομή για το <span class="hl">"retroarch.log"</span> αρχείο καταγραφής του RetroArch<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"retroarch.log"</span> αποθηκεύεται στο <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Ορίστε τη διαδρομή για το <span class="hl">"dolphin.log"</span> αρχείο καταγραφής του Dolphin<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"dolphin.log"</span> αποθηκεύεται σε μία από τις εξής τοποθεσίες:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Ορίστε τη διαδρομή προς το αρχείο καταγραφής <span class="hl">"emulog.txt"</span> του PCSX2<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"emulog.txt"</span> αποθηκεύεται στο <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Ορίστε τη διαδρομή για το αρχείο καταγραφής <span class="hl">"RALog.txt"</span> του Duckstation<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"RALog.txt"</span> αποθηκεύεται στο <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Ορισμός της διαδρομής προς το αρχείο καταγραφής <span class="hl">"log.txt"</span> του PPSSPP<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"log.txt"</span> αποθηκεύεται στο <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Ορισμός της διαδρομής προς το αρχείο καταγραφής <span class="hl">"flycast.log"</span> του Flycast<br><br><span class="ttdesc">Με τις προεπιλεγμένες ρυθμίσεις εγκατάστασης, το <span class="hl">"flycast.log"</span> αποθηκεύεται στον <span class="hllb">κατάλογο εγκατάστασης του Flycast</span></span>`,
         usecustomfontcolors: "Ορίστε το χρώμα των στοιχείων κειμένου στην ειδοποίηση ξεχωριστά",
         unlockmsgfontcolor: "Ορίστε το χρώμα του πρώτου στοιχείου κειμένου",
         titlefontcolor: "Ορίστε το χρώμα του δεύτερου στοιχείου κειμένου",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Ορισμός της συμπεριφοράς του κειμένου που υπερχειλίζει στις ειδοποιήσεις",
         scrollrepeat: `Ορισμός του αριθμού των φορών που θα γίνεται κύλιση του κειμένου που υπερχειλίζει όσο η ειδοποίηση παραμένει στην οθόνη<br><br><span class="ttdesc">Η ταχύτητα κύλισης εξαρτάται από τη Διάρκεια Εμφάνισης, αλλά οι υψηλότερες τιμές επανάληψης ενδέχεται να μην είναι κατάλληλες για όλες τις προεπιλογές</span>`,
         setplat: "Εμφάνιση ειδοποιήσεων για την ολοκλήρωση κάθε σετ επιτευγμάτων σε συμβατά παιχνίδια",
-        platsubtype: `Επιλέξτε τον υποτύπο ειδοποίησης <span class="hl">100%</span> για προσαρμογή<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Παιχνίδι</span>: Η ειδοποίηση που εμφανίζεται όταν ξεκλειδωθούν όλα τα επιτεύγματα του παιχνιδιού</li><li><span class="hl">Σετ</span>: Η ειδοποίηση που εμφανίζεται όταν ξεκλειδωθούν όλα τα επιτεύγματα ενός μεμονωμένου σετ επιτευγμάτων</li></ul></span>`
+        platsubtype: `Επιλέξτε τον υποτύπο ειδοποίησης <span class="hl">100%</span> για προσαρμογή<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Παιχνίδι</span>: Η ειδοποίηση που εμφανίζεται όταν ξεκλειδωθούν όλα τα επιτεύγματα του παιχνιδιού</li><li><span class="hl">Σετ</span>: Η ειδοποίηση που εμφανίζεται όταν ξεκλειδωθούν όλα τα επιτεύγματα ενός μεμονωμένου σετ επιτευγμάτων</li></ul></span>`,
+        plugins: `Ενεργοποίηση υποστήριξης φόρτωσης πρόσθετων εντός της εφαρμογής<br><br><span class="ttdesc">Τα πρόσθετα επεκτείνουν τη λειτουργικότητα για άλλες πλατφόρμες/παιχνίδια, επιτρέποντας την παρακολούθηση επιτευγμάτων και την εμφάνιση ειδοποιήσεων μέσα στην εφαρμογή</span>`,
+        loadplugin: "Φόρτωση ενός πρόσθετου από τον δίσκο και εξαγωγή του στον κατάλογο πρόσθετων της εφαρμογής",
+        ratestconnection: "Δοκιμή σύνδεσης με το API του RetroAchievements χρησιμοποιώντας τα παρεχόμενα διαπιστευτήρια"
     },
     update: {
         updateavailable: "Διαθέσιμη ενημέρωση",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `Το <span class="hl">URL</span> της <span class="hl">σελίδας του παιχνιδιού</span> στον ιστότοπο του RetroAchievements — είναι ο αριθμός που εμφανίζεται μετά το <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Ορισμός ως προεπιλογή για το RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Δοκιμή σύνδεσης",
+        success: {
+            title: "Συνδέθηκε",
+            sub: "Η σύνδεση με το RetroAchievements πραγματοποιήθηκε με επιτυχία."
+        },
+        failure: {
+            title: "Δεν υπάρχει σύνδεση",
+            sub: "Δεν ήταν δυνατή η σύνδεση με το API του RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Σφάλμα διαπιστευτηρίων",
+                    sub: "Πρέπει να δοθούν τόσο ένα όνομα χρήστη RetroAchievements όσο και ένα κλειδί API."
+                },
+                decrypt: {
+                    title: "Αποτυχία αποκρυπτογράφησης",
+                    sub: "Δεν ήταν δυνατή η αποκρυπτογράφηση του κλειδιού API του RetroAchievements που είναι αποθηκευμένο στον δίσκο. Παρακαλώ εισαγάγετε ξανά το κλειδί API του RetroAchievements."
+                },
+                auth: {
+                    title: "Σφάλμα ελέγχου ταυτότητας",
+                    sub: "Δεν ήταν δυνατή η πρόσβαση στο RetroAchievements με τα παρεχόμενα διαπιστευτήρια. Παρακαλώ ελέγξτε το όνομα χρήστη και το κλειδί API του RetroAchievements."
+                },
+                user: {
+                    title: "Ο χρήστης δεν βρέθηκε",
+                    sub: `Δεν βρέθηκε χρήστης του RetroAchievements που να αντιστοιχεί στο "$rauser". Παρακαλώ ελέγξτε το όνομα χρήστη σας στο RetroAchievements.`
+                },
+                network: {
+                    title: "Σφάλμα δικτύου",
+                    sub: "Δεν ήταν δυνατή η πρόσβαση στο RetroAchievements. Παρακαλώ ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά."
+                },
+                server: {
+                    title: "Σφάλμα διακομιστή",
+                    sub: "Δεν ήταν δυνατή η σύνδεση με το RetroAchievements λόγω σφάλματος διακομιστή. Παρακαλώ δοκιμάστε ξανά αργότερα."
+                }
+            }
         }
     }
 }

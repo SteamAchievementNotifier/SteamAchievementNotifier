@@ -1083,7 +1083,6 @@ export const listeners = {
                 } as Info)
             }
 
-            worker && worker.webContents.send("steam3id")
             preset !== "os" && notify.customisation.ssenabled && await screenshot.configuresrc(notify,monitorid)
 
             win.webContents.send("queue",queue)
@@ -1657,25 +1656,6 @@ export const listeners = {
             win.webContents.send("updatelogtype",logtype,filename)
         })
 
-        ipcMain.on("steam3id",async (event,steam3id: number,skipss?: boolean) => {
-            if (skipss) return log.write("INFO",`"skipss" received - skipping screenshot...`)
-            if (!sanconfig.get().store.steamss) return log.write("INFO",`"steamss" not active`)
-
-            try {
-                const VDF = await import("simple-vdf")
-                const localconfig = fs.readFileSync(path.join(sanhelper.steampath,"userdata",`${steam3id}`,"config","localconfig.vdf")).toString()
-                const { InGameOverlayScreenshotHotKey } = VDF.parse(localconfig).UserLocalConfigStore.system || "KEY_F12"
-                
-                const { steamkeycodes } = await import("./keycodes")
-                const hotkey = steamkeycodes.get(InGameOverlayScreenshotHotKey)?.[0]
-                if (!hotkey) return log.write("WARN",`"${InGameOverlayScreenshotHotKey}" not found in "steamkeycodes" Map`)
-
-                sanhelper.triggerkeypress([hotkey])
-            } catch (err) {
-                log.write("ERROR",`Error triggering Steam screenshot: ${err}`)
-            }
-        })
-
         const listenersvars = {
             get appid(): number { return appid },
             get win(): BrowserWindow { return win },
@@ -1782,6 +1762,11 @@ export const listeners = {
         ipcMain.on("ragame",async (event,status: RAStatus,ragame?: RAGame) => win.webContents.send("ragame",status,ragame))
         ipcMain.on("emu",(event,_emu: string | null) => emu = _emu) // Updates global `emu` variable with name of current emulator (or `null` if nothing is running)
         ipcMain.on("getemu",event => ipcMain.emit("sendemu",null,emu)) // Sends emulator name to `screenshot.ts` if `notify.ra` is true
+        ipcMain.on("raconnection",(event,raconnection: RAConnection) => {
+            win.show()
+            win.focus()
+            win.webContents.send("raconnection",raconnection) // Forward RA connection events from `raworker.ts` to `renderer.ts`
+        })
 
         ipcMain.on("betaunsupported",() => {
             if (!sanhelper.beta) return

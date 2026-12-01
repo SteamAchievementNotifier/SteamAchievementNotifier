@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026年11月23日) 以降が必要です
+                    <br>
+                    <br>
+                    RetroAchievementsを有効にしてサインインした状態で、<span class="hl">Flycast > Settings > Advanced > Log to File</span> を有効にする必要があります
+                    <br>
+                    <br>
+                    デフォルトのインストール設定では、<span class="hl">"flycast.log"</span> は以下に保存されています：
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycastのインストールディレクトリ</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "復号化に失敗しました",
-        radecryptfailuresub: [
-            "ディスクに保存されていたRetroAchievementsのAPIキーを復号化できませんでした。このキーは設定から削除されました",
-            ` <span class="hl">設定</span> > <span class="hl">RetroAchievements</span> > <span class="hl">APIキー</span> からRetroAchievementsのAPIキーを再入力してください`
         ],
         betaunsupported: "サポートされていないBeta版",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "メディア",
             content: {
-                steamss: "Steamスクリーンショットを撮る",
-                screenshots: "追加のメディア",
+                screenshots: "メディアタイプ",
                 off: "オフ",
                 ssonly: "スクリーンショットのみ",
                 overlay: "通知オーバーレイ付きスクリーンショット",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "キーボードショートカットを無効化"
             }
         },
+        plugins: {
+            title: "プラグイン",
+            content: {
+                plugins: "プラグインを使用",
+                loadplugin: "プラグインを読み込む"
+            }
+        },
         advanced: {
             title: "高度な設定",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "ログファイルのパス",
                 rapercenttype: "パーセンテージタイプ",
                 hard: "ハードコア",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `追跡通知の位置を設定します`,
         shortcuts: "キーボードショートカットを使用してテスト通知をトリガーします。各通知タイプごとにショートカットをカスタマイズできます",
         noiconcache: `ゲームの起動時に実績アイコンのキャッシュを無効にします。<br><br><span class="ttdesc">これにより、ゲームの起動時にアプリのパフォーマンスが大幅に向上し、多くの実績を持つゲームのトラッキング問題も解消される場合があります。ただし、アイコンキャッシュを無効にすると、稀に通知で実績アイコンが表示されなくなる場合があります</span>`,
-        steamss: "実績がアンロックされたときにSteamスクリーンショットを撮影する",
         screenshots: "通知が表示されるときに作成する追加メディアのタイプを選択します",
         monitors: "スクリーンショットを撮影するモニター",
         hdrmode: `HDR（High Dynamic Range）モニターを使用する方法と互換性のある方法でスクリーンショットを撮影する`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `PCSX2 でエミュレートされたゲームの RetroAchievements 通知を表示する<br><br><span class="ttdesc"><span class="hl">PCSX2 > ツール > ファイルログの有効化</span> を有効にする必要があります</span>`,
         duckstation: `DuckstationでエミュレートされたゲームのRetroAchievements通知を表示<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span>をダウンロードして、<span class="hl">Duckstationのインストールディレクトリ</span>に移動する必要があります</span><br><br><span class="ttdesc"><span class="hl">Duckstation > 設定 > 実績 > RAIntegration（開発者のみ）</span>を有効にする必要があります</span>`,
         ppsspp: `PPSSPP を介してエミュレートされたゲームの RetroAchievements 通知を表示<br><br><span class="ttdesc"><span class="hl">設定 > ツール > 開発者ツール > 一般 > ファイルにログを記録</span> を有効にし、次の設定で構成する必要があります:<br><br><ul><li><span class="hllb">実績</span>: <span class="hlgreen">情報</span></span>`,
+        flycast: `FlycastでエミュレートされたゲームのRetroAchievements通知を表示<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026年11月23日) 以降が必要です</span><br><br><span class="ttdesc">RetroAchievementsを有効にしてサインインした状態で、<span class="hl">Flycast > Settings > Advanced > Log to File</span> を有効にする必要があります</span>`,
         retroarchpath: `RetroArchの <span class="hl">"retroarch.log"</span> ログファイルのパスを設定<br><br><span class="ttdesc">デフォルトのインストール設定では、<span class="hl">"retroarch.log"</span> は <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span> に保存されます。</span>`,
         dolphinpath: `Dolphinの <span class="hl">"dolphin.log"</span> ログファイルのパスを設定<br><br><span class="ttdesc">デフォルトのインストール設定では、<span class="hl">"dolphin.log"</span> は以下のいずれかの場所に保存されます:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `PCSX2 の <span class="hl">"emulog.txt"</span> ログファイルのパスを設定する<br><br><span class="ttdesc">デフォルトのインストール設定では、<span class="hl">"emulog.txt"</span> は <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span> に保存されます</span>`,
         duckstationpath: `Duckstationのログファイル <span class="hl">"RALog.txt"</span> のパスを設定<br><br><span class="ttdesc">デフォルトのインストール設定では、<span class="hl">"RALog.txt"</span> は <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span> に保存されます</span>`,
         ppsspppath: `PPSSPP の <span class="hl">"log.txt"</span> ログファイルへのパスを設定<br><br><span class="ttdesc">デフォルトのインストール設定を使用している場合、<span class="hl">"log.txt"</span> は次の場所に保存されます: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Flycastのログファイル <span class="hl">"flycast.log"</span> のパスを設定<br><br><span class="ttdesc">デフォルトのインストール設定では、<span class="hl">"flycast.log"</span> は<span class="hllb">Flycastのインストールディレクトリ</span>に保存されています</span>`,
         usecustomfontcolors: "通知内のテキスト要素の色を個別に設定",
         unlockmsgfontcolor: "最初のテキスト要素の色を設定",
         titlefontcolor: "2番目のテキスト要素の色を設定",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "通知内でテキストがオーバーフローした場合の動作を設定します",
         scrollrepeat: `通知が画面に表示されている間に、オーバーフローしたテキストをスクロールする回数を設定します<br><br><span class="ttdesc">スクロール速度は表示時間に依存しますが、繰り返し回数を増やすと一部のプリセットに適さない場合があります</span>`,
         setplat: "対応ゲームで各実績セットを完了した際の通知を表示します",
-        platsubtype: `カスタマイズする<span class="hl">100%</span>通知のサブタイプを選択してください<br><br><span class="ttdesc" nostar><ul><li><span class="hl">ゲーム</span>: ゲーム内のすべての実績が解除されたときに表示される通知</li><li><span class="hl">セット</span>: 1つの実績セット内のすべての実績が解除されたときに表示される通知</li></ul></span>`
+        platsubtype: `カスタマイズする<span class="hl">100%</span>通知のサブタイプを選択してください<br><br><span class="ttdesc" nostar><ul><li><span class="hl">ゲーム</span>: ゲーム内のすべての実績が解除されたときに表示される通知</li><li><span class="hl">セット</span>: 1つの実績セット内のすべての実績が解除されたときに表示される通知</li></ul></span>`,
+        plugins: `アプリ内プラグインの読み込み機能を有効化<br><br><span class="ttdesc">プラグインを使用すると、他のプラットフォームやゲームの実績を追跡し、アプリ内に通知を表示できるようになります</span>`,
+        loadplugin: "ディスクからプラグインを読み込み、アプリのプラグインディレクトリに展開",
+        ratestconnection: "指定された認証情報を使用してRetroAchievements APIへの接続をテスト"
     },
     update: {
         updateavailable: "アップデートが利用可能です",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `RetroAchievementsサイトの<span class="hl">ゲームページ</span>の<span class="hl">URL</span>を確認してください。<span class="hl">game/</span>の後に表示される番号がGameIDです：<code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "RetroAchievements の既定として設定"
+        }
+    },
+    raconnection: {
+        title: "接続テスト",
+        success: {
+            title: "接続済み",
+            sub: "RetroAchievementsへの接続に成功しました。"
+        },
+        failure: {
+            title: "未接続",
+            sub: "RetroAchievements APIに接続できませんでした。",
+            reason: {
+                credentials: {
+                    title: "認証情報エラー",
+                    sub: "RetroAchievementsのユーザー名とAPIキーの両方を入力する必要があります。"
+                },
+                decrypt: {
+                    title: "復号エラー",
+                    sub: "ディスクに保存されているRetroAchievements APIキーを復号できませんでした。RetroAchievements APIキーを再入力してください。"
+                },
+                auth: {
+                    title: "認証エラー",
+                    sub: "入力された認証情報ではRetroAchievementsに接続できませんでした。RetroAchievementsのユーザー名とAPIキーを確認してください。"
+                },
+                user: {
+                    title: "ユーザーが見つかりません",
+                    sub: `"$rauser" に一致するRetroAchievementsユーザーが見つかりませんでした。RetroAchievementsのユーザー名を確認してください。`
+                },
+                network: {
+                    title: "ネットワークエラー",
+                    sub: "RetroAchievementsに接続できませんでした。インターネット接続を確認して、もう一度お試しください。"
+                },
+                server: {
+                    title: "サーバーエラー",
+                    sub: "サーバーエラーのためRetroAchievementsに接続できませんでした。しばらくしてからもう一度お試しください。"
+                }
+            }
         }
     }
 }

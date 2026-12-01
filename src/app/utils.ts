@@ -289,7 +289,8 @@ export const utils = {
                 "uselegacynotifytimer",
                 "showpercent",
                 "showpercentpos",
-                "showpercentstyle"
+                "showpercentstyle",
+                "steamss"
             ] as const) {
                 utils.config.removelegacykey(config,key)
             }

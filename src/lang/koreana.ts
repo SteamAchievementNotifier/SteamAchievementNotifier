@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026년 11월 23일) 이상 버전이 필요합니다
+                    <br>
+                    <br>
+                    RetroAchievements를 활성화하고 로그인한 상태에서 <span class="hl">Flycast > Settings > Advanced > Log to File</span> 옵션을 활성화해야 합니다
+                    <br>
+                    <br>
+                    기본 설치 설정에서는 <span class="hl">"flycast.log"</span> 파일이 다음 위치에 저장됩니다:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast 설치 디렉터리</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "복호화 실패",
-        radecryptfailuresub: [
-            "디스크에 저장된 RetroAchievements API 키를 복호화할 수 없어 설정에서 삭제되었습니다",
-            `<span class="hl">설정</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API 키</span>에서 RetroAchievements API 키를 다시 입력해 주세요`
         ],
         betaunsupported: "지원되지 않는 Beta",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "미디어",
             content: {
-                steamss: "Steam 스크린 샷 찍기",
-                screenshots: "추가 미디어",
+                screenshots: "미디어 유형",
                 off: "끔",
                 ssonly: "스크린샷만",
                 overlay: "알림 오버레이가있는 스크린 샷",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "키보드 단축키 비활성화"
             }
         },
+        plugins: {
+            title: "플러그인",
+            content: {
+                plugins: "플러그인 사용",
+                loadplugin: "플러그인 불러오기"
+            }
+        },
         advanced: {
             title: "고급 설정",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "로그 파일 경로",
                 rapercenttype: "퍼센트 유형",
                 hard: "하드코어",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `추적 알림 위치 설정`,
         shortcuts: "키보드 단축키를 통해 테스트 알림 트리거. 각 알림 유형에 대해 사용자 정의 가능한 단축키",
         noiconcache: `게임 시작시 성취 아이콘 캐시를 비활성화합니다.<br><br><span class="ttdesc">이렇게 하면 게임을 시작할 때 앱 성능이 크게 향상되고 많은 성취가 있는 게임의 추적 문제도 해결될 수 있습니다. 그러나 아이콘 캐시를 비활성화하면 드물게 알림에서 성취 아이콘이 누락될 수 있습니다</span>`,
-        steamss: "업적이 잠금 해제될 때 Steam 스크린샷 찍기",
         screenshots: "알림이 표시될 때 생성할 추가 미디어 유형 선택",
         monitors: "스크린샷을 찍을 모니터 선택",
         hdrmode: `고 다이내믹 레인지 (HDR) 모니터와 호환되는 방법으로 스크린샷을 촬영합니다`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `PCSX2로 에뮬레이션된 게임의 RetroAchievements 알림을 표시합니다<br><br><span class="ttdesc"><span class="hl">PCSX2 > 도구 > 파일 로깅 활성화</span>가 활성화되어야 합니다</span>`,
         duckstation: `Duckstation을 통해 에뮬레이션된 게임의 RetroAchievements 알림을 표시<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> 파일을 다운로드하여 <span class="hl">Duckstation의 설치 디렉토리</span>로 이동해야 합니다</span><br><br><span class="ttdesc"><span class="hl">Duckstation > 설정 > 업적 > RAIntegration (개발자 전용)</span>을 활성화해야 합니다</span>`,
         ppsspp: `PPSSPP를 통해 에뮬레이트된 게임의 RetroAchievements 알림 표시<br><br><span class="ttdesc"><span class="hl">설정 > 도구 > 개발자 도구 > 일반 > 파일에 로그 기록</span> 옵션이 활성화되어 있으며, 다음 설정으로 구성되어야 합니다:<br><br><ul><li><span class="hllb">도전 과제</span>: <span class="hlgreen">정보</span></span>`,
+        flycast: `Flycast를 통해 에뮬레이션된 게임의 RetroAchievements 알림 표시<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026년 11월 23일) 이상 버전이 필요합니다</span><br><br><span class="ttdesc">RetroAchievements를 활성화하고 로그인한 상태에서 <span class="hl">Flycast > Settings > Advanced > Log to File</span> 옵션을 활성화해야 합니다</span>`,
         retroarchpath: `RetroArch의 <span class="hl">"retroarch.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정을 사용할 경우, <span class="hl">"retroarch.log"</span>는 <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span>에 저장됩니다.</span>`,
         dolphinpath: `Dolphin의 <span class="hl">"dolphin.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정을 사용할 경우, <span class="hl">"dolphin.log"</span>는 다음 위치 중 하나에 저장됩니다:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `PCSX2의 <span class="hl">"emulog.txt"</span> 로그 파일 경로를 설정합니다<br><br><span class="ttdesc">기본 설치 설정에서는 <span class="hl">"emulog.txt"</span>가 <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span>에 저장됩니다</span>`,
         duckstationpath: `Duckstation의 <span class="hl">"RALog.txt"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정에서 <span class="hl">"RALog.txt"</span>는 <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span>에 저장됩니다</span>`,
         ppsspppath: `PPSSPP의 <span class="hl">"log.txt"</span> 로그 파일 경로를 설정<br><br><span class="ttdesc">기본 설치 설정을 사용하는 경우, <span class="hl">"log.txt"</span> 파일은 다음 위치에 저장됩니다: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Flycast의 <span class="hl">"flycast.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정에서는 <span class="hl">"flycast.log"</span> 파일이 <span class="hllb">Flycast 설치 디렉터리</span>에 저장됩니다</span>`,
         usecustomfontcolors: "알림 내 텍스트 요소의 색상을 개별적으로 설정",
         unlockmsgfontcolor: "첫 번째 텍스트 요소의 색상 설정",
         titlefontcolor: "두 번째 텍스트 요소의 색상 설정",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "알림에서 텍스트가 넘칠 경우의 동작을 설정합니다",
         scrollrepeat: `알림이 화면에 표시되는 동안 넘치는 텍스트를 스크롤할 횟수를 설정합니다<br><br><span class="ttdesc">스크롤 속도는 표시 시간에 따라 달라지며, 반복 횟수가 너무 높으면 일부 프리셋에 적합하지 않을 수 있습니다</span>`,
         setplat: "호환되는 게임에서 각 도전 과제 세트를 완료할 때 알림을 표시합니다",
-        platsubtype: `사용자 지정할 <span class="hl">100%</span> 알림 하위 유형을 선택하세요<br><br><span class="ttdesc" nostar><ul><li><span class="hl">게임</span>: 게임 내 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li><li><span class="hl">세트</span>: 하나의 도전 과제 세트에 포함된 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li></ul></span>`
+        platsubtype: `사용자 지정할 <span class="hl">100%</span> 알림 하위 유형을 선택하세요<br><br><span class="ttdesc" nostar><ul><li><span class="hl">게임</span>: 게임 내 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li><li><span class="hl">세트</span>: 하나의 도전 과제 세트에 포함된 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li></ul></span>`,
+        plugins: `앱 내 플러그인 로드 기능 활성화<br><br><span class="ttdesc">플러그인을 사용하면 다른 플랫폼 및 게임의 업적을 추적하고 앱 내에 알림을 표시할 수 있습니다</span>`,
+        loadplugin: "디스크에서 플러그인을 불러와 앱의 플러그인 디렉터리에 압축 해제",
+        ratestconnection: "제공된 인증 정보로 RetroAchievements API 연결 테스트"
     },
     update: {
         updateavailable: "업데이트 가능",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `RetroAchievements 사이트의 <span class="hl">게임 페이지</span> <span class="hl">URL</span>을 확인하세요. <span class="hl">game/</span> 뒤에 있는 숫자가 GameID입니다: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "RetroAchievements의 기본값으로 설정"
+        }
+    },
+    raconnection: {
+        title: "연결 테스트",
+        success: {
+            title: "연결됨",
+            sub: "RetroAchievements에 성공적으로 연결되었습니다."
+        },
+        failure: {
+            title: "연결되지 않음",
+            sub: "RetroAchievements API에 연결할 수 없습니다.",
+            reason: {
+                credentials: {
+                    title: "인증 정보 오류",
+                    sub: "RetroAchievements 사용자 이름과 API 키를 모두 입력해야 합니다."
+                },
+                decrypt: {
+                    title: "복호화 실패",
+                    sub: "디스크에 저장된 RetroAchievements API 키를 복호화할 수 없습니다. RetroAchievements API 키를 다시 입력해 주세요."
+                },
+                auth: {
+                    title: "인증 오류",
+                    sub: "제공된 인증 정보로 RetroAchievements에 연결할 수 없습니다. RetroAchievements 사용자 이름과 API 키를 확인해 주세요."
+                },
+                user: {
+                    title: "사용자를 찾을 수 없음",
+                    sub: `"$rauser"와 일치하는 RetroAchievements 사용자를 찾을 수 없습니다. RetroAchievements 사용자 이름을 확인해 주세요.`
+                },
+                network: {
+                    title: "네트워크 오류",
+                    sub: "RetroAchievements에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요."
+                },
+                server: {
+                    title: "서버 오류",
+                    sub: "서버 오류로 인해 RetroAchievements에 연결할 수 없습니다. 나중에 다시 시도해 주세요."
+                }
+            }
         }
     }
 }

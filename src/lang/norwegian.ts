@@ -151,12 +151,23 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23. nov. 2026) eller nyere kreves
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> må være aktivert, med RetroAchievements aktivert og innlogget
+                    <br>
+                    <br>
+                    Med standard installasjonsinnstillinger lagres <span class="hl">"flycast.log"</span> i:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycasts installasjonsmappe</span></li>
+                    </ul>
+                </div>
             </details>`
-        ],
-        radecryptfailure: "Dekryptering mislyktes",
-        radecryptfailuresub: [
-            "Kunne ikke dekryptere RetroAchievements API-nøkkelen som er lagret på disken. Den er nå fjernet fra konfigurasjonen",
-            `Vennligst skriv inn RetroAchievements API-nøkkelen på nytt under <span class="hl">Innstillinger</span> > <span class="hl">RetroAchievements</span> > <span class="hl">API-nøkkel</span>`
         ],
         betaunsupported: "Ikke-støttet Beta",
         betaunsupportedsub: [
@@ -254,8 +265,7 @@ export const translations = {
         media: {
             title: "Medier",
             content: {
-                steamss: "Ta Steam skjermbilde",
-                screenshots: "Ekstra medier",
+                screenshots: "Medietype",
                 off: "Av",
                 ssonly: "Kun skjermbilde",
                 overlay: "Skjermbilde med varsel overlay",
@@ -333,6 +343,13 @@ export const translations = {
                 noshortcuts: "Deaktiver Tastatursnarveier"
             }
         },
+        plugins: {
+            title: "Programtillegg",
+            content: {
+                plugins: "Bruk programtillegg",
+                loadplugin: "Last inn programtillegg"
+            }
+        },
         advanced: {
             title: "Avansert",
             content: {
@@ -375,6 +392,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Loggfilbane",
                 rapercenttype: "Prosenttype",
                 hard: "Hardcore",
@@ -656,7 +674,6 @@ export const translations = {
         nowtrackingpos: `Angi posisjonen til sporingvarslingen`,
         shortcuts: "Utløs en testvarsel via en tastatursnarvei. Snarveier kan tilpasses for hver varslingstype",
         noiconcache: `Deaktiver ikonbuffer ved oppstart av spill.<br><br><span class="ttdesc">Dette kan betydelig forbedre appens ytelse ved oppstart av spill, og løse sporingsproblemer med spill som har et stort antall prestasjoner. Imidlertid kan deaktivering av ikonbuffer i sjeldne tilfeller føre til manglende prestasjonsikoner i varsler</span>`,
-        steamss: "Ta et Steam-skjermbilde når en prestasjon blir låst opp",
         screenshots: "Velg typen ekstra medier som skal opprettes når en varsling vises",
         monitors: "Skjermen som vil bli fanget når skjermbildet tas",
         hdrmode: `Ta skjermbilder ved hjelp av en metode som er kompatibel med skjermer som bruker High Dynamic Range (HDR)`,
@@ -850,11 +867,13 @@ export const translations = {
         pcsx2: `Vis RetroAchievements varsler for spill emulert via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Verktøy > Aktiver fillogging</span> må være aktivert</span>`,
         duckstation: `Vis RetroAchievements-varsler for spill emulert via Duckstation<br><br><span class="ttdesc">❗ Filen <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> må lastes ned og flyttes til <span class="hl">Duckstations installasjonsmappe</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Innstillinger > Prestasjoner > RAIntegration (Kun for utviklere)</span> må være aktivert</span>`,
         ppsspp: `Vis RetroAchievements-varsler for spill som emuleres via PPSSPP<br><br><span class="ttdesc"><span class="hl">Innstillinger > Verktøy > Utviklerverktøy > Generelt > Logg til fil</span> må være aktivert og konfigurert med følgende innstillinger:<br><br><ul><li><span class="hllb">Prestasjoner</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Vis RetroAchievements-varsler for spill emulert via Flycast<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23. nov. 2026) eller nyere kreves</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> må være aktivert, med RetroAchievements aktivert og innlogget</span>`,
         retroarchpath: `Angi banen til RetroArchs <span class="hl">"retroarch.log"</span> loggfil<br><br><span class="ttdesc">Ved standard installasjonsinnstillinger, vil <span class="hl">"retroarch.log"</span> bli lagret i <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Angi banen til Dolphins <span class="hl">"dolphin.log"</span> loggfil<br><br><span class="ttdesc">Ved standard installasjonsinnstillinger, vil <span class="hl">"dolphin.log"</span> bli lagret på en av følgende steder:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Angi banen til PCSX2s <span class="hl">"emulog.txt"</span> loggfil<br><br><span class="ttdesc">Ved standard installasjonsinnstillinger, vil <span class="hl">"emulog.txt"</span> bli lagret i <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Angi banen til Duckstations <span class="hl">"RALog.txt"</span> loggfil<br><br><span class="ttdesc">Med standardinstallasjonsinnstillinger lagres <span class="hl">"RALog.txt"</span> i <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Angi banen til PPSSPP sin <span class="hl">"log.txt"</span>-loggfil<br><br><span class="ttdesc">Med standard installasjonsinnstillinger lagres <span class="hl">"log.txt"</span> i <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Angi banen til Flycasts <span class="hl">"flycast.log"</span>-loggfil<br><br><span class="ttdesc">Med standard installasjonsinnstillinger lagres <span class="hl">"flycast.log"</span> i <span class="hllb">Flycasts installasjonsmappe</span></span>`,
         usecustomfontcolors: "Sett fargen på tekstelementer innenfor varslingen individuelt",
         unlockmsgfontcolor: "Sett fargen på det første tekstelementet",
         titlefontcolor: "Sett fargen på det andre tekstelementet",
@@ -907,7 +926,10 @@ export const translations = {
         notifyoverflow: "Angi hvordan tekst som overskrider tilgjengelig plass, skal håndteres i varsler",
         scrollrepeat: `Angi hvor mange ganger tekst som overskrider tilgjengelig plass, skal rulle mens varslingen vises på skjermen<br><br><span class="ttdesc">Rullehastigheten avhenger av visningstiden, men høyere gjentakelsesverdier passer kanskje ikke for alle forhåndsinnstillinger</span>`,
         setplat: "Vis varsler når hvert prestasjonssett fullføres i kompatible spill",
-        platsubtype: `Velg undertypen for <span class="hl">100 %</span>-varsler som skal tilpasses<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spill</span>: Varslet som vises når alle prestasjonene i spillet er låst opp</li><li><span class="hl">Sett</span>: Varslet som vises når alle prestasjonene i ett enkelt prestasjonssett er låst opp</li></ul></span>`
+        platsubtype: `Velg undertypen for <span class="hl">100 %</span>-varsler som skal tilpasses<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spill</span>: Varslet som vises når alle prestasjonene i spillet er låst opp</li><li><span class="hl">Sett</span>: Varslet som vises når alle prestasjonene i ett enkelt prestasjonssett er låst opp</li></ul></span>`,
+        plugins: `Aktiver støtte for innlasting av programtillegg i appen<br><br><span class="ttdesc">Programtillegg utvider funksjonaliteten ved å gjøre det mulig å spore prestasjoner og vise varsler for andre plattformer og spill i appen</span>`,
+        loadplugin: "Last inn et programtillegg fra disken og pakk det ut i appens programtilleggmappe",
+        ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen"
     },
     update: {
         updateavailable: "Oppdatering tilgjengelig",
@@ -1026,6 +1048,43 @@ export const translations = {
                 `URL-en til <span class="hl">spill-siden</span> på RetroAchievements-nettstedet – det er tallet etter <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Angi som standard for RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Test tilkobling",
+        success: {
+            title: "Tilkoblet",
+            sub: "Tilkoblingen til RetroAchievements var vellykket."
+        },
+        failure: {
+            title: "Ikke tilkoblet",
+            sub: "Kunne ikke koble til RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "Feil med påloggingsinformasjon",
+                    sub: "Både et RetroAchievements-brukernavn og en API-nøkkel må oppgis."
+                },
+                decrypt: {
+                    title: "Dekrypteringsfeil",
+                    sub: "Kunne ikke dekryptere RetroAchievements API-nøkkelen som er lagret på disken. Vennligst skriv inn RetroAchievements API-nøkkelen på nytt."
+                },
+                auth: {
+                    title: "Autentiseringsfeil",
+                    sub: "Kunne ikke nå RetroAchievements med den oppgitte påloggingsinformasjonen. Kontroller RetroAchievements-brukernavnet og API-nøkkelen."
+                },
+                user: {
+                    title: "Bruker ikke funnet",
+                    sub: `Fant ingen RetroAchievements-bruker som samsvarer med "$rauser". Kontroller RetroAchievements-brukernavnet ditt.`
+                },
+                network: {
+                    title: "Nettverksfeil",
+                    sub: "Kunne ikke nå RetroAchievements. Kontroller internettilkoblingen din og prøv igjen."
+                },
+                server: {
+                    title: "Serverfeil",
+                    sub: "Kunne ikke koble til RetroAchievements på grunn av en serverfeil. Prøv igjen senere."
+                }
+            }
         }
     }
 }

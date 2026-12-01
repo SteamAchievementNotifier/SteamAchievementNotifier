@@ -38,7 +38,7 @@ const decryptkey = (apikey: string) => new Promise<string | Error>(resolve => {
     ipcRenderer.send("decryptrakey",apikey)
 })
 
-const getuserdata = async (username: string,apikey: string): Promise<{ ok: true, key: string } | Exclude<RAConnection,{ ok: true }>> => {
+const getuserdata = async (username: string,apikey: string): Promise<(RAConnectionSuccess & { key: string }) | RAConnectionFailure> => {
     if (!username || !apikey) return { ok: false, reason: "credentials", msg: `Unable to locate "${!username ? "username" : "apikey"}" in config` }
 
     const decrypted = await decryptkey(apikey)
@@ -47,13 +47,14 @@ const getuserdata = async (username: string,apikey: string): Promise<{ ok: true,
     return { ok: true, key: decrypted }
 }
  
-const getauth = async (username: string,apikey: string) => {
+const getauth = async (username: string,apikey: string,dialog?: boolean) => {
     const userdata = await getuserdata(username,apikey)
     if (userdata.ok) return buildAuthorization({ username, webApiKey: userdata.key })
 
     if (userdata.reason === "credentials") throw new Error(userdata.msg)
 
     log.write("ERROR",`Unable to decrypt "apikey" in config: ${userdata.msg}`)
+    dialog && ipcRenderer.send("raconnection",userdata as RAConnection) // RA API errors in `raworker.ts` on game start are forwarded to `renderer.ts` to show dialog
     return null
 }
 
@@ -257,7 +258,7 @@ export const getgamenamefromgameid = async (gameid: number,username: string,apik
  
 const cacheradata = async (gameid: number,username: string,apikey: string,nowtracking: boolean,mode: "hard" | "soft"): Promise<RAAchievement[]> => {
     if (!gameid) throw new Error(`No "gameid" detected`)
-    const auth = await getauth(username,apikey)
+    const auth = await getauth(username,apikey,true)
     if (!auth) return []
  
     const { imageBoxArt, imageIcon, title: gamename, achievements, numDistinctPlayersCasual, numDistinctPlayersHardcore } = await getGameInfoAndUserProgress(auth,{ username, gameId: gameid })

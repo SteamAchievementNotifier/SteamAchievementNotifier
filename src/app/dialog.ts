@@ -13,6 +13,7 @@ export const dialog = {
     init: (error?: "ERROR") => {
         error && document.body.setAttribute("error","")
         window.addEventListener("click",({ target }) => (target === document.querySelector("dialog") || target === document.getElementById("backbtn") || target === document.getElementById("settingsclose")) && document.querySelector("dialog:not(:has(.btnwrapper > #betaexitbtn))") && dialog.close())
+        ipcRenderer.on("raconnection",(event,raconnection: RAConnection) => dialog.showraconnectiondialog(raconnection))
     },
     open: (obj: Dialog,errwin?: boolean) => {
         !errwin && (async () => {
@@ -849,14 +850,14 @@ export const dialog = {
     showraconnectiondialog: async (raconnection: RAConnection) => {
         const status = raconnection.ok ? "success" : "failure"
         const reason = raconnection.ok ? null : ["raconnection","failure","reason",raconnection.reason]
-        const rauser = document.getElementById("rauser") as HTMLInputElement
+        const rauser = sanconfig.get().get("rauser") as string
 
         dialog.open({
             title: await language.get("title",["raconnection",status]),
             type: "default",
             icon: sanhelper.setfilepath("icon","wifi.svg"),
             sub: await language.get("sub",["raconnection",status]),
-            ...(reason ? { addHTML: `<div class="wrapper" id="raconnection"><code style="font-weight: bold;">${await language.get("title",reason)}</code><code>${(await language.get("sub",reason) as string).replace(/\$rauser/,rauser.value)}</code></div>` } : undefined)
+            ...(reason ? { addHTML: `<div class="wrapper" id="raconnection" ${status}><span>${await language.get("title",reason)}</span><span>${(await language.get("sub",reason) as string).replace(/\$rauser/,rauser)}</span></div>` } : undefined)
         })
     }
 }

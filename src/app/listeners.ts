@@ -11,6 +11,7 @@ import { gameart } from "./gameart"
 import { screenshot } from "./screenshots"
 import { audio } from "./audio"
 import { resourceusage } from "./resourceusage"
+import { gamescope } from "./gamescope"
 // import { plugins } from "../plugins/plugins"
 
 let appid: number = 0
@@ -48,6 +49,14 @@ export const listeners = {
             log.write("EXIT",reason || `No exit reason provided.`)
             app.exit()
         })
+
+        // Game Mode only: Electron handles these by closing every window, but the main window's "close" event is cancelled (to hide to the tray instead), which aborts the quit
+        // So exit the same way as the tray's "Exit" option, e.g. when stopped by the Decky plugin
+        if (gamescope.active) {
+            for (const signal of ["SIGTERM","SIGINT"] as const) {
+                process.once(signal,() => ipcMain.emit("exit",null,`${signal} received`))
+            }
+        }
     },
     set: (win: BrowserWindow): void => {
         listeners.setexit()
@@ -64,7 +73,18 @@ export const listeners = {
 
         sanconfig.get().store.logresourceusage && resourceusage.init()
 
-        app.on("second-instance",() => win.show())
+        // Game Mode only: `--testnotify`/`SIGUSR2` allow a test notification to be triggered externally by the Decky plugin, as the main window can't be used
+        const testnotify = () => {
+            win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
+            .catch(err => log.write("WARN",`Unable to trigger test notification: ${err instanceof Error ? err.message : err}`))
+        }
+
+        app.on("second-instance",(event,argv) => {
+            if (gamescope.active && argv.includes("--testnotify")) return testnotify()
+            !gamescope.active && win.show()
+        })
+
+        gamescope.listentestsignal(testnotify)
 
         win.webContents.on("before-input-event",(event,input) => ((input.code === "Minus" || input.code === "Equal") && (input.control || input.meta)) && event.preventDefault()) // Prevent page zoom
 
@@ -341,7 +361,10 @@ export const listeners = {
             return appid
         }
 
-        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => appid = updategameinfo(workerinfo))
+        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => {
+            appid = updategameinfo(workerinfo)
+            gamescope.gamedetected(workerinfo)
+        })
         ipcMain.on("gameid",(event,workerinfo: WorkerInfo) => gameid = updategameinfo(workerinfo,!sanconfig.get().store.raui))
 
         ipcMain.on("nostats",(event,workerinfo: WorkerInfo) => {
@@ -352,6 +375,7 @@ export const listeners = {
             }
 
             refreshgamedisplay()
+            gamescope.gamedetected(workerinfo,true)
         })
         
         // Update Game Display/system tray UI on `raui` option toggle
@@ -369,7 +393,7 @@ export const listeners = {
             const config = sanconfig.get()
             const { scaleFactor }: Monitor = config.get("monitors").find(monitor => monitor.primary)!
 
-            const trackwin = new BrowserWindow({
+            const trackwin = new BrowserWindow(gamescope.options({
                 title: `Steam Achievement Notifier (V${sanhelper.version}): Now Tracking`,
                 width: Math.round((375 / scaleFactor) * (config.get("nowtrackingscale") / 100)),
                 height: Math.round((112.5 / scaleFactor) * (config.get("nowtrackingscale") / 100)),
@@ -389,8 +413,9 @@ export const listeners = {
                     nodeIntegration: true,
                     contextIsolation: false
                 }
-            })
+            }))
 
+            gamescope.attach(trackwin)
             trackwin.setIgnoreMouseEvents(true)
             trackwin.setAlwaysOnTop(true,"screen-saver")
             sanhelper.devmode && sanhelper.setdevtools(trackwin)
@@ -862,6 +887,7 @@ export const listeners = {
         let runningstatwin: Record<"steam" | "ra",number> = { steam: 0, ra: 0 }
 
         ipcMain.on("stats",async (event,statsobj: StatsObj,init?: boolean) => {
+            gamescope.updatestatus(statsobj)
             if (!statwin) return
             
             const { appid, ra } = statsobj
@@ -945,7 +971,8 @@ export const listeners = {
 
         ipcMain.on("notify",async (event,notify: Notify,iswebview?: "customiser" | "sspreview" | null,monitorid?: number) => {
             const config = sanconfig.get()
-            
+            !iswebview && gamescope.addunlock(notify)
+
             if (config.get("soundonly")) {
                 if (!iswebview) {
                     win.webContents.send("soundonly",notify.type)
@@ -1215,7 +1242,8 @@ export const listeners = {
 
                 notifywins.get(notify.id)!.show()
             } else {
-                notifywins.set(notify.id,new BrowserWindow(options))
+                notifywins.set(notify.id,new BrowserWindow(gamescope.options(options as BrowserWindowConstructorOptions)))
+                gamescope.attach(notifywins.get(notify.id) as BrowserWindow) // Under gamescope, drawn via the fullscreen overlay host at the notification's position
 
                 for (const [id,offscreenwin] of offscreenwins) {
                     offscreenwin && offscreenwin.destroy()

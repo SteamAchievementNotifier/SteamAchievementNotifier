@@ -80,9 +80,9 @@ const styles: Record<string, CSSProperties> = {
     track: { height: "6px", borderRadius: "3px", background: colors.track, overflow: "hidden", margin: "6px 0 4px" },
     progress: { height: "100%", background: colors.bar, transition: "width 0.3s ease" },
     progressinfo: { display: "flex", justifyContent: "space-between", fontSize: "12px", color: colors.muted },
-    // The logo's dark blue text needs a light backing to be readable on the Quick Access Menu's dark background
-    banner: { background: "#f4f6fb", borderRadius: "6px", padding: "8px 10px", margin: "8px 0 4px" },
-    logo: { width: "100%", height: "auto", display: "block" }
+    banner: { margin: "8px 0 4px" },
+    // A soft glow keeps the logo's dark blue "NOTIFIER" readable on the Quick Access Menu's dark background
+    logo: { width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 0 3px rgba(255, 255, 255, 0.45))" }
 }
 
 // Shorten `/home/<user>/...` to `~/...` so the path fits in the panel

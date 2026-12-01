@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Requires Flycast <span class="hl">v2.7-308-g40e9377fa</span> (Nov 23, 2026) or newer
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> must be enabled, with RetroAchievements enabled and signed in
+                    <br>
+                    <br>
+                    Using default installation settings, <span class="hl">"flycast.log"</span> is stored in:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast's installation directory</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Unsupported Beta",
@@ -377,6 +393,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Log File Path",
                 rapercenttype: "Percentage Type",
                 hard: "Hardcore",
@@ -852,11 +869,13 @@ export const translations = {
         pcsx2: `Display RetroAchievements notifications for games emulated via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Tools > Enable File Logging</span> must be enabled</span>`,
         duckstation: `Display RetroAchievements notifications for games emulated via Duckstation<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> must be downloaded and moved to <span class="hl">Duckstation's installation directory</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Settings > Achievements > RAIntegration (Developer Only)</span> must be enabled</span>`,
         ppsspp: `Display RetroAchievements notifications for games emulated via PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> must be enabled and configured with the following settings:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Display RetroAchievements notifications for games emulated via Flycast<br><br><span class="ttdesc">❗ Requires Flycast <span class="hl">v2.7-308-g40e9377fa</span> (Nov 23, 2026) or newer</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> must be enabled, with RetroAchievements enabled and signed in</span>`,
         retroarchpath: `Set the path to RetroArch's <span class="hl">"retroarch.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"retroarch.log"</span> is stored in <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Set the path to Dolphin's <span class="hl">"dolphin.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"dolphin.log"</span> is stored in one of the following locations:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Set the path to PCSX2's <span class="hl">"emulog.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"emulog.txt"</span> is stored in <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Set the path to Duckstation's <span class="hl">"RALog.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"RALog.txt"</span> is stored in <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Set the path to PPSSPP's <span class="hl">"log.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"log.txt"</span> is stored in <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Set the path to Flycast's <span class="hl">"flycast.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"flycast.log"</span> is stored in <span class="hllb">Flycast's installation directory</span></span>`,
         usecustomfontcolors: "Individually set the color of text elements within the notification",
         unlockmsgfontcolor: "Set the color of the first text element",
         titlefontcolor: "Set the color of the second text element",

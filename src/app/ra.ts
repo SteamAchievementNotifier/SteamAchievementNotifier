@@ -13,7 +13,8 @@ export const rasupported = [
     "dolphin",
     "pcsx2",
     "duckstation",
-    "ppsspp"
+    "ppsspp",
+    "flycast"
 ]
  
 export const raelems = [...rasupported].flatMap(id => [id,`${id}path`])
@@ -72,7 +73,9 @@ export const checkraconnection = async (username: string,apikey: string): Promis
  
 // Custom action overrides for specific emulators that do not follow the standard default log file pattern
 const customactions = new Map<string,RAActions>([
-    ["duckstation",{ start: /Identified game: (\d+)/i, stop: null, achievement: null, mode: /Hardcore enabled/i }]
+    ["duckstation",{ start: /Identified game: (\d+)/i, stop: null, achievement: null, mode: /Hardcore enabled/i }],
+    ["ppsspp",{ start: null, stop: /(?:Unloading game (\d+)|Achievements shut down\.)/i, achievement: null }],
+    ["flycast",{ start: /RA: game (\d+) loaded:/i, stop: /RA: game unloaded/i, achievement: /RA: Achievement .+ \((\d+)\) for game .+ unlocked/i }]
 ])
  
 const actionmap = (emu: string) => {

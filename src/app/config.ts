@@ -350,6 +350,7 @@ export const sanconfig = {
                 pcsx2path: "",
                 duckstationpath: "",
                 ppsspppath: "",
+                flycastpath: "",
                 rauser: "",
                 rakey: "",
                 rauseemudir: false,

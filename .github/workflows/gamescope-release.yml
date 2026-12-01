@@ -100,7 +100,8 @@ jobs:
             **Install**
             1. Download the `.AppImage` and place it in `~/Applications` on the Deck. Configure SAN once in Desktop Mode.
             2. Download `SteamAchievementNotifier-decky.zip` and install it via **Decky Settings > Developer > Install Plugin from ZIP**.
-            3. In Game Mode, open the Quick Access Menu > Steam Achievement Notifier and press **Start** / **Show Test Notification**.
+            3. In Game Mode, open the Quick Access Menu > Steam Achievement Notifier, press **Choose AppImage...** and select the AppImage from step 1.
+            4. Press **Start**, then **Show Test Notification** to check notifications appear.
           files: |
             artifacts/*.AppImage
             artifacts/SteamAchievementNotifier-decky.zip

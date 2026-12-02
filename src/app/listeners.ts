@@ -19,7 +19,6 @@ let extwin: BrowserWindow | null = null
 let statwin: BrowserWindow | null = null
 let gametimerwin: BrowserWindow | null = null
 let replay: { queueobj: WinType, src?: number } | null = null
-const gameartfiles: string[] = []
 let emu: string | null = null
 
 const extwinsstate: ExtWinsState = {
@@ -419,11 +418,11 @@ export const listeners = {
                     steampath,
                     gamename
                 }
-
-                const getgameartimgs = async (obj: object,files: string[]): Promise<{ icon: string, gameartlibhero: string }> => {
+                
+                const getgameartimgs = async (obj: object): Promise<{ icon: string, gameartlibhero: string }> => {
                     return {
-                        icon: await gameart.get({ ...obj, type: "icon" } as GameArt,files).then(res => res).catch(fallback => fallback),
-                        gameartlibhero: await gameart.get({ ...obj, type: "library_hero" } as GameArt,files).then(res => res).catch(fallback => fallback)
+                        icon: await gameart.get({ ...obj, type: "icon" } as GameArt).then(res => res).catch(fallback => fallback),
+                        gameartlibhero: await gameart.get({ ...obj, type: "library_hero" } as GameArt).then(res => res).catch(fallback => fallback)
                     }
                 }
 
@@ -431,14 +430,14 @@ export const listeners = {
                     !ra && worker && worker.webContents.send("steam3id",true)
 
                     const { steam3id, skipss } = ra ? { steam3id: 0, skipss: true } : await new Promise<{ steam3id: number, skipss?: boolean }>(resolve => ipcMain.once("steam3id",async (event,steam3id: number = 0,skipss?: boolean) => resolve({ steam3id, skipss })))
-                    const { icon, gameartlibhero } = ra ?? await getgameartimgs({ ...gameartobj, steam3id },gameartfiles)
+                    const { icon, gameartlibhero } = ra ?? await getgameartimgs({ ...gameartobj, steam3id })
                     const gamearticon = ra ? null : await gameart.convertICO(icon,tempdir)
 
                     skipss && sendtrackinfo(gamename,gamearticon || icon,gameartlibhero)
                 } catch (err) {
                     log.write("ERROR",`Error sending tracking info to Worker: ${err}`)
                     
-                    const { icon, gameartlibhero } = ra ?? await getgameartimgs(gameartobj,gameartfiles)
+                    const { icon, gameartlibhero } = ra ?? await getgameartimgs(gameartobj)
                     const gamearticon = ra ? null : await gameart.convertICO(icon,tempdir)
 
                     sendtrackinfo(gamename,gamearticon ?? icon,gameartlibhero)
@@ -1049,10 +1048,9 @@ export const listeners = {
                         gameartobj[key] = value
                     }
                 } else {
-                    // Gets all Game Art img files and assigns them to the global "gameartobj" object
+                    // Gets all Game Art img files
                     for (const [key,value] of Object.entries(await gameart.getall(
                         { appid, hqicon, steam3id, steampath },
-                        gameartfiles,
                         __temp,
                         __root
                     ))) {

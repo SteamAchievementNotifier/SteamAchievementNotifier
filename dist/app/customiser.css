@@ -1,9 +1,11 @@
 body[customiser][soundonly] .wrapper#customiser > .wrapper#webview,
 body[customiser][soundonly] #customisercontent > #customiseropts > .cont:not(:has(.title#sound)),
 #customiser[customfiles] .opt:has(#copytheme,#importtheme,#exporttheme),
-.optcont:has(.opt > input[type="checkbox"]#glowrarity:checked) > .opt:has(#glow) > .opt:has(#glowcolor),
-.optcont:has(.opt > input[type="checkbox"]#iconborderrarity:checked) > .opt:has(#iconborderimg),
-.optcont:has(.sub > input[type="checkbox"]#bgachicon:checked) > .opt > .opt:has(.img#bgimg) {
+.optcont:has(.opt > input[type="checkbox"]#glowrarity:checked) > .opt:has(#glow) > .opt:has(#glowcolor) > *,
+.optcont:has(.opt > input[type="checkbox"]#iconborderrarity:checked) > .opt:has(#iconborderimg) > *,
+.optcont:has(.sub > input[type="checkbox"]#bgachicon:checked) > .opt > .opt:has(.img#bgimg) > *,
+.optcont > .opt[novalue][subopt] > *,
+.optcont > .opt[novalue][subopt]::before {
     opacity: 0.5;
     pointer-events: none;
 }
@@ -46,8 +48,8 @@ body[main] .opt:has(#iconanimcolor),
 body[semi] .sub:has(#iconanim),
 body[semi] .opt:has(#iconshadowcolor),
 body[semi] .opt:has(#iconanimcolor),
-body:not([main],[semi]) .cont:has( #iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconshadowcolor),
-body:not([main],[semi]) .cont:has( #iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconanimcolor),
+body:not([main],[semi]) .cont:has(#iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconshadowcolor),
+body:not([main],[semi]) .cont:has(#iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconanimcolor),
 .optcont:has(.opt > select#soundmode > option[value="file"]:not(:checked)) > .opt:has(#soundfile),
 .optcont:has(.opt > select#soundmode > option[value="folder"]:not(:checked)) > .opt:has(#sounddir),
 .optcont:has(.opt > select#bgstyle > option[value="gradient"]:not(:checked)) > .opt > .opt:has(#gradientangle),
@@ -466,13 +468,26 @@ body[plat] .wrapper#customisertabs > #customisernextbtn,
     grid-column: 1 / -1;
 }
 
-body[customiser] .opt:has(> .lbl):not(:first-child) {
+body[customiser] .opt:has(> .lbl):not(:first-child,[subopt]) {
     margin-top: 0.5rem;
 }
 
-#customisercontent .opt:has(#usecustomtext),
-#customisercontent .opt:has(input[type="text"][id^="customtext"]) {
+body[customiser]:not([adv]) [subopt]:not([adv],[soon]) ~ .opt:has(> .lbl)[subopt]:not([first]),
+body[customiser][adv] [subopt]:not([soon]) ~ .opt:has(> .lbl)[subopt]:not([first]) {
+    padding-top: 0.5rem;
+}
+
+/* Prevents gap between parent/child elements (usually occurring on `.optimg` buttons/`input[type="range"]` sliders) */
+.opt[first] {
+    padding-top: 0;
+}
+
+#customisercontent .opt:has(#usecustomtext) {
     margin-top: 0.25rem;
+}
+
+#customisercontent .opt:has(input[type="text"][id^="customtext"]) {
+    margin-top: 0rem;
 }
 
 .img#logo,
@@ -828,7 +843,8 @@ button#customtextvars {
 #customisercontent input[type="checkbox"]:checked,
 #customisercontent .wrapper#elemselector > .wrapper > .wrapper > select,
 #customisercontent input[type="range"]::-webkit-slider-thumb,
-#customisercontent button.rect {
+#customisercontent button.rect,
+#customisercontent [subopt]::after {
     transition: background-color 0s;
 }
 

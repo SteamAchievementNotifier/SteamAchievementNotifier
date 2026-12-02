@@ -734,7 +734,6 @@ export const dialog = {
 
             ;[
                 "resetwindow",
-                "suspendresume",
                 "restartapp"
             ].forEach(id => document.getElementById(id)!.onclick = () => ipcRenderer.send(id.replace(/window$/,"win")))
 

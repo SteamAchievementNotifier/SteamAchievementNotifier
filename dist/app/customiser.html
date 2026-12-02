@@ -60,7 +60,7 @@
                             <input type="checkbox" id="iconanim">
                         </div>
                     </div>
-                    <div class="wrapper opt sub" adv>
+                    <div class="wrapper opt sub" adv subopt>
                         <span></span>
                         <input type="checkbox" id="usepercent">
                     </div>
@@ -81,15 +81,15 @@
                         <span></span>
                         <input type="checkbox" id="usecustomtext">
                     </div>
-                    <div class="wrapper opt" star>
+                    <div class="wrapper opt" star subopt first>
                         <span class="lbl"></span>
                         <input type="text" id="customtextunlockmsg" os>
                     </div>
-                    <div class="wrapper opt" star>
+                    <div class="wrapper opt" star subopt>
                         <span class="lbl"></span>
                         <input type="text" id="customtexttitle" os>
                     </div>
-                    <div class="wrapper opt" star>
+                    <div class="wrapper opt" star subopt>
                         <span class="lbl"></span>
                         <input type="text" id="customtextdesc" os>
                     </div>
@@ -147,28 +147,28 @@
                             <option value="bgimg"></option>
                             <option value="gameart"></option>
                         </select>
-                        <div class="wrapper opt sub" value="90">
+                        <div class="wrapper opt sub" value="90" subopt>
                             <span></span>
                             <input unit="degrees" type="number" value="90" id="gradientangle">
                         </div>
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt first>
                             <span class="lbl"></span>
                             <button class="menubtn delbtn"></button>
                             <button class="optbtn img" id="bgimg" img></button>
                         </div>
-                        <div class="wrapper opt sub" adv>
+                        <div class="wrapper opt sub" adv subopt>
                             <span></span>
                             <input type="checkbox" id="bgachicon">
                         </div>
-                        <div class="wrapper opt" value="100">
+                        <div class="wrapper opt" value="100" subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="10" max="100" step="5" value="100" id="bgimgbrightness">
                         </div>
-                        <div class="wrapper opt" value="100">
+                        <div class="wrapper opt" value="100" subopt first>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="10" max="100" step="5" value="100" id="brightness">
                         </div>
-                        <div class="wrapper opt" value="100">
+                        <div class="wrapper opt" value="100" subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="0" max="100" step="5" value="100" id="blur">
                         </div>
@@ -184,15 +184,15 @@
                             <span></span>
                             <input type="checkbox" id="usecustomfontsizes">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="unlockmsgfontsize">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="titlefontsize">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="descfontsize">
                         </div>
@@ -208,7 +208,7 @@
                     <div class="wrapper opt">
                         <span></span>
                         <input type="checkbox" id="useoutline">
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <select name="outline" id="outline">
                                 <option value="solid"></option>
@@ -216,11 +216,11 @@
                                 <option value="dotted"></option>
                             </select>
                         </div>
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <input type="color" id="outlinecolor">
                         </div>
-                        <div class="wrapper opt" value="10">
+                        <div class="wrapper opt" value="10" subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="5" max="100" step="5" value="10" id="outlinewidth">
                         </div>
@@ -228,39 +228,39 @@
                     <div class="wrapper opt">
                         <span></span>
                         <input type="checkbox" id="glow">
-                        <div class="wrapper opt" value="100">
+                        <div class="wrapper opt" value="100" subopt>
                             <span class="lbl"></span>
                             <input unit="percent" type="range" min="5" max="100" step="5" value="10" id="glowsize">
                         </div>
-                        <div class="wrapper opt" value="100" adv>
+                        <div class="wrapper opt" value="100" adv subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="-50" max="50" step="5" value="0" id="glowx">
                         </div>
-                        <div class="wrapper opt" value="100" adv>
+                        <div class="wrapper opt" value="100" adv subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="-50" max="50" step="5" value="0" id="glowy">
                         </div>
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <input type="color" id="glowcolor">
                         </div>
-                        <div class="wrapper opt" adv>
+                        <div class="wrapper opt" adv subopt>
                             <span></span>
                             <input type="checkbox" id="glowrarity">
                         </div>
-                        <div class="wrapper opt" adv>
+                        <div class="wrapper opt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="glowcolorbronze">
                         </div>
-                        <div class="wrapper opt" adv>
+                        <div class="wrapper opt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="glowcolorsilver">
                         </div>
-                        <div class="wrapper opt" adv>
+                        <div class="wrapper opt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="glowcolorgold">
                         </div>
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <select name="glowanim" id="glowanim">
                                 <option value="off"></option>
@@ -272,7 +272,7 @@
                                 <option value="rainbow"></option>
                             </select>
                         </div>
-                        <div class="wrapper opt" value="20">
+                        <div class="wrapper opt" value="20" subopt>
                             <span class="lbl"></span>
                             <input unit="seconds" type="range" min="5" max="125" step="5" value="50" id="glowspeed">
                         </div>
@@ -280,7 +280,7 @@
                     <div class="wrapper opt" adv>
                         <span></span>
                         <input type="checkbox" id="mask">
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <button class="menubtn delbtn"></button>
                             <button class="optbtn img" id="maskimg" img></button>
@@ -318,15 +318,15 @@
                             <span></span>
                             <input type="checkbox" id="usecustomfontcolors">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="unlockmsgfontcolor">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="titlefontcolor">
                         </div>
-                        <div class="wrapper opt sub customopt" adv>
+                        <div class="wrapper opt sub customopt" adv subopt>
                             <span class="lbl"></span>
                             <input type="color" id="descfontcolor">
                         </div>
@@ -334,11 +334,11 @@
                     <div class="wrapper opt">
                         <span></span>
                         <input type="checkbox" id="fontoutline">
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <input type="color" id="fontoutlinecolor">
                         </div>
-                        <div class="wrapper opt" value="0">
+                        <div class="wrapper opt" value="0" subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="0.1" max="2" step="0.1" value="1" id="fontoutlinescale">
                         </div>
@@ -346,23 +346,23 @@
                     <div class="wrapper opt">
                         <span></span>
                         <input type="checkbox" id="fontshadow">
-                        <div class="wrapper opt">
+                        <div class="wrapper opt" subopt>
                             <span class="lbl"></span>
                             <input type="color" id="fontshadowcolor">
                         </div>
-                        <div class="wrapper opt" value="0">
+                        <div class="wrapper opt" value="0" subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="0.5" max="3" step="0.1" value="1.5" id="fontshadowscale">
                         </div>
-                        <div class="wrapper opt" value="0" adv>
+                        <div class="wrapper opt" value="0" adv subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="-3" max="3" step="1" value="0" id="fontshadowx">
                         </div>
-                        <div class="wrapper opt" value="0" adv>
+                        <div class="wrapper opt" value="0" adv subopt>
                             <span class="lbl"></span>
                             <input unit="px" type="range" min="-3" max="3" step="1" value="0" id="fontshadowy">
                         </div>
-                        <div class="wrapper opt" adv>
+                        <div class="wrapper opt" adv subopt>
                             <span></span>
                             <input type="checkbox" id="decorationshadow">
                         </div>
@@ -388,7 +388,7 @@
                     <div class="wrapper opt">
                         <span></span>
                         <input type="checkbox" id="usegameicon">
-                        <div class="wrapper opt sub" adv>
+                        <div class="wrapper opt sub" adv subopt>
                             <span class="lbl"></span>
                             <select name="gameicontype" id="gameicontype">
                                 <option value="icon"></option>
@@ -400,7 +400,7 @@
                         <span></span>
                         <input type="checkbox" id="usecustomimgicon">
                     </div>
-                    <div class="wrapper opt">
+                    <div class="wrapper opt" subopt>
                         <span class="lbl"></span>
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img" id="customimgicon" img os></button>
@@ -409,41 +409,41 @@
                         <span></span>
                         <input type="checkbox" id="showiconborder">
                     </div>
-                    <div class="wrapper opt">
+                    <div class="wrapper opt" subopt first>
                         <span class="lbl iconborder"></span>
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img" id="iconborderimg" img></button>
                     </div>
-                    <div class="wrapper opt sub" adv>
+                    <div class="wrapper opt sub" adv subopt>
                         <span class="iconborder"></span>
                         <input type="checkbox" id="iconborderrarity">
                     </div>
-                    <div class="wrapper opt" adv>
+                    <div class="wrapper opt" adv subopt>
                         <span class="lbl iconborder"></span>
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img" id="iconborderimgbronze" img></button>
                     </div>
-                    <div class="wrapper opt" adv>
+                    <div class="wrapper opt" adv subopt>
                         <span class="lbl iconborder"></span>
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img" id="iconborderimgsilver" img></button>
                     </div>
-                    <div class="wrapper opt sub" adv>
+                    <div class="wrapper opt sub" adv subopt>
                         <span class="lbl iconborder"></span>
                         <select name="iconborderpos" id="iconborderpos">
                             <option value="front"></option>
                             <option value="back"></option>
                         </select>
                     </div>
-                    <div class="wrapper opt" value="100">
+                    <div class="wrapper opt" value="100" subopt>
                         <span class="lbl iconborder"></span>
                         <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="iconborderscale">
                     </div>
-                    <div class="wrapper opt" value="0" adv>
+                    <div class="wrapper opt" value="0" adv subopt>
                         <span class="lbl iconborder"></span>
                         <input unit="px" type="range" min="-5" max="5" step="0.5" value="0" id="iconborderx">
                     </div>
-                    <div class="wrapper opt" value="0" adv>
+                    <div class="wrapper opt" value="0" adv subopt>
                         <span class="lbl iconborder"></span>
                         <input unit="px" type="range" min="-5" max="5" step="0.5" value="0" id="iconbordery">
                     </div>
@@ -451,7 +451,7 @@
                         <span></span>
                         <input type="checkbox" id="showhiddenicon">
                     </div>
-                    <div class="wrapper opt visibility" adv>
+                    <div class="wrapper opt visibility" adv subopt first>
                         <span class="lbl"></span>
                         <button class="menubtn visibilitybtn"></button>
                         <button class="menubtn delbtn"></button>
@@ -462,7 +462,7 @@
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img customicon" id="logo" img></button>
                     </div>
-                    <div class="wrapper opt" value="0">
+                    <div class="wrapper opt" value="0" subopt first>
                         <span class="lbl"></span>
                         <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="logoscale" os>
                     </div>
@@ -481,11 +481,11 @@
                         <button class="menubtn delbtn"></button>
                         <button class="optbtn img customicon" id="decoration3" img></button>
                     </div>
-                    <div class="wrapper opt" value="0">
+                    <div class="wrapper opt" value="0" subopt first>
                         <span class="lbl"></span>
                         <input unit="percent" type="range" min="50" max="150" step="5" value="100" id="decorationscale" os>
                     </div>
-                    <div class="wrapper opt" adv>
+                    <div class="wrapper opt" adv subopt>
                         <span></span>
                         <input type="checkbox" id="replacelogo">
                     </div>

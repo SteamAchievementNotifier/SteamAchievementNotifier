@@ -344,6 +344,10 @@ dialog[menu]:has(#settingscontent) .optcont:has(select#screenshots > option[valu
     margin-block: 0.5rem;
 }
 
+.opt:has(> input#ovmatch) {
+    margin-bottom: 0.5rem;
+}
+
 dialog[menu]:has(#settingscontent) .optcont:has(.wrapper[overlay]) > .opt:last-child {
     margin-top: 0.5rem;
 }
@@ -409,12 +413,12 @@ body[plat] .rect#sspreview {
 
 #exclusionlist {
     --icon: url("../../icon/exclusion.svg");
-    background-color: #000000b5;
+    /* background-color: #000000b5; */
 }
 
-#exclusionlist:hover {
+/* #exclusionlist:hover {
     background-color: #000000;
-}
+} */
 
 button#listmode {
     --icon: url("../../icon/reset.svg");
@@ -459,7 +463,6 @@ button#listmode {
 }
 
 .cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist {
-    background-color: #ffffffb5;
     color: black;
 }
 
@@ -468,7 +471,11 @@ button#listmode {
 }
 
 .cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist:hover {
-    background-color: #ffffff;
+    color: white;
+}
+
+.cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist:hover::before {
+    filter: none;
 }
 
 #themeswitch {
@@ -585,19 +592,6 @@ button[systray]:hover {
 
 #resetwindow {
     --icon: url("../../icon/resetwin.png");
-}
-
-#suspendresume {
-    --icon: url("../../icon/power.svg");
-}
-
-#suspendresume::before {
-    mask: var(--icon) center / contain no-repeat;
-    background: red;
-}
-
-#suspendresume[suspend]::before {
-    background: limegreen;
 }
 
 #restartapp {
@@ -763,6 +757,10 @@ body[trophymode] .multiselect .wrapper:has(> input[id$="rare"]) > span::before {
 
 #webhooklaststatus[error] {
     background-color: red;
+}
+
+.wrapper:has(> .opt#raemuswrapper) {
+    margin-bottom: 0.5rem;
 }
 
 .opt#raemuswrapper .opt:has(> input[type="text"]) {
@@ -932,6 +930,10 @@ body[ragameid] .wrapper#rastatuswrapper > div#ragame > span:nth-child(2):after {
     content: " [" var(--ragameid) "]";
 }
 
+.opt:has(#raui) {
+    margin-block: 0.25rem 0.5rem;
+}
+
 button#raloghelp {
     --icon: url("../../icon/ranogame.svg");
     font-size: 0.65rem;
@@ -968,6 +970,10 @@ button#raloghelp:hover {
 
 .opt:has(> select#colorprofile) {
     margin-bottom: 0.5rem;
+}
+
+#settingscontent .optcont > .opt:has(> .shortcutbtn#replaynotifyshortcut) {
+    margin-top: 0.25rem;
 }
 
 .rect#replaynotify {
@@ -1130,6 +1136,81 @@ button#ratestconnection {
 
 button#ratestconnection:hover {
     background-color: var(--defaultbtnhover);
+}
+
+.wrapper:has(> .multiselect#webhooktypeswrapper) {
+    margin-bottom: 0.25rem;
+}
+
+.wrapper:has(> input#webhookurl) {
+    margin-top: 0.25rem;
+}
+
+/* Emulates `.rect::after` animation for Settings buttons without affecting existing tooltip selectors */
+#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]) {
+    --bgcolor: white;
+    background:
+        linear-gradient(90deg,var(--bgcolor) 50%,transparent 50%) calc(101%) 0 / 200% 100% no-repeat,
+        var(--btn,#5662f6);
+    transition:
+        background-position var(--transition),
+        color var(--transition);
+}
+
+#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]):hover {
+    background-position: 0 0, 0 0;
+    color: black;
+}
+
+#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]):hover::before {
+    filter: invert();
+}
+
+#exclusionlist {
+    --btn: black;
+}
+
+#settingscontent .optcont:has(#listmode[mode="inclusion"]) > #exclusionlist {
+    --bgcolor: black;
+    --btn: white;
+}
+
+#settingscontent .optcont:has(#listmode[mode="inclusion"]) > #exclusionlist:hover::before {
+    filter: none;
+}
+
+#checkforupdates {
+    --btn: #1b8945;
+}
+
+#joinbetachannel {
+    --btn: #8a2be2;
+}
+
+#log             {
+    --btn: #4169e1;
+}
+
+#reset,
+#resetgametimer,
+#raloghelp {
+    --btn: #b90505;
+}
+
+#backup {
+    --btn: #778899;
+}
+
+#restore {
+    --btn: #6a5acd;
+}
+
+#themeswitch {
+    --btn: #7830ad;
+}
+
+button[systray] {
+    --btn: #505050;
 }
 
 @media (orientation: portrait) {

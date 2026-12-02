@@ -237,7 +237,8 @@ input[type="number"] {
     max-width: 2.5rem;
     max-height: 2rem;
     font-family: "Titillium Web", "Roboto";
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    padding-block: 0.1rem;
     background-color: var(--darkgrey);
     color: white;
     border-radius: var(--elembr);
@@ -337,7 +338,9 @@ input[type="password"] {
     content: "";
 }
 
-.opt:not([nosubdisable]):has(.sub > input[type="checkbox"]:checked) > *:not(.sub),
+.opt:not([nosubdisable]):has(.sub > input[type="checkbox"]:checked) > *:not(.sub,[subopt]),
+.opt:not([nosubdisable]):has(.sub > input[type="checkbox"]:checked) > [subopt]:not(.sub) > *,
+.opt:not([nosubdisable]):has(.sub > input[type="checkbox"]:checked) > [subopt]:not(.sub)::before,
 .opt:not([nosubdisable]):has(.sub > input[type="checkbox"]:checked)::before {
     opacity: 0.5;
     pointer-events: none;
@@ -663,12 +666,9 @@ td[radefault]::before {
     margin-bottom: 0;
 }
 
-.opt:has(select + .sub) > select,
-.opt:has(input[type="text"] + .sub) > input[type="text"],
-.opt:has(input[type="range"] + .sub) > input[type="range"],
-.opt:has(input[unit="percent"] + .sub) > .sub,
+.opt:has(> .opt) > :is(select,input[type="text"],input[type="range"]),
+.opt:has(> .opt) > .opt,
 input[type="range"][unit]:not(#notifyspace),
-.opt:has(input[type="checkbox"] + .opt) > .opt,
 .optbtn {
     grid-column: 1 / -1;
 }
@@ -677,11 +677,7 @@ input[type="range"][unit]:not(#notifyspace),
     margin-top: 0.5rem;
 }
 
-.opt > .sub {
-    margin-top: 0.35rem;
-}
-
-.opt:has(> .opt:not(.sub)) {
+.opt:has(> .opt) {
     gap: 0;
 }
 
@@ -730,9 +726,10 @@ select#themeselect {
     content: attr(value) "%";
 }
 
-.opt:has(> .lbl):has(.opt > input[type="number"][unit="degrees"]) > .opt:has(#gradientangle)::after {
+.opt:has(> .lbl):has(.opt > input[type="number"][unit="degrees"]) > .opt:has(#gradientangle)::before {
     content: "°";
     margin-left: 0.25rem;
+    order: 1;
 }
 
 .opt:has(> .lbl):has(> input[type="range"][unit="seconds"])::before {
@@ -765,7 +762,7 @@ select#themeselect {
 }
 
 .optbtn.img {
-    background: var(--img) center / 100% no-repeat var(--darkgrey);
+    background: var(--img) center / cover no-repeat var(--darkgrey);
     transition:
         background-color var(--transition),
         opacity var(--closetransition),
@@ -826,6 +823,24 @@ select#themeselect {
 #settingscontent[synced="plat"] .synclbl,
 #customiser[synced="plat"] .synclbl {
     --star: #5082f0;
+}
+
+.opt[subopt],
+.wrapper[subopt] {
+    --margin: 1;
+    position: relative;
+    margin-left: calc(var(--margin) * 0.25rem);
+    padding-left: 0.75rem;
+}
+
+.opt[subopt]::after,
+.wrapper[subopt]::after {
+    content: "";
+    position: absolute;
+    background-color: var(--primary);
+    width: 0.125rem;
+    top: -0.25rem;
+    bottom: -0.25rem;
 }
 
 @keyframes popin {

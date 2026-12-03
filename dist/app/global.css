@@ -47,8 +47,7 @@
 
 :root {
     --primarygradient: radial-gradient(circle,var(--primary),color-mix(in srgb,var(--primary),black 35%));
-    --defaultbtn: #5662f6b5;
-    --defaultbtnhover: #5662f6;
+    --defaultbtn: #5662f6;
     --bggrey: #161616;
     --darkgrey: #101010;
     --mediumgrey: #2b2b2b;

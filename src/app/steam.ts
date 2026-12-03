@@ -1,7 +1,6 @@
 import fs from "fs"
 import path from "path"
 import vdfbinary from "@xan105/vdf/binary"
-// import vdf from "simple-vdf"
 import vdf from "@xan105/vdf"
 import { log } from "./log"
 

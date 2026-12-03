@@ -12,7 +12,7 @@ import { __root, sanhelper } from "./sanhelper"
 import { sanconfig } from "./config"
 import { log } from "./log"
 import { error } from "./error"
-import { main } from "./main"
+import { startmainprocess } from "./main"
 import { update } from "./update"
 import { utils } from "./utils"
 
@@ -66,13 +66,16 @@ utils.config.cleanup(config)
 app
 .whenReady()
 .then(() => {
-    if (process.platform === "linux") {
-        const tempdir = path.join(sanhelper.appdata,"resources","temp")
-        !fs.existsSync(tempdir) && fs.mkdirSync(tempdir,{ recursive: true })
-        utils.app.createdir(path.join(sanhelper.appdata,"resources"),path.join(__root,"img"),"img")
+    // Prevents app launch failure if `sanhelper.temp` cannot be created
+    try {
+        fs.mkdirSync(sanhelper.temp,{ recursive: true })
+    } catch (err) {
+        log.write("ERROR",`Failed to create "${sanhelper.temp}": ${(err as Error).message}`)
     }
 
+    process.platform === "linux" && utils.app.createdir(path.join(sanhelper.appdata,"resources"),path.join(__root,"img"),"img")
     utils.app.createdir(sanhelper.appdata,__root,"customfiles")
-    main(starttime)
+
+    startmainprocess(starttime)
 })
 .catch(async err => await error.showdialog(err as Error))

@@ -413,12 +413,8 @@ body[plat] .rect#sspreview {
 
 #exclusionlist {
     --icon: url("../../icon/exclusion.svg");
-    /* background-color: #000000b5; */
+    --btn: black;
 }
-
-/* #exclusionlist:hover {
-    background-color: #000000;
-} */
 
 button#listmode {
     --icon: url("../../icon/reset.svg");
@@ -480,12 +476,8 @@ button#listmode {
 
 #themeswitch {
     --icon: url("../../icon/autoswitchtheme.svg");
+    --btn: #7830ad;
     position: relative;
-    background-color: #7830adb5;
-}
-
-#themeswitch:hover {
-    background-color: #7830ad;
 }
 
 body[themeswitch] #themeswitch::after {
@@ -504,47 +496,26 @@ body[themeswitch] #themeswitch::after {
 
 #showcustomfiles {
     --icon: url("../../icon/customfiles.svg");
-    background-color: var(--defaultbtn);
-}
-
-#showcustomfiles:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #checkforupdates {
     --icon: url("../../icon/update_white.svg");
-    background-color: #1b8945b5;
-}
-
-#checkforupdates:hover {
-    background-color: #1b8945;
+    --btn: #1b8945;
 }
 
 #joinbetachannel {
     --icon: url("../../icon/beta.svg");
-    background-color: #8a2be2b5;
-}
-
-#joinbetachannel:hover {
-    background-color: #8a2be2;
+    --btn: #8a2be2;
 }
 
 #log {
     --icon: url("../../icon/clipboard.svg");
-    background-color: #4169e1b5;
-}
-
-#log:hover {
-    background-color: #4169e1;
+    --btn: #4169e1;
 }
 
 #reset {
     --icon: url("../../icon/reset.svg");
-    background-color: #b90505b5;
-}
-
-#reset:hover {
-    background-color: #b90505;
+    --btn: #b90505;
 }
 
 #reset:hover::before {
@@ -553,29 +524,16 @@ body[themeswitch] #themeswitch::after {
 
 #appdatadir {
     --icon: url("../../icon/folder.svg");
-    background-color: var(--defaultbtn);
-}
-
-#appdatadir:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #backup {
     --icon: url("../../icon/backup.svg");
-    background-color: #778899b5;
-}
-
-#backup:hover {
-    background-color: #778899;
+    --btn: #778899;
 }
 
 #restore {
     --icon: url("../../icon/restore.svg");
-    background-color: #6a5acdb5;
-}
-
-#restore:hover {
-    background-color: #6a5acd;
+    --btn: #6a5acd;
 }
 
 #settingscontent:has(#showsystrayopts:not(:checked)) .cont:has(.title#misc) button[systray] {
@@ -583,11 +541,7 @@ body[themeswitch] #themeswitch::after {
 }
 
 button[systray] {
-    background-color: #505050b5;
-}
-
-button[systray]:hover {
-    background-color: #505050;
+    --btn: #505050;
 }
 
 #resetwindow {
@@ -936,12 +890,8 @@ body[ragameid] .wrapper#rastatuswrapper > div#ragame > span:nth-child(2):after {
 
 button#raloghelp {
     --icon: url("../../icon/ranogame.svg");
+    --btn: #b90505;
     font-size: 0.65rem;
-    background-color: #b90505b5;
-}
-
-button#raloghelp:hover {
-    background-color: #b90505;
 }
 
 .opt:has(input[type="checkbox"]#rauseemudir) {
@@ -998,17 +948,13 @@ body:not([allowreplay]) #settingscontent button.rect#replaynotify::after {
 
 button#resetgametimer {
     --icon: url("../../icon/timer_start.svg");
+    --btn: #b90505;
     display: none;
-    background-color: #b90505b5;
 }
 
 body[active] button#resetgametimer,
 body[ragameid] button#resetgametimer {
     display: grid;
-}
-
-button#resetgametimer:hover {
-    background-color: #b90505;
 }
 
 .opt[beta] > span::before {
@@ -1053,36 +999,16 @@ button.iconbtn:hover {
 
 #cleariconcache {
     --icon: url("../../icon/clearicons.svg");
-    background-color: var(--defaultbtn);
-}
-
-#cleariconcache:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #loadplugin {
     --icon: url("../../icon/plugin.svg");
-    background-color: var(--defaultbtn);
-}
-
-#loadplugin:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 .optcont > button[id^="sanplugin"] {
-    --bgcolor: var(--color, var(--defaultbtn));
-    --hover: var(--color, var(--defaultbtnhover));
+    --btn: var(--color,var(--defaultbtn));
     grid-column: 1 / -1;
-    background-color: var(--defaultbtn);
     font-size: 0.65rem;
-}
-
-.optcont > button[id^="sanplugin"][style*="--color"] {
-    background-color: color-mix(in srgb, var(--bgcolor) 50%, transparent);
-}
-
-.optcont > button[id^="sanplugin"]:hover {
-    background-color: var(--hover);
 }
 
 dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt:has(> input[type="checkbox"][plugin]) > .opt:has(input[type="text"][plugin]) {
@@ -1130,12 +1056,7 @@ dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt >  .o
 
 button#ratestconnection {
     --icon: url("../../icon/wifi.svg");
-    background-color: var(--defaultbtn);
     margin-block: 0.25rem 0.5rem;
-}
-
-button#ratestconnection:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 .wrapper:has(> .multiselect#webhooktypeswrapper) {
@@ -1147,70 +1068,28 @@ button#ratestconnection:hover {
 }
 
 /* Emulates `.rect::after` animation for Settings buttons without affecting existing tooltip selectors */
-#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]) {
+#settingscontent .optcont > button.wrapper:not(#listmode) {
     --bgcolor: white;
     background:
-        linear-gradient(90deg,var(--bgcolor) 50%,transparent 50%) calc(101%) 0 / 200% 100% no-repeat,
-        var(--btn,#5662f6);
+        linear-gradient(90deg,var(--bgcolor) 50%,transparent 50%) 101% 0 / 200% 100% no-repeat,
+        var(--btn,var(--defaultbtn));
     transition:
         background-position var(--transition),
         color var(--transition);
 }
 
-#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]):hover {
+#settingscontent .optcont > button.wrapper:not(#listmode):hover {
     background-position: 0 0, 0 0;
     color: black;
 }
 
-#settingscontent .optcont > button.wrapper:not(#listmode,[id^="sanplugin"]):hover::before {
+#settingscontent .optcont > button.wrapper:not(#listmode):hover::before {
     filter: invert();
-}
-
-#exclusionlist {
-    --btn: black;
 }
 
 #settingscontent .optcont:has(#listmode[mode="inclusion"]) > #exclusionlist {
     --bgcolor: black;
     --btn: white;
-}
-
-#settingscontent .optcont:has(#listmode[mode="inclusion"]) > #exclusionlist:hover::before {
-    filter: none;
-}
-
-#checkforupdates {
-    --btn: #1b8945;
-}
-
-#joinbetachannel {
-    --btn: #8a2be2;
-}
-
-#log             {
-    --btn: #4169e1;
-}
-
-#reset,
-#resetgametimer,
-#raloghelp {
-    --btn: #b90505;
-}
-
-#backup {
-    --btn: #778899;
-}
-
-#restore {
-    --btn: #6a5acd;
-}
-
-#themeswitch {
-    --btn: #7830ad;
-}
-
-button[systray] {
-    --btn: #505050;
 }
 
 @media (orientation: portrait) {

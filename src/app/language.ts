@@ -78,8 +78,9 @@ export const language = {
 
                         const title = elem.parentElement!.parentElement!.querySelector(".title")!.id
                         const systray = global[elem.id === "suspendresume" ? (!elem.hasAttribute("suspend") ? "suspend" : "resume") : elem.id]
+                        const key = elem.id === "exclusionlist" && config.get("inclusionlist") ? "inclusionlist" : id
 
-                        langmap.set(elem,elem.hasAttribute("systray") ? systray : settings[title].content[id])
+                        langmap.set(elem,elem.hasAttribute("systray") ? systray : settings[title].content[key])
                     })
 
                     shortcutkeys.forEach((_,key) => {

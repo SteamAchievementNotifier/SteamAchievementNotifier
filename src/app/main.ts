@@ -12,7 +12,7 @@ sanhelper.devmode && ipcMain.on("beta",event => event.returnValue = app.commandL
 
 let win: BrowserWindow
 
-export const main = async (starttime: string) => {
+export const startmainprocess = async (starttime: string) => {
     const config = sanconfig.get()
     if (config.get("desktop") === undefined) config.store = sanconfig.create()
     

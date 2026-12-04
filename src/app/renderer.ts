@@ -921,7 +921,11 @@ ipcRenderer.on("appaudio",(event,type) => {
 document.getElementById("test")!.onclick = sendtestnotify
 
 ipcRenderer.on("customisernotify",(event,obj: Info) => {
-    const wrapper = document.querySelector(".wrapper:has(> webview)")! as HTMLElement
+    if (!webview) return
+
+    const wrapper = document.querySelector(".wrapper:has(> webview)") as HTMLElement | null
+    if (!wrapper) return
+    
     let { width, height } = sanhelper.getpresetbounds(obj.customisation.preset)
     !width && !height && log.write("WARN",`Error parsing "width"/"height" values for "${obj.customisation.preset}" preset: No <meta> tag found in body`)
 
@@ -940,7 +944,11 @@ ipcRenderer.on("customisernotify",(event,obj: Info) => {
         obj.customisation = themeswitchcustomisation || obj.customisation
     }
 
-    webview && webview.send("notify",obj)
+    try {
+        webview && webview.send("notify",obj)
+    } catch (err) {
+        !(err as Error).message.startsWith("The WebView must be attached to the DOM") && log.write("WARN",err as Error)
+    }
 })
 
 ipcRenderer.on("queue",(event,queue: WinType[]) => {

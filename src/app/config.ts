@@ -22,6 +22,14 @@ class SANStore<T extends Record<string,any>> extends Store<T> {
         this.cache = undefined
         super.store = value
     }
+
+    get<Key extends keyof T>(key: Key): T[Key]
+    get<Key extends keyof T>(key: Key,defaultvalue: Required<T>[Key]): Required<T>[Key]
+    get<Key extends string,Value = unknown>(key: Exclude<Key,keyof T>,defaultvalue?: Value): Value
+    get(key: string,defaultvalue?: unknown): unknown {
+        const value = super.get(key as any,defaultvalue as any)
+        return typeof value === "object" && value !== null ? structuredClone(value) : value
+    }
 }
 
 // Contains keys whose values are filepaths in "config"

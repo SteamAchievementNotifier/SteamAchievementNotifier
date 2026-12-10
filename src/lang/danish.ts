@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Medier",
             content: {
+                steamss: "Steam-skærmbillede",
                 screenshots: "Medietype",
                 off: "Fra",
                 ssonly: "Kun skærmbillede",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Angiv positionen for sporingsmeddelelsen`,
         shortcuts: "Udløs en testmeddelelse via en tastaturgenvej. Genveje kan tilpasses for hver meddelelsestype",
         noiconcache: `Deaktiver ikon-cache under starten af spil.<br><br><span class="ttdesc">Dette kan markant forbedre ydeevnen i appen under opstart af spil og kan også løse sporingsproblemer med spil, der har et stort antal præstationer. Dog kan deaktivering af ikon-cache i sjældne tilfælde resultere i manglende præstationsikoner i meddelelser</span>`,
+        steamss: "Tag et Steam-screenshot, når en præstation låses op",
         screenshots: "Vælg typen af yderligere medier, der skal oprettes, når en meddelelse vises",
         monitors: "Skærmen, der vil blive fanget, når skærmbilledet tages",
         hdrmode: `Tag skærmbilleder ved hjælp af en metode, der er kompatibel med skærme, der bruger High Dynamic Range (HDR)`,

@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "미디어",
             content: {
+                steamss: "Steam 스크린샷",
                 screenshots: "미디어 유형",
                 off: "끔",
                 ssonly: "스크린샷만",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `추적 알림 위치 설정`,
         shortcuts: "키보드 단축키를 통해 테스트 알림 트리거. 각 알림 유형에 대해 사용자 정의 가능한 단축키",
         noiconcache: `게임 시작시 성취 아이콘 캐시를 비활성화합니다.<br><br><span class="ttdesc">이렇게 하면 게임을 시작할 때 앱 성능이 크게 향상되고 많은 성취가 있는 게임의 추적 문제도 해결될 수 있습니다. 그러나 아이콘 캐시를 비활성화하면 드물게 알림에서 성취 아이콘이 누락될 수 있습니다</span>`,
+        steamss: "업적이 잠금 해제될 때 Steam 스크린샷 찍기",
         screenshots: "알림이 표시될 때 생성할 추가 미디어 유형 선택",
         monitors: "스크린샷을 찍을 모니터 선택",
         hdrmode: `고 다이내믹 레인지 (HDR) 모니터와 호환되는 방법으로 스크린샷을 촬영합니다`,

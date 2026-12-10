@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Zrzut ekranu Steam",
                 screenshots: "Typ multimediów",
                 off: "Wyłączone",
                 ssonly: "Tylko zrzut ekranu",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Ustawienie pozycji powiadomienia o śledzeniu`,
         shortcuts: "Wywołaj powiadomienie testowe za pomocą skrótu klawiaturowego. Skróty można dostosować dla każdego typu powiadomienia",
         noiconcache: `Wyłącza buforowanie ikon osiągnięć podczas uruchamiania gier.<br><br><span class="ttdesc">Może to znacząco poprawić wydajność aplikacji podczas uruchamiania gier i rozwiązać problemy z śledzeniem gier, które mają dużą liczbę osiągnięć. Jednakże w rzadkich przypadkach wyłączenie buforowania ikon może skutkować brakiem ikon osiągnięć w powiadomieniach</span>`,
+        steamss: "Zrób zrzut ekranu Steam po odblokowaniu osiągnięcia",
         screenshots: "Wybierz rodzaj dodatkowych mediów do utworzenia podczas wyświetlania powiadomienia",
         monitors: "Monitor, który zostanie przechwycony podczas robienia zrzutu ekranu",
         hdrmode: `Wykonuj zrzuty ekranu za pomocą metody kompatybilnej z monitorami obsługującymi technologię High Dynamic Range (HDR)`,

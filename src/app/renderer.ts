@@ -1021,11 +1021,13 @@ window.addEventListener("lang",async () => {
 
 const checkdialogstatus = (input: HTMLInputElement) => config.set(input.id,input.checked)
 
+ipcRenderer.on("notifypause",(event,pause: boolean) => document.querySelector(".rect#test > #progresscircle")!.toggleAttribute("paused",pause))
+
 ipcRenderer.on("notifyprogress",(event,displaytime: number,finish?: boolean) => {
     const progresscircle = document.querySelector(".rect#test > #progresscircle")! as HTMLElement
     progresscircle.style.setProperty("--displaytime",`${displaytime * 1000}ms`)
 
-    if (finish) return progresscircle.removeAttribute("running")
+    if (finish) return ["running","paused"].forEach(attr => progresscircle.removeAttribute(attr))
     progresscircle.setAttribute("running","")
 })
 

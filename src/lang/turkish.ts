@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Medya",
             content: {
+                steamss: "Steam Ekran Görüntüsü",
                 screenshots: "Medya Türü",
                 off: "Kapalı",
                 ssonly: "Yalnızca Ekran Görüntüsü",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Takip bildirim konumunu ayarlayın`,
         shortcuts: "Bir klavye kısayolu aracılığıyla bir Test Bildirimi tetikle. Her bildirim türü için özelleştirilebilir kısayollar",
         noiconcache: `Oyunları başlatırken başarı simgelerinin önbelleğini devre dışı bırakır.<br><br><span class="ttdesc">Bu, uygulamanın oyunları başlatırken performansını önemli ölçüde artırabilir ve aynı zamanda büyük miktarda başarıya sahip oyunlardaki takip sorunlarını çözebilir. Ancak, simge önbelleğini devre dışı bırakma nadir durumlarda bildirimlerde başarı simgelerinin eksik olmasına neden olabilir</span>`,
+        steamss: "Bir başarı kilidini açtığında Steam ekran görüntüsü al",
         screenshots: "Bir bildirim görüntülendiğinde oluşturulacak Ek Medya türünü seçin",
         monitors: "Ekran görüntüsü alınacak monitör",
         hdrmode: `Yüksek Dinamik Aralık (HDR) destekleyen monitörlerle uyumlu bir yöntem kullanarak ekran görüntüsü al`,

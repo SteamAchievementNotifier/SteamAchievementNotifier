@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Média",
             content: {
+                steamss: "Snímek obrazovky ze Steamu",
                 screenshots: "Typ média",
                 off: "Vypnuto",
                 ssonly: "Pouze Snímek Obrazovky",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Nastavte polohu upozornění na sledování`,
         shortcuts: "Spustit testovací oznámení pomocí klávesové zkratky. Zkratky lze přizpůsobit pro každý typ oznámení",
         noiconcache: `Zakáže mezipaměť ikon úspěchů při spouštění her.<br><br><span class="ttdesc">To může výrazně zlepšit výkon aplikace při spouštění her a také vyřešit problémy s sledováním her, které mají velké množství úspěchů. Nicméně v ojedinělých případech může zakázání mezipaměti ikon způsobit, že ikony úspěchů v oznámeních chybí</span>`,
+        steamss: "Po odemknutí achievementu pořídit snímek obrazovky ve službě Steam",
         screenshots: "Vyberte typ dalšího média, které se vytvoří při zobrazení oznámení",
         monitors: "Monitor, který bude zachycen při pořizování snímku obrazovky",
         hdrmode: `Pořizování snímků obrazovky pomocí metody kompatibilní s monitory používajícími High Dynamic Range (HDR)`,

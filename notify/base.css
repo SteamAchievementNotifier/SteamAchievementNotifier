@@ -59,6 +59,14 @@
     line-height: 1;
     --scrollstart: calc(var(--transition) * 3);
     --scrollend: calc(var(--displaytime) - var(--transition) * 4);
+    --cardpad: calc(25px * var(--scale));
+    --cardpadx: var(--cardpad);
+    --cardpady: var(--cardpad);
+    --cardscale: 1;
+    --cardtransition: calc(var(--transition) / 2);
+    --shortcutbtncolor: #bbbbbb;
+    --shortcutbtnkeycolor: #dddddd;
+    --shortcutbtnfontcolor: var(--bggrey);
 }
 
 html,
@@ -76,6 +84,7 @@ body {
     height: 100vh;
     mask: var(--mask);
     animation: animend calc(var(--displaytime) + 100ms) forwards;
+    cursor: pointer;
 }
 
 @keyframes animend {
@@ -176,7 +185,8 @@ body[bgonly] .wrapper#achcont {
     opacity: 1;
 }
 
-.wrapper#bg {
+.wrapper#bg,
+.wrapper#notifycard_bg {
     display: grid;
     grid-column: 1 / -1;
     grid-row-start: 1;
@@ -187,34 +197,43 @@ body[bgonly] .wrapper#achcont {
 }
 
 .wrapper#achcont,
-.wrapper#bg {
+.wrapper#bg,
+.wrapper#notifycard_bg {
     width: 100%;
     height: 100%;
 }
 
-body[solid] .wrapper#bg {
+body[solid] .wrapper#bg,
+body[solid] .wrapper#notifycard_bg {
     background-color: var(--primarycolor);
 }
 
-body[gradient] .wrapper#bg {
+body[gradient] .wrapper#bg,
+body[gradient] .wrapper#notifycard_bg {
     background-image: linear-gradient(var(--gradientangle), var(--primarycolor), var(--secondarycolor));
 }
 
-body[bgimg] .wrapper#bg {
+body[bgimg] .wrapper#bg,
+body[bgimg] .wrapper#notifycard_bg {
     filter: brightness(var(--bgimgbrightness));
 }
 
-body[gameart] .wrapper#bg {
+body[gameart] .wrapper#bg,
+body[gameart] .wrapper#notifycard_bg {
     filter: brightness(var(--brightness));
 }
 
 body[bgimg] .wrapper#bg,
-body[gameart] .wrapper#bg {
+body[gameart] .wrapper#bg,
+body[bgimg] .wrapper#notifycard_bg,
+body[gameart] .wrapper#notifycard_bg {
     overflow: hidden;
 }
 
 body[bgimg] .wrapper#bg::after,
-body[gameart] .wrapper#bg::after {
+body[gameart] .wrapper#bg::after,
+body[bgimg] .wrapper#notifycard_bg::after,
+body[gameart] .wrapper#notifycard_bg::after {
     content: "";
     background: var(--bgimg) center / cover no-repeat;
     filter: blur(var(--blur));
@@ -546,4 +565,209 @@ body[scrollmode]:not([ss]) #achcontent > span {
 
 @keyframes scrollh {
     to { translate: var(--anim); }
+}
+
+/* :root {
+    --cardtransition: calc(var(--transition) * 10);
+} */
+
+/* body {
+    background-color: deeppink !important;
+} */
+
+:root:has(body[notifycard]) {
+    font-size: clamp(0.05rem,0.05rem + 3vw,12.5rem);
+}
+
+body {
+    isolation: isolate;
+}
+
+body[paused][notifycard] .wrapper#outerwrapper {
+    animation: cardfadeout var(--cardtransition) var(--cardtransition) linear forwards !important;
+    pointer-events: none;
+}
+
+@keyframes cardfadeout {
+    to { opacity: 0; }
+}
+
+body[animdir="up"] {
+    align-content: end;
+    padding-bottom: var(--cardpady);
+}
+
+body[animdir="down"] {
+    align-content: start;
+    padding-top: var(--cardpady);
+}
+
+/* .wrapper#notifycard {
+    position: absolute;
+    grid-template-rows: repeat(3,min-content) 3rem;
+    align-items: center;
+    align-content: space-between;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: calc((300px * var(--scale)) * var(--cardscale));
+    height: var(--notifyheight);
+    padding: 1.25rem;
+    background-color: var(--primarycolor);
+    border-radius: var(--roundness);
+    opacity: 0;
+    z-index: -1;
+    overflow: hidden;
+} */
+
+.wrapper#notifycard {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: calc((300px * var(--scale)) * var(--cardscale));
+    height: var(--notifyheight);
+    border-radius: var(--roundness);
+    color: var(--fontcolor);
+    -webkit-text-stroke: var(--fontoutline);
+    paint-order: stroke fill;
+    filter: var(--glow);
+    opacity: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.wrapper#notifycard_bg {
+    position: absolute;
+    inset: 0;
+    grid-area: auto;
+}
+
+.wrapper#notifycard_cont {
+    display: grid;
+    grid-template-rows: repeat(3,min-content) 3rem;
+    align-items: center;
+    align-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 1.25rem;
+    box-sizing: border-box;
+}
+
+/* body[notifycard] .wrapper#notifycard {
+    animation:
+        cardfadein var(--cardtransition) linear forwards,
+        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards;
+} */
+
+body[notifycard] .wrapper#notifycard {
+    animation:
+        cardfadein var(--cardtransition) linear forwards,
+        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards,
+        var(--glowanim);
+}
+
+body[notifycard][animdir="up"] .wrapper#notifycard {
+    top: auto;
+    bottom: var(--cardpady);
+    translate: -50% 0;
+}
+
+body[notifycard][animdir="down"] .wrapper#notifycard {
+    top: var(--cardpady);
+    translate: -50% 0;
+}
+
+@keyframes cardfadein {
+    to { opacity: 1; }
+}
+
+@keyframes cardexpand {
+    to { height: calc(99% - var(--cardpady)); }
+}
+
+.wrapper#notifycard_cont > .wrapper:has(> #notifycard_achicon) {
+    grid-template-columns: 1fr 1fr 5fr;
+    place-items: center;
+    gap: 1rem;
+    font-size: 1.25rem;
+}
+
+#notifycard_achicon {
+    --size: 5rem;
+    --icon: url("../img/achicon.png");
+    background: var(--icon) center / contain no-repeat;
+}
+
+#notifycard_decoration {
+    --size: 1.5rem;
+    background: var(--decoration) center / contain no-repeat;
+}
+
+#notifycard_achicon,
+#notifycard_gameicon {
+    border-radius: var(--iconroundness);
+}
+
+#notifycard_title {
+    justify-self: start;
+}
+
+#notifycard_desc {
+    font-size: 1.1rem !important;
+}
+
+.wrapper:has(> #notifycard_gameicon) {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+#notifycard_gameicon {
+    --icon: url("../img/gameicon.png");
+    background: var(--icon) center / contain no-repeat;
+}
+
+#notifycard_achicon,
+#notifycard_decoration,
+#notifycard_gameicon {
+    height: var(--size);
+    aspect-ratio: 1;
+}
+
+#notifycard_gameicon {
+    --size: 3rem;
+}
+
+#notifycard_progresslbl {
+    grid-column: 1 / -1;
+}
+
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-size: 1rem !important;
+}
+
+#notifycard_shortcutbtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: var(--shortcutbtncolor);
+    border-radius: calc(100rem * var(--scale));
+    color: var(--shortcutbtnfontcolor);
+    transition: background-color var(--transition);
+}
+
+#notifycard_shortcutbtn:hover {
+    background-color: color-mix(in srgb,var(--shortcutbtncolor),white 100%);
+}
+
+.notifycard_shortcutkey {
+    background: var(--shortcutbtnkeycolor);
+    padding: 0.1rem 0.5rem;
+    border-radius: 0.25rem;
+    filter: drop-shadow(0 0.15rem 0.05rem var(--mediumgrey)) drop-shadow(0 0.1rem 0.05rem var(--mediumgrey));
 }

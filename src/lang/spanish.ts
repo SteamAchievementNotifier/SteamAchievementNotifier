@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Medios",
             content: {
+                steamss: "Captura de pantalla de Steam",
                 screenshots: "Tipo de medio",
                 off: "Apagado",
                 ssonly: "Solo Captura de Pantalla",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Establecer la posición de la notificación de seguimiento`,
         shortcuts: "Activar una notificación de prueba a través de un acceso directo de teclado. Los accesos directos se pueden personalizar para cada tipo de notificación",
         noiconcache: `Desactiva la caché de iconos de logros al iniciar los juegos.<br><br><span class="ttdesc">Esto puede mejorar significativamente el rendimiento de la aplicación al iniciar los juegos y también puede resolver problemas de seguimiento con juegos que tienen un gran número de logros. Sin embargo, en casos raros, desactivar la caché de iconos puede resultar en la ausencia de iconos de logros en las notificaciones</span>`,
+        steamss: "Tomar una captura de pantalla de Steam cuando se desbloquee un logro",
         screenshots: "Seleccionar el tipo de medios adicionales que se crearán cuando se muestre una notificación",
         monitors: "El monitor que se capturará al tomar la captura de pantalla",
         hdrmode: `Captura de pantalla utilizando un método compatible con monitores que utilizan High Dynamic Range (HDR)`,

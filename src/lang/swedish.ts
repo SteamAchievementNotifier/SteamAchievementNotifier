@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Steam-skärmbild",
                 screenshots: "Medietyp",
                 off: "Av",
                 ssonly: "Endast skärmbild",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Ange positionen för spårningsmeddelandet`,
         shortcuts: "Utlös ett testmeddelande via en tangentbordsgenväg. Genvägar kan anpassas för varje typ av avisering",
         noiconcache: `Inaktiverar ikoncaching vid start av spel.<br><br><span class="ttdesc">Detta kan betydligt förbättra appens prestanda vid start av spel och lösa även spårningsproblem med spel som har ett stort antal prestationer. Dock kan inaktivering av ikoncaching i sällsynta fall leda till att prestationsikoner saknas i aviseringar</span>`,
+        steamss: "Ta en Steam-skärmdump när en prestation låses upp",
         screenshots: "Välj typen av ytterligare media som ska skapas när en avisering visas",
         monitors: "Monitorn som kommer att fångas när skärmdumpen tas",
         hdrmode: `Ta skärmbilder med en metod som är kompatibel med skärmar som använder High Dynamic Range (HDR)`,

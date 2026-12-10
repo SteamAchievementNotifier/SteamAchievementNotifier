@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "媒体",
             content: {
+                steamss: "Steam 截图",
                 screenshots: "媒体类型",
                 off: "关闭",
                 ssonly: "仅截图",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `设置跟踪通知的位置`,
         shortcuts: "通过键盘快捷键触发测试通知。可以为每种通知类型自定义快捷键",
         noiconcache: `启动游戏时禁用成就图标缓存。<br><br><span class="ttdesc">这可以显著提高应用程序在启动游戏时的性能，并可能解决具有大量成就的游戏中的跟踪问题。然而，在罕见的情况下，禁用图标缓存可能导致通知中缺少成就图标</span>`,
+        steamss: "在解锁成就时进行Steam截图",
         screenshots: "在显示通知时选择要创建的其他媒体类型",
         monitors: "在进行截图时要捕获的显示器",
         hdrmode: `使用与支持高动态范围（HDR）显示器兼容的方法进行截图`,

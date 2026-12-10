@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Steam-screenshot",
                 screenshots: "Mediatype",
                 off: "Uit",
                 ssonly: "Alleen screenshot",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Stel de positie van de volgnmelding in`,
         shortcuts: "Activeer een testmelding via een sneltoets. Sneltoetsen kunnen worden aangepast voor elk meldingstype",
         noiconcache: `Schakel het cachen van prestatiepictogrammen uit bij het starten van spellen.<br><br><span class="ttdesc">Dit kan de app-prestaties aanzienlijk verbeteren bij het starten van spellen en kan ook problemen met het volgen oplossen bij spellen met een groot aantal prestaties. Het uitschakelen van de pictogramcache kan echter in zeldzame gevallen leiden tot het ontbreken van prestatiepictogrammen in meldingen</span>`,
+        steamss: "Maak een Steam-screenshot wanneer een prestatie wordt ontgrendeld",
         screenshots: "Selecteer het type Extra Media dat moet worden gemaakt wanneer een melding wordt weergegeven",
         monitors: "De monitor die wordt vastgelegd bij het maken van de screenshot",
         hdrmode: `Maak screenshots met een methode die compatibel is met monitoren die High Dynamic Range (HDR) gebruiken`,

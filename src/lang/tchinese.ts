@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "媒體",
             content: {
+                steamss: "Steam 螢幕截圖",
                 screenshots: "媒體類型",
                 off: "關閉",
                 ssonly: "僅截圖",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `設置追蹤通知的位置`,
         shortcuts: "通過鍵盤快捷鍵觸發測試通知。可以為每種通知類型自定義快捷鍵",
         noiconcache: `啟動遊戲時停用成就圖示快取。<br><br><span class="ttdesc">這可以顯著提升應用程式在啟動遊戲時的效能，也可能解決具有大量成就的遊戲中的追蹤問題。然而，在罕見的情況下，停用圖示快取可能導致通知中缺少成就圖示</span>`,
+        steamss: "解鎖成就時拍攝 Steam 截圖",
         screenshots: "顯示通知時創建的其他媒體類型",
         monitors: "拍攝截圖的顯示器",
         hdrmode: `使用與支援高動態範圍（HDR）顯示器兼容的方法進行截圖`,

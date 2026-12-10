@@ -248,7 +248,9 @@ export const translations = {
                 notifyoverflow: "Overflow Mode",
                 ellipsis: "Ellipsis",
                 scroll: "Scroll",
-                setplat: "100% Set Notifications"
+                setplat: "100% Set Notifications",
+                notifycard: "Notification Cards",
+                notifycardshortcut: "Card Shortcut",
             }
         },
         games: {
@@ -265,6 +267,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Steam Screenshot",
                 screenshots: "Media Type",
                 off: "Off",
                 ssonly: "Screenshot Only",
@@ -674,6 +677,7 @@ export const translations = {
         nowtrackingpos: `Set the position of the tracking notification`,
         shortcuts: "Trigger a Test Notification via a keyboard shortcut. Shortcuts can be customised for each notification type",
         noiconcache: `Disable caching achievement icons while launching games<br><br><span class="ttdesc">This can greatly improve in-app performance when launching games, and may also resolve tracking issues with games that have a large number of achievements. However, in rare instances, disabling icon caching may result in missing achievement icons in notifications</span>`,
+        steamss: "Take a Steam screenshot when an achievement is unlocked",
         screenshots: "Select the type of media to create when a notification is displayed",
         monitors: "The monitor that will be captured when taking the screenshot",
         hdrmode: `Take screenshots using a method compatible with monitors using High Dynamic Range (HDR)`,
@@ -929,7 +933,9 @@ export const translations = {
         platsubtype: `Select the <span class="hl">100%</span> notification subtype to customise<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: The notification displayed when all achievements in the game are unlocked</li><li><span class="hl">Set</span>: The notification displayed when all achievements in a single achievement set are unlocked</li></ul></span>`,
         plugins: `Enable support for loading in-app plugins<br><br><span class="ttdesc">Plugins extend functionality for other platforms/games to track achievements and display notifications within the app</span>`,
         loadplugin: "Load a plugin from disk and extract into the app's plugin directory",
-        ratestconnection: "Test connection to the RetroAchievements API with the provided credentials"
+        ratestconnection: "Test connection to the RetroAchievements API with the provided credentials",
+        notifycard: `Expand the current notification into a "card" view using a keyboard shortcut<br><br><span class="ttdesc">The current notification will be paused onscreen until the specified keyboard shortcut is pressed again</span><br><br><span class="ttdesc">This option will only be available when <span class="hl">Max Notifications</span> is set to 1</span>`,
+        notifycardshortcut: `Specify the keyboard shortcut used to expand the current notification into a "card" view or close an active notification card`
     },
     update: {
         updateavailable: "Update available",

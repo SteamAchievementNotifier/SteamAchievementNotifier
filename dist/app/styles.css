@@ -252,6 +252,10 @@ body[beta] .logo::before {
     opacity: 1;
 }
 
+#progresscircle[paused] {
+    animation-play-state: paused;
+}
+
 @keyframes fill {
     to {
         --circlepercentage: 0%;

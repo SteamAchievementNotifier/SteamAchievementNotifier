@@ -2,6 +2,7 @@
     --addroundness: calc(var(--roundness) * 1.5);
     --addiconroundness: calc(var(--iconroundness) * 2.25);
     --ssbr: var(--addroundness);
+    --cardscale: 0.95;
 }
 
 .wrapper#achcont {

@@ -905,6 +905,7 @@ export const listeners = {
             }
 
             globalShortcut.register(config.get("replaynotifyshortcut") as string,() => ipcMain.emit("replaynotify"))
+            syncpauseshortcut()
         })
 
         ipcMain.on("loadfile",async (event,filetype) => {
@@ -934,6 +935,44 @@ export const listeners = {
 
         const queue: WinType[] = []
         const runningmap = new Map<number,BrowserWindow | Notification>()
+        
+        const pausemap = new Map<number,"paused" | "closing">()
+        const finishmap = new Map<number,() => void>()
+        const customisationmap = new Map<number,Customisation>()
+
+        // The pause shortcut is only registered while a pausable notification is on screen
+        const syncpauseshortcut = () => {
+            const config = sanconfig.get()
+            const { notifycard, notifycardshortcut, noshortcuts, notifymax } = config.store
+
+            const [id] = runningmap.keys()
+            const pausable = notifycard && !noshortcuts && notifymax === 1 && runningmap.get(id) instanceof BrowserWindow
+
+            globalShortcut.unregister(notifycardshortcut)
+            if (!pausable) return
+
+            !globalShortcut.register(notifycardshortcut,() => ipcMain.emit("pausenotify")) && log.write("WARN",`Unable to register "notifycardshortcut" "${notifycardshortcut}" - it may already be in use by another application`)
+        }
+
+        const clearpause = (id: number) => {
+            pausemap.delete(id)
+            finishmap.delete(id)
+            customisationmap.delete(id)
+            syncpauseshortcut()
+        }
+                    
+        // Pauses/resumes the notification's animations (including `offscreenwin` if `extwin` is active), pauses the progress circle and increases window height
+        const setplayback = (id: number,pause: boolean,shortcut: string,pos?: NotifyPos) => {
+            for (const notifywin of [notifywins.get(id),offscreenwins.get(id)]) {
+                if (notifywin instanceof BrowserWindow && !notifywin.isDestroyed()) {
+                    notifywin.webContents.send("playback",pause,shortcut,pos)
+                    notifywin.on("will-resize",event => event.preventDefault())
+                }
+            }
+
+            win.webContents.send("notifypause",pause)
+        }
+        
         const posmap = new Map<"topleft" | "topcenter" | "topright" | "bottomleft" | "bottomcenter" | "bottomright",{ y: number, items: { id: number, win: BrowserWindow, bounds: { width: number, height: number, x: number, y: number }, type: NotifyType }[] }>()
 
         const gameartobj: GameArtObj = {
@@ -1081,6 +1120,7 @@ export const listeners = {
                 } as Info)
             }
 
+            worker && worker.webContents.send("steam3id")
             preset !== "os" && notify.customisation.ssenabled && await screenshot.configuresrc(notify,monitorid)
 
             win.webContents.send("queue",queue)
@@ -1127,10 +1167,15 @@ export const listeners = {
             const screenheight = monitor.bounds.height
             const notifywidth = dims.width * scale
             const ssheight = (type && wintype !== "sswin" && config.get("screenshots") === "overlay" && customisation && customisation.ssdisplay) ? 175 : 0
-            const notifyheight = (dims.height + ssheight) * scale
         
             const bordersize = 50
             const glowsize = type ? bordersize * scale : 0
+
+            const notifycard = !!type && wintype !== "sswin" && !!config.get("notifycard")
+            const cardwindowheight = 175 * scale
+            const cardpad = 25 * scale
+
+            const notifyheight = notifycard ? Math.max(cardwindowheight, (dims.height + ssheight) * scale + cardpad) + glowsize : (dims.height + ssheight) * scale
 
             // `!offset ? 0 : ...` fixes issue where presets containing HTML with a `meta` tag "offset" attribute value of 0 would still be assigned an offset, causing incorrect placement
             const top = !offset ? 0 : ((glowsize / 2) * -1) + (bordersize / 2)
@@ -1249,7 +1294,10 @@ export const listeners = {
 
                 notifywin.loadFile(basehtml)
                 config.get("screenshots") !== "off" && config.get("ssdelay") > 0 && notifywin.setContentProtection(true) // If `ssdelay` > 0, prevents on-screen notification from being captured to prevent duplicate notifications in screenshots
-                notifywin.setIgnoreMouseEvents(true)
+
+                const clickable = !!config.get("notifycard") && config.get("notifymax") === 1
+                notifywin.setIgnoreMouseEvents(!clickable || process.platform !== "linux",{ forward: clickable })
+                
                 notifywin.setAlwaysOnTop(true,"screen-saver",1000)
                 config.get("extwin") && !config.get("nohwa") && process.platform !== "linux" && notifywin.setOpacity(!config.get("extwinnotify") ? (sanhelper.devmode ? 0.5 : 0) : 1)
 
@@ -1283,7 +1331,8 @@ export const listeners = {
                         gameartlogo: logo,
                         notifylinemode,
                         notifyoverflow,
-                        ra: notify.ra
+                        ra: notify.ra,
+                        notifycard: !!config.get("notifycard")
                     } as Info
                 }
 
@@ -1375,6 +1424,7 @@ export const listeners = {
                         }
 
                         shownotify(win,bounds,isextwin)
+                        !isextwin && win.setResizable(false)
                     }
                     
                     preparewin(notifywin as BrowserWindow)
@@ -1389,6 +1439,9 @@ export const listeners = {
             (config.get("audiosrc") === "app" || notifywin instanceof Notification && config.get("audiosrc") !== "off") && win.webContents.send("appaudio",notify.type)
 
             runningmap.set(notify.id,notifywin)
+            customisationmap.set(notify.id,customisation)
+            
+            syncpauseshortcut()
 
             ipcMain.emit(`${notify.id}`) // Sends event to `createsswin()` to build screenshot for `notify.id`
             
@@ -1413,6 +1466,8 @@ export const listeners = {
                     offscreenwin.webContents.send("notifyfinished",id)
                 }
             }
+
+            finishmap.set(notify.id,() => { try { notifyfinished(notify.id) } catch {} })
 
             // "animend" is received from `base.ts`, rather than controlled from here via Timeout
             // This allows notifications to dictate when to close, rather than being closed after `displaytime` with no context of animation progress
@@ -1449,6 +1504,7 @@ export const listeners = {
 
                 log.write("INFO",msg)
                 runningmap.delete(id)
+                clearpause(id)
 
                 // Reposition and re-offset remaining notifications
                 for (const [pos,stack] of posmap.entries()) {
@@ -1513,6 +1569,7 @@ export const listeners = {
                 ;["notifyfinished","animend"].forEach(event => ipcMain.emit(event,null,id))
                 
                 id && runningmap.delete(id)
+                clearpause(id)
     
                 win.webContents.send("notifyprogress",0,true) // Resets UI progress circle
             } catch (err) {
@@ -1521,6 +1578,36 @@ export const listeners = {
             }
 
             return log.write("ERROR",`Notification window failed${apiname ? ` for ${apiname}` : ""}${err ? `: ${err}` : ""}\n\n${success ? "✅" : "❌"} Cleanup ${success ? "performed successfully" : `failed: ${catcherr || ""}`}`)
+        })
+
+        ipcMain.on("notifyhover",(event,hover: boolean) => {
+            const { notifycard, notifymax } = sanconfig.get().store
+            if (!notifycard || notifymax !== 1 || process.platform === "linux") return
+            BrowserWindow.fromWebContents(event.sender)?.setIgnoreMouseEvents(!hover,{ forward: true })
+        })
+
+        // First press pauses the running notification, second press closes it
+        ipcMain.on("pausenotify",() => {
+            const { notifymax, notifycardshortcut } = sanconfig.get().store
+            const [id] = runningmap.keys()
+            if (id === undefined || notifymax !== 1 || !(runningmap.get(id) instanceof BrowserWindow)) return
+
+            const state = pausemap.get(id)
+            if (state === "closing") return
+
+            if (!state) {
+                pausemap.set(id,"paused")
+
+                const customisation = customisationmap.get(id)
+                setplayback(id,true,notifycardshortcut,customisation && !customisation.usecustompos ? customisation.pos : undefined)
+
+                return log.write("INFO",`Notification ${id} paused`)
+            }
+
+            pausemap.set(id,"closing")
+            ipcMain.removeAllListeners(`animend_${id}`)
+            log.write("INFO",`Notification ${id} closed early`)
+            finishmap.get(id)?.()
         })
 
         ipcMain.on("replaynotify",() => {
@@ -1653,6 +1740,25 @@ export const listeners = {
         ipcMain.on("updatelogtype",(event,logtype: LogFiles | "bak",filename?: string) => {
             sanconfig.get().set("logtype",logtype)
             win.webContents.send("updatelogtype",logtype,filename)
+        })
+
+        ipcMain.on("steam3id",async (event,steam3id: number,skipss?: boolean) => {
+            if (skipss) return log.write("INFO",`"skipss" received - skipping screenshot...`)
+            if (!sanconfig.get().store.steamss) return log.write("INFO",`"steamss" not active`)
+
+            try {
+                const VDF = await import("simple-vdf")
+                const localconfig = fs.readFileSync(path.join(sanhelper.steampath,"userdata",`${steam3id}`,"config","localconfig.vdf")).toString()
+                const sshotkey = VDF.parse(localconfig)?.UserLocalConfigStore?.system?.InGameOverlayScreenshotHotKey || "KEY_F12"
+                
+                const { steamkeycodes } = await import("./keycodes")
+                const hotkey = steamkeycodes.get(sshotkey)?.[process.platform === "win32" ? 0 : 1]
+                if (!hotkey) return log.write("WARN",`"${sshotkey}" not found in "steamkeycodes" Map`)
+
+                sanhelper.triggerkeypress([hotkey])
+            } catch (err) {
+                log.write("ERROR",`Error triggering Steam screenshot: ${err}`)
+            }
         })
 
         const listenersvars = {

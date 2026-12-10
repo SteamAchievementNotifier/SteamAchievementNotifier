@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Screenshot di Steam",
                 screenshots: "Tipo di media",
                 off: "Spento",
                 ssonly: "Solo screenshot",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Imposta la posizione della notifica di tracciamento`,
         shortcuts: "Attiva una notifica di prova tramite una scorciatoia da tastiera. Le scorciatoie possono essere personalizzate per ogni tipo di notifica",
         noiconcache: `Disabilita la cache delle icone dei traguardi durante l'avvio dei giochi.<br><br><span class="ttdesc">Ciò può migliorare notevolmente le prestazioni dell'app durante l'avvio dei giochi e risolvere anche problemi di tracciamento con giochi che hanno un gran numero di traguardi. Tuttavia, in casi rari, disabilitare la cache delle icone può comportare la mancanza di icone di traguardi nelle notifiche</span>`,
+        steamss: "Scatta uno screenshot di Steam quando viene sbloccato un obiettivo",
         screenshots: "Seleziona il tipo di media aggiuntivo da creare quando viene visualizzata una notifica",
         monitors: "Il monitor che verrà catturato durante la creazione dello screenshot",
         hdrmode: `Scatta screenshot utilizzando un metodo compatibile con i monitor che utilizzano l'High Dynamic Range (HDR)`,

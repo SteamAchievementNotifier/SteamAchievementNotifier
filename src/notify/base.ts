@@ -14,6 +14,8 @@ const hiddenelems = [
 ]
 
 let notifyid: number = -1
+let carddata: { title: string, desc: string, icon: string, gameicon: string } | null = null
+const paused = new Set<CSSAnimation>()
 
 const notifyhelper = {
     appendcss: (preset: string) => {
@@ -96,7 +98,7 @@ const notifyhelper = {
             if (customisation.customfont) {   
                 const style = document.createElement("style")
                 style.id = "fontloader"
-                style.textContent = `@font-face {\n\tfont-family: "customfont";\n\tsrc: url("${customisation.customfont}");\n\t}\n\n.wrapper#achcont > .wrapper#achcontent {\n\tfont-family: "customfont" !important;\n\t}`
+                style.textContent = `@font-face {\n\tfont-family: "customfont";\n\tsrc: url("${customisation.customfont}");\n\t}\n\n.wrapper#achcont > .wrapper#achcontent,\n.wrapper#notifycard {\n\tfont-family: "customfont" !important;\n\t}`
                 document.head.appendChild(style)
             }
 
@@ -375,6 +377,33 @@ const notifyhelper = {
         for (const anim of anims) {
             anim.startTime = origin
         }
+    },
+    setplaybackstate: (pause: boolean) => {
+        if (!pause) {
+            paused.forEach(anim => anim.play())
+            return paused.clear()
+        }
+
+        for (const anim of document.getAnimations()) {
+            if (!(anim instanceof CSSAnimation) || anim.playState !== "running") continue
+            anim.pause()
+            paused.add(anim)
+        }
+    },
+    setnotifycard: (data: NonNullable<typeof carddata>,shortcut: string) => {
+        const notifycard = document.getElementById("notifycard")!
+        notifycard.innerHTML = fs.readFileSync(path.join(__dirname,"card.html"),"utf-8")
+
+        // `textContent` (not `innerHTML`) so achievement text can never be parsed as markup
+        notifycard.querySelector("#notifycard_title")!.textContent = data.title
+        notifycard.querySelector("#notifycard_desc")!.textContent = data.desc
+
+        const cssurl = (url: string) => `url("${url.replace(/\\/g,"/").replace(/"/g,"%22")}")`
+        ;(notifycard.querySelector("#notifycard_achicon") as HTMLElement).style.setProperty("--icon",cssurl(data.icon))
+        ;(notifycard.querySelector("#notifycard_gameicon") as HTMLElement).style.setProperty("--icon",cssurl(data.gameicon))
+
+        const shortcutkeys = shortcut.split("+").map(key => `<span class="notifycard_shortcutkey">${key}</span>`).join(" + ")
+        notifycard.querySelector("#notifycard_shortcutbtn")!.insertAdjacentHTML("beforeend",shortcutkeys)
     }
 }
 
@@ -382,13 +411,39 @@ try {
     document.body.addEventListener("animationend",({ animationName }) => animationName === "animend" && ipcRenderer.send(`animend_${notifyid}`,notifyid))
     
     ipcRenderer.on("notify",async (event,obj: Info,id: number) => {
-        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra } = obj
+        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra, notifycard } = obj
         notifyid = id // Store globally to access in "notifyfinished" IPC event
     
         try {
             document.body.setAttribute(type,"")
             type === "set" && document.body.setAttribute("plat","")
             document.body.toggleAttribute("noiconanim",!!!customisation.iconanim)
+
+            let hovering = false
+
+            if (notifycard && !iswebview) {
+                carddata = {
+                    title,
+                    desc,
+                    icon,
+                    gameicon: (!ra && !appid) ? "../img/gameicon.png" : ((await notifyhelper.convertICO(gamearticon,temp)) || gamearticon)
+                }
+
+                const pos = !customisation.usecustompos ? customisation.pos : undefined
+                document.body.setAttribute("animdir",pos?.startsWith("bottom") ? "up" : "down")                
+
+                // Prevent the entire notification card area from swallowing game clicks
+                document.onmousemove = ({ target }) => {
+                    const hover = !!(target as Element).closest("#outerwrapper,#notifycard")
+                    if (hover !== hovering) ipcRenderer.send("notifyhover",hovering = hover)
+                }
+
+                // Click the notification to open the card, then click the button to close it
+                document.body.onclick = ({ target }) => {
+                    const selector = document.body.hasAttribute("paused") ? "#notifycard_shortcutbtn" : "#outerwrapper"
+                    ;(target as Element).closest(selector) && ipcRenderer.send("pausenotify")
+                }
+            }
     
             const ssdisplay = screenshots === "overlay" && customisation.ssdisplay
             document.body.toggleAttribute("ssdisplay",ssdisplay)
@@ -557,7 +612,32 @@ try {
     })
     
     ipcRenderer.once("ss",() => document.body.setAttribute("ss",""))
-    ipcRenderer.on("playback",(event,shouldpause: boolean) => document.body.toggleAttribute("paused",shouldpause))
+
+    // ipcRenderer.on("playback",(event,pause: boolean,shortcut: string) => {
+    //     notifyhelper.setplaybackstate(pause)
+
+    //     for (const attr of ["paused","notifycard"] as const) {
+    //         document.body.toggleAttribute(attr,pause)
+    //     }
+
+    //     const html = fs.readFileSync(path.join(__dirname,"card.html"),"utf-8")
+    //     document.getElementById("notifycard")!.insertAdjacentHTML("beforeend",html)
+        
+    //     const shortcutkeys = shortcut.split("+").map(key => `<span class="notifycard_shortcutkey">${key}</span>`).join(" + ")
+
+    //     const shortcutbtn = document.getElementById("notifycard_shortcutbtn") as HTMLButtonElement
+    //     shortcutbtn.insertAdjacentHTML("beforeend",shortcutkeys)
+    // })
+
+    ipcRenderer.on("playback",(event,pause: boolean,shortcut?: string) => {
+        notifyhelper.setplaybackstate(pause)
+        const showcard = pause && !!shortcut && !!carddata
+
+        document.body.toggleAttribute("paused",pause)
+        document.body.toggleAttribute("notifycard",showcard)
+
+        showcard && notifyhelper.setnotifycard(carddata!,shortcut!)
+    })
     
     ipcRenderer.on("notifyfinished",(event,id: number,isextwin?: boolean,preset?: string) => {
         try {

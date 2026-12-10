@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Mídia",
             content: {
+                steamss: "Captura de tela do Steam",
                 screenshots: "Tipo de mídia",
                 off: "Desativado",
                 ssonly: "Apenas Captura de Tela",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Defina a posição da notificação de rastreamento`,
         shortcuts: "Acionar uma Notificação de Teste por meio de um atalho de teclado. Os atalhos podem ser personalizados para cada tipo de notificação",
         noiconcache: `Desativa o cache de ícones de conquistas ao iniciar os jogos.<br><br><span class="ttdesc">Isso pode melhorar bastante o desempenho do aplicativo ao iniciar os jogos e também pode resolver problemas de rastreamento com jogos que têm um grande número de conquistas. No entanto, em casos raros, desativar o cache de ícones pode resultar na ausência de ícones de conquistas nas notificações</span>`,
+        steamss: "Tirar uma captura de tela do Steam quando uma conquista for desbloqueada",
         screenshots: "Selecionar o tipo de Mídia Adicional a ser criada quando uma notificação for exibida",
         monitors: "O monitor que será capturado ao tirar a captura de tela",
         hdrmode: `Capturar capturas de tela usando um método compatível com monitores que utilizam Alto Alcance Dinâmico (HDR)`,

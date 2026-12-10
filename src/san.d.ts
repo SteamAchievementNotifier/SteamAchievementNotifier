@@ -50,6 +50,7 @@ declare interface Config {
     nowtrackingscale: number,
     nowtrackingpos: "bottomcenter" | "topcenter" | "topleft" | "topright" | "bottomleft" | "bottomright",
     shortcuts: boolean,
+    steamss: boolean,
     screenshots: "off" | "ssonly" | "overlay" | "notifyimg",
     ssmode: "screen" | "window",
     hdrmode: boolean,
@@ -163,6 +164,8 @@ declare interface Config {
     uimode: "basic" | "advanced",
     setplat: boolean,
     plugins: boolean,
+    notifycard: boolean,
+    notifycardshortcut: string,
     customisation: {
         main: Customisation,
         semi: Customisation,
@@ -233,14 +236,14 @@ declare interface Customisation {
     customimgicon: string,
     customicons: { [key: string]: CustomIcon | string },
     showdecoration: boolean,
-    pos: "bottomcenter" | "topcenter" | "topleft" | "topright" | "bottomleft" | "bottomright",
+    pos: NotifyPos,
     usecustompos: boolean,
     custompos: {
         x: number,
         y: number
     },
     animdir: "up" | "down" | "left" | "right",
-    ovpos: "bottomcenter" | "topcenter" | "topleft" | "topright" | "bottomleft" | "bottomright",
+    ovpos: NotifyPos,
     ovmatch: boolean,
     ovx: number,
     ovy: number,
@@ -265,8 +268,8 @@ declare interface Customisation {
     ssdecorationpos: number,
     percentbadge: boolean,
     sspercentbadge: boolean,
-    percentbadgepos: "topleft" | "topcenter" | "topright" | "bottomleft" | "bottomcenter" | "bottomright",
-    sspercentbadgepos: "topleft" | "topcenter" | "topright" | "bottomleft" | "bottomcenter" | "bottomright",
+    percentbadgepos: NotifyPos,
+    sspercentbadgepos: NotifyPos,
     percentbadgecolor: string,
     sspercentbadgecolor: string,
     percentbadgefontsize: number,
@@ -314,6 +317,8 @@ declare interface Customisation {
     usertheme: UserTheme[],
     [key: string]: string | number | boolean | object | null
 }
+
+declare type NotifyPos = "topleft" | "topcenter" | "topright" | "bottomleft" | "bottomcenter" | "bottomright"
 
 declare interface CustomIcon {
     [key: string]: string | string[] | Index | null | ("unlockmsg" | "title" | "desc")[],
@@ -448,7 +453,8 @@ declare interface Info {
     gameartlogo: string,
     notifylinemode: "single" | "max",
     notifyoverflow: "ellipsis" | "scroll",
-    ra?: boolean
+    ra?: boolean,
+    notifycard?: boolean
 }
 
 declare interface PercentInfo {

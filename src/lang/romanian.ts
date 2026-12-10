@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Captură de ecran Steam",
                 screenshots: "Tip de media",
                 off: "Oprit",
                 ssonly: "Doar Captură de Ecran",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Setează poziția notificării de urmărire`,
         shortcuts: "Declanșați o notificare de test printr-o comandă rapidă de tastatură. Comenzile rapide pot fi personalizate pentru fiecare tip de notificare",
         noiconcache: `Dezactivează cache-ul de pictograme pentru realizări la pornirea jocurilor.<br><br><span class="ttdesc">Acest lucru poate îmbunătăți semnificativ performanța aplicației la pornirea jocurilor și poate rezolva, de asemenea, problemele de urmărire cu jocurile care au un număr mare de realizări. Cu toate acestea, în cazuri rare, dezactivarea cache-ului de pictograme poate duce la lipsa pictogramelor de realizări în notificări</span>`,
+        steamss: "Faceți o captură de ecran Steam atunci când se deblochează o realizare",
         screenshots: "Selectați tipul de Media suplimentară de creat atunci când se afișează o notificare",
         monitors: "Monitorul care va fi capturat atunci când se face captura de ecran",
         hdrmode: `Captură de ecran utilizând o metodă compatibilă cu monitoarele care folosesc High Dynamic Range (HDR)`,

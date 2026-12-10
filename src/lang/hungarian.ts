@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Média",
             content: {
+                steamss: "Steam-képernyőkép",
                 screenshots: "Médiatípus",
                 off: "Ki",
                 ssonly: "Csak képernyőkép",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Állítsa be a követési értesítés pozícióját`,
         shortcuts: "Teszt értesítés kiváltása billentyűparancs segítségével. A gyorsbillentyűk testreszabhatók minden értesítéstípushoz",
         noiconcache: `Kikapcsolja az ikon gyorsítótárazást a játékok indításakor.<br><br><span class="ttdesc">Ez jelentősen javíthatja az alkalmazás teljesítményét a játékok indításakor, és megoldhatja a követési problémákat olyan játékoknál, amelyek nagyszámú teljesítményt tartalmaznak. Az ikon gyorsítótárazás kikapcsolása azonban ritka esetekben hiányzó teljesítmény ikonokhoz vezethet az értesítéseknél</span>`,
+        steamss: "Steam képernyőkép készítése, amikor egy eredmény feloldódik",
         screenshots: "Válassza ki a további média típusát, amikor egy értesítés megjelenik",
         monitors: "A monitor, amelyet a képernyőkép készítésekor rögzít",
         hdrmode: `Képernyőképek készítése olyan módszerrel, amely kompatibilis a HDR (High Dynamic Range) monitorokkal`,

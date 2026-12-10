@@ -50,6 +50,7 @@ const noreload = (elem: HTMLElement) => {
 
 const deps = new Map<string,(string | null)[][]>([
     ["keypressrs",[
+        ["steamss",null],
         ["customtrigger","notifications"]
     ]],
     ["hdr",[
@@ -1216,7 +1217,9 @@ export const sanhelper = {
     presskeys: (keys: (string | number)[]) => setTimeout(() => process.platform === "win32" ? sanhelper_rs.pressKeysWin32(keys as number[]) : sanhelper_rs.pressKeysLinux(keys as string[]),100),
     triggerkeypress: async (hotkeys: (string | number)[]) => {
         const { log } = await import("./log")
-        if (process.platform === "linux" && sanhelper.depsinstalled("keypressrs","notifications")) return log.write("WARN",`Unable to trigger keypress: "xdotool" dependency not installed`) // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        const missinglib = process.platform === "linux" && sanhelper_rs.depsInstalled("keypressrs") // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        
+        if (missinglib) return log.write("WARN",`Unable to trigger keypress: "${missinglib}" dependency not installed`)
         if (!hotkeys?.length) return log.write("WARN",`No valid keys provided to trigger keypress/combo`)
 
         sanhelper.presskeys(hotkeys)

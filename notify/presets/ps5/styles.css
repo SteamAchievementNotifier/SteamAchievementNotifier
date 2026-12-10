@@ -189,11 +189,20 @@ body:not([alldetails]) #unlockmsg {
 }
 
 #unlockmsg,
-#title {
+#title,
+#notifycard_title,
+#notifycard_shortcutbtn {
     font-family: "customfont", "Source Sans Pro Light", "Roboto";
 }
 
-#desc {
+#notifycard_shortcutbtn {
+    font-weight: bold;
+}
+
+#desc,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
     font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
     font-size: calc(0.9rem * var(--fontsize));
 }

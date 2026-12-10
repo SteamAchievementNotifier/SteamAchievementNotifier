@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "メディア",
             content: {
+                steamss: "Steamのスクリーンショット",
                 screenshots: "メディアタイプ",
                 off: "オフ",
                 ssonly: "スクリーンショットのみ",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `追跡通知の位置を設定します`,
         shortcuts: "キーボードショートカットを使用してテスト通知をトリガーします。各通知タイプごとにショートカットをカスタマイズできます",
         noiconcache: `ゲームの起動時に実績アイコンのキャッシュを無効にします。<br><br><span class="ttdesc">これにより、ゲームの起動時にアプリのパフォーマンスが大幅に向上し、多くの実績を持つゲームのトラッキング問題も解消される場合があります。ただし、アイコンキャッシュを無効にすると、稀に通知で実績アイコンが表示されなくなる場合があります</span>`,
+        steamss: "実績がアンロックされたときにSteamスクリーンショットを撮影する",
         screenshots: "通知が表示されるときに作成する追加メディアのタイプを選択します",
         monitors: "スクリーンショットを撮影するモニター",
         hdrmode: `HDR（High Dynamic Range）モニターを使用する方法と互換性のある方法でスクリーンショットを撮影する`,

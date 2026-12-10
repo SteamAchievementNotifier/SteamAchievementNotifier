@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Medier",
             content: {
+                steamss: "Steam-skjermbilde",
                 screenshots: "Medietype",
                 off: "Av",
                 ssonly: "Kun skjermbilde",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Angi posisjonen til sporingvarslingen`,
         shortcuts: "Utløs en testvarsel via en tastatursnarvei. Snarveier kan tilpasses for hver varslingstype",
         noiconcache: `Deaktiver ikonbuffer ved oppstart av spill.<br><br><span class="ttdesc">Dette kan betydelig forbedre appens ytelse ved oppstart av spill, og løse sporingsproblemer med spill som har et stort antall prestasjoner. Imidlertid kan deaktivering av ikonbuffer i sjeldne tilfeller føre til manglende prestasjonsikoner i varsler</span>`,
+        steamss: "Ta et Steam-skjermbilde når en prestasjon blir låst opp",
         screenshots: "Velg typen ekstra medier som skal opprettes når en varsling vises",
         monitors: "Skjermen som vil bli fanget når skjermbildet tas",
         hdrmode: `Ta skjermbilder ved hjelp av en metode som er kompatibel med skjermer som bruker High Dynamic Range (HDR)`,

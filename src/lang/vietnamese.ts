@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Đa phương tiện",
             content: {
+                steamss: "Ảnh chụp màn hình Steam",
                 screenshots: "Loại phương tiện",
                 off: "Tắt",
                 ssonly: "Chỉ Ảnh Chụp Màn hình",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Đặt vị trí của thông báo theo dõi`,
         shortcuts: "Kích hoạt Thông báo Kiểm tra thông qua phím tắt bàn phím. Phím tắt có thể được tùy chỉnh cho mỗi loại thông báo",
         noiconcache: `Tắt việc lưu cache biểu tượng thành tự động khi khởi động trò chơi.<br><br><span class="ttdesc">Điều này có thể cải thiện đáng kể hiệu suất ứng dụng khi khởi động trò chơi và cũng có thể giải quyết các vấn đề theo dõi trong các trò chơi có số lượng thành tựu lớn. Tuy nhiên, trong các trường hợp hiếm hoi, việc tắt bộ nhớ cache biểu tượng có thể dẫn đến việc thiếu biểu tượng thành tựu trong thông báo</span>`,
+        steamss: "Chụp ảnh Màn hình Steam khi mở khóa thành tựu",
         screenshots: "Chọn loại Phương tiện Bổ sung để tạo khi hiển thị thông báo",
         monitors: "Màn hình sẽ được chụp ảnh khi chụp ảnh màn hình",
         hdrmode: `Chụp ảnh màn hình bằng phương pháp tương thích với các màn hình sử dụng công nghệ High Dynamic Range (HDR)`,

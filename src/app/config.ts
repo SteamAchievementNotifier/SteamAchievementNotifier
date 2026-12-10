@@ -72,6 +72,7 @@ export const shortcutkeys = new Map<string,boolean>([
     ["statwin",false],
     ["gametimerwin",false],
     ["replaynotify",false],
+    ["notifycard",false],
     ["customtrigger",true]
 ])
 
@@ -274,6 +275,7 @@ export const sanconfig = {
                 nowtrackingscale: 100,
                 nowtrackingpos: "bottomright",
                 shortcuts: false,
+                steamss: false,
                 screenshots: "off",
                 ssmode: "screen",
                 hdrmode: false,
@@ -395,6 +397,8 @@ export const sanconfig = {
                 uimode: "advanced",
                 setplat: true,
                 plugins: false,
+                notifycard: false,
+                notifycardshortcut: "CTRL+SHIFT+P",
                 customisation: {
                     main: {} as Customisation,
                     semi: {} as Customisation,

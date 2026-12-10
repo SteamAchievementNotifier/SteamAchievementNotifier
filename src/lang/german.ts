@@ -265,6 +265,7 @@ export const translations = {
         media: {
             title: "Medien",
             content: {
+                steamss: "Steam-Screenshot",
                 screenshots: "Medientyp",
                 off: "Aus",
                 ssonly: "Nur Screenshot",
@@ -674,6 +675,7 @@ export const translations = {
         nowtrackingpos: `Legen Sie den Ort der Verfolgungsbenachrichtigung fest`,
         shortcuts: "Lösen Sie eine Testbenachrichtigung über eine Tastenkombination aus. Die Tastenkombinationen können für jeden Benachrichtigungstyp individuell angepasst werden",
         noiconcache: `Deaktiviert das Zwischenspeichern von Erfolgssymbolen beim Starten von Spielen.<br><br><span class="ttdesc">Dies kann die Leistung der App beim Starten von Spielen erheblich verbessern und auch Probleme mit der Verfolgung von Spielen mit einer großen Anzahl von Erfolgen lösen. Die Deaktivierung des Icon-Caches kann jedoch in seltenen Fällen dazu führen, dass Erfolgssymbole in Benachrichtigungen fehlen</span>`,
+        steamss: "Erstellen Sie einen Steam-Screenshot, wenn ein Erfolg freigeschaltet wird",
         screenshots: "Wählen Sie den Typ des zusätzlichen Mediums aus, das erstellt werden soll, wenn eine Benachrichtigung angezeigt wird",
         monitors: "Der Monitor, der erfasst wird, wenn der Screenshot aufgenommen wird",
         hdrmode: `Screenshots aufnehmen mit einer Methode, die mit Monitoren kompatibel ist, die High Dynamic Range (HDR) verwenden`,

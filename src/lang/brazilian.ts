@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Rolagem",
                 setplat: "Notificações de 100% de conclusão",
                 notifycard: "Cartões de Notificação",
-                notifycardshortcut: "Atalho do Cartão"
+                notifycardshortcut: "Atalho do Cartão",
+                notifycardclick: "Aceitar cliques do mouse"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Raridade",
                 showhiddenicon: "Mostrar Ícone Oculto",
                 hiddenicon: "Ícone Oculto",
-                replacelogo: "Substituir Logo"
+                replacelogo: "Substituir Logo",
+                notifycardcustomkeys: "Teclas personalizadas do cartão",
+                notifycardcombolen: "Tamanho da combinação",
+                notifycardkeyimg1: "Imagem da combinação 1",
+                notifycardkeyimg2: "Imagem da combinação 2",
+                notifycardkeyimg3: "Imagem da combinação 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Testar a conexão com a API do RetroAchievements usando as credenciais fornecidas",
         notifycard: `Expanda a notificação atual para uma visualização em formato de "cartão" usando um atalho de teclado<br><br><span class="ttdesc">A notificação atual ficará pausada na tela até que o atalho de teclado especificado seja pressionado novamente</span><br><br><span class="ttdesc">Esta opção só estará disponível quando <span class="hl">Máximo de Notificações</span> estiver definido como 1</span>`,
         notifycardshortcut: `Especifique o atalho de teclado usado para expandir a notificação atual para uma visualização em formato de "cartão" ou fechar um cartão de notificação ativo`,
+        notifycardclick: `Permitir clicar na notificação para expandi-la em uma visualização de "cartão" ou fechar um cartão de notificação ativo clicando no botão de atalho<br><br><span class="ttdesc">Permitir que as notificações aceitem cliques do mouse enquanto estiverem posicionadas sobre um jogo ativo pode impedir que os cliques sejam registrados na janela do jogo</span>`,
         notifycardprogresslblfontcolor: "Defina a cor do texto do rótulo do progresso total das conquistas no cartão de notificação",
         notifycardprogressnumfontcolor: "Defina a cor da porcentagem do progresso total das conquistas no cartão de notificação",
         notifycardshortcutbtncolor: "Defina a cor de fundo do botão de atalho no cartão de notificação",
         notifycardshortcutbtnkeycolor: "Defina a cor de fundo das teclas exibidas dentro do botão de atalho no cartão de notificação",
-        notifycardshortcutbtnfontcolor: "Defina a cor da fonte das teclas exibidas dentro do botão de atalho no cartão de notificação"
+        notifycardshortcutbtnfontcolor: "Defina a cor da fonte das teclas exibidas dentro do botão de atalho no cartão de notificação",
+        notifycardcustomkeys: "Substituir as teclas do teclado exibidas no cartão de notificação por imagens personalizadas",
+        notifycardcombolen: "Definir o número de imagens que serão exibidas no lugar das teclas padrão do teclado no cartão de notificação",
+        notifycardkeyimg1: "Carregar um arquivo de imagem para exibi-lo como a primeira tecla no cartão de notificação",
+        notifycardkeyimg2: "Carregar um arquivo de imagem para exibi-lo como a segunda tecla no cartão de notificação",
+        notifycardkeyimg3: "Carregar um arquivo de imagem para exibi-lo como a terceira tecla no cartão de notificação"
     },
     update: {
         updateavailable: "Atualização disponível",

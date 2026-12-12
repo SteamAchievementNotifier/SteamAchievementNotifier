@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Défilement",
                 setplat: "Notifications de complétion à 100 %",
                 notifycard: "Cartes de notification",
-                notifycardshortcut: "Raccourci de la carte"
+                notifycardshortcut: "Raccourci de la carte",
+                notifycardclick: "Accepter les clics de souris"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Rareté",
                 showhiddenicon: "Afficher l'Icône Masquée",
                 hiddenicon: "Icône Masquée",
-                replacelogo: "Remplacer le logo"
+                replacelogo: "Remplacer le logo",
+                notifycardcustomkeys: "Touches personnalisées de la carte",
+                notifycardcombolen: "Longueur de la combinaison",
+                notifycardkeyimg1: "Image de la combinaison 1",
+                notifycardkeyimg2: "Image de la combinaison 2",
+                notifycardkeyimg3: "Image de la combinaison 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis",
         notifycard: `Développez la notification actuelle en une vue sous forme de "carte" à l'aide d'un raccourci clavier<br><br><span class="ttdesc">La notification actuelle restera figée à l'écran jusqu'à ce que le raccourci clavier spécifié soit à nouveau utilisé</span><br><br><span class="ttdesc">Cette option sera uniquement disponible lorsque <span class="hl">Nombre maximal de notifications</span> est défini sur 1</span>`,
         notifycardshortcut: `Définissez le raccourci clavier permettant de développer la notification actuelle en une vue sous forme de "carte" ou de fermer une carte de notification active`,
+        notifycardclick: `Permettre de cliquer sur la notification pour l'agrandir en vue "carte" ou de fermer une carte de notification active en cliquant sur le bouton de raccourci<br><br><span class="ttdesc">Autoriser les notifications à accepter les clics de souris lorsqu'elles sont affichées au-dessus d'un jeu actif peut empêcher les clics d'être enregistrés dans la fenêtre du jeu</span>`,
         notifycardprogresslblfontcolor: "Définissez la couleur du texte du libellé de la progression totale des succès dans la carte de notification",
         notifycardprogressnumfontcolor: "Définissez la couleur du pourcentage de progression totale des succès dans la carte de notification",
         notifycardshortcutbtncolor: "Définissez la couleur d'arrière-plan du bouton de raccourci dans la carte de notification",
         notifycardshortcutbtnkeycolor: "Définissez la couleur d'arrière-plan des touches du clavier affichées dans le bouton de raccourci de la carte de notification",
-        notifycardshortcutbtnfontcolor: "Définissez la couleur du texte des touches du clavier affichées dans le bouton de raccourci de la carte de notification"
+        notifycardshortcutbtnfontcolor: "Définissez la couleur du texte des touches du clavier affichées dans le bouton de raccourci de la carte de notification",
+        notifycardcustomkeys: "Remplacer les touches du clavier affichées sur la carte de notification par des images personnalisées",
+        notifycardcombolen: "Définir le nombre d'images à afficher à la place des touches du clavier par défaut sur la carte de notification",
+        notifycardkeyimg1: "Charger un fichier image à afficher comme première touche sur la carte de notification",
+        notifycardkeyimg2: "Charger un fichier image à afficher comme deuxième touche sur la carte de notification",
+        notifycardkeyimg3: "Charger un fichier image à afficher comme troisième touche sur la carte de notification"
     },
     update: {
         updateavailable: "Mise à jour disponible",

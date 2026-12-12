@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Derulare",
                 setplat: "Notificări de completare 100%",
                 notifycard: "Carduri de notificare",
-                notifycardshortcut: "Scurtătură pentru card"
+                notifycardshortcut: "Scurtătură pentru card",
+                notifycardclick: "Permite clicurile mouse-ului"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Raritate",
                 showhiddenicon: "Afișare Pictogramă Ascunsă",
                 hiddenicon: "Pictogramă Ascunsă",
-                replacelogo: "Înlocuiți Logo"
+                replacelogo: "Înlocuiți Logo",
+                notifycardcustomkeys: "Taste personalizate pentru card",
+                notifycardcombolen: "Lungimea combinației",
+                notifycardkeyimg1: "Imagine combinație 1",
+                notifycardkeyimg2: "Imagine combinație 2",
+                notifycardkeyimg3: "Imagine combinație 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Testează conexiunea la API-ul RetroAchievements folosind datele de autentificare furnizate",
         notifycard: `Extinde notificarea curentă într-o vizualizare de tip „card” folosind o comandă rapidă de la tastatură<br><br><span class="ttdesc">Notificarea curentă va fi pusă în pauză pe ecran până când comanda rapidă specificată este apăsată din nou</span><br><br><span class="ttdesc">Această opțiune va fi disponibilă numai când <span class="hl">Numărul maxim de notificări</span> este setat la 1</span>`,
         notifycardshortcut: `Specifică comanda rapidă de la tastatură utilizată pentru a extinde notificarea curentă într-o vizualizare de tip „card” sau pentru a închide un card de notificare activ`,
+        notifycardclick: `Permite clic pe notificare pentru a o extinde într-o vizualizare de tip „card” sau pentru a închide un card de notificare activ făcând clic pe butonul de comandă rapidă<br><br><span class="ttdesc">Permiterea notificărilor să accepte clicuri de mouse atunci când sunt afișate deasupra unui joc activ poate împiedica înregistrarea clicurilor în fereastra jocului</span>`,
         notifycardprogresslblfontcolor: "Setează culoarea etichetei text pentru progresul total al realizărilor în cadrul cardului de notificare",
         notifycardprogressnumfontcolor: "Setează culoarea procentului pentru progresul total al realizărilor în cadrul cardului de notificare",
         notifycardshortcutbtncolor: "Setează culoarea de fundal a butonului de comandă rapidă din cardul de notificare",
         notifycardshortcutbtnkeycolor: "Setează culoarea de fundal a tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare",
-        notifycardshortcutbtnfontcolor: "Setează culoarea textului tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare"
+        notifycardshortcutbtnfontcolor: "Setează culoarea textului tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare",
+        notifycardcustomkeys: "Înlocuiește tastele afișate pe cardul de notificare cu imagini personalizate",
+        notifycardcombolen: "Setează numărul de imagini care vor fi afișate în locul tastelor implicite de pe cardul de notificare",
+        notifycardkeyimg1: "Încarcă un fișier imagine care va fi afișat ca prima tastă pe cardul de notificare",
+        notifycardkeyimg2: "Încarcă un fișier imagine care va fi afișat ca a doua tastă pe cardul de notificare",
+        notifycardkeyimg3: "Încarcă un fișier imagine care va fi afișat ca a treia tastă pe cardul de notificare"
     },
     update: {
         updateavailable: "Actualizare disponibilă",

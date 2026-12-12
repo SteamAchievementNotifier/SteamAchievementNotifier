@@ -654,7 +654,7 @@ export const sanhelper = {
         elem.removeAttribute("novalue")
 
         const { type } = sanhelper
-        const key = config.get((keypath ? `${keypath}.` : "") + elem.id.replace(/\d/,""))
+        const key = config.get((keypath ? `${keypath}.` : "") + (elem.id.startsWith("notifycardkeyimg") ? elem.id : elem.id.replace(/\d/,"")))
         
         elem.onclick = () => {
             const attr = ["img","audio","dir","font","sanbak"].find(attr => elem.hasAttribute(attr))

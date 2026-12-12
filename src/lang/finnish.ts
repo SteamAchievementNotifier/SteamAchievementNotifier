@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Vieritys",
                 setplat: "100 %:n suoritusilmoitukset",
                 notifycard: "Ilmoituskortit",
-                notifycardshortcut: "Kortin pikanäppäin"
+                notifycardshortcut: "Kortin pikanäppäin",
+                notifycardclick: "Hyväksy hiiren napsautukset"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Harvinaisuus",
                 showhiddenicon: "Näytä piilotettu kuvake",
                 hiddenicon: "Piilotettu kuvake",
-                replacelogo: "Korvaa logo"
+                replacelogo: "Korvaa logo",
+                notifycardcustomkeys: "Mukautetut kortin näppäimet",
+                notifycardcombolen: "Yhdistelmän pituus",
+                notifycardkeyimg1: "Yhdistelmän kuva 1",
+                notifycardkeyimg2: "Yhdistelmän kuva 2",
+                notifycardkeyimg3: "Yhdistelmän kuva 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Testaa yhteys RetroAchievements-rajapintaan annetuilla kirjautumistiedoilla",
         notifycard: `Laajenna nykyinen ilmoitus "korttinäkymäksi" pikanäppäimellä<br><br><span class="ttdesc">Nykyinen ilmoitus pysyy näytöllä keskeytettynä, kunnes määritettyä pikanäppäintä painetaan uudelleen</span><br><br><span class="ttdesc">Tämä asetus on käytettävissä vain, kun <span class="hl">Ilmoitusten enimmäismäärä</span> on asetettu arvoon 1</span>`,
         notifycardshortcut: `Määritä pikanäppäin, jolla nykyinen ilmoitus laajennetaan "korttinäkymäksi" tai aktiivinen ilmoituskortti suljetaan`,
+        notifycardclick: `Salli ilmoituksen napsauttaminen, jolloin se laajenee "korttinäkymäksi", tai aktiivisen ilmoituskortin sulkeminen napsauttamalla pikavalintapainiketta<br><br><span class="ttdesc">Hiiren napsautusten salliminen ilmoituksissa, kun ne näkyvät aktiivisen pelin päällä, saattaa estää napsautusten rekisteröitymisen peli-ikkunassa</span>`,
         notifycardprogresslblfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen tekstin väri",
         notifycardprogressnumfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen prosenttiluvun väri",
         notifycardshortcutbtncolor: "Aseta ilmoituskortin pikanäppäinpainikkeen taustaväri",
         notifycardshortcutbtnkeycolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten taustaväri",
-        notifycardshortcutbtnfontcolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten tekstin väri"
+        notifycardshortcutbtnfontcolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten tekstin väri",
+        notifycardcustomkeys: "Korvaa ilmoituskortissa näkyvät näppäimistön näppäimet mukautetuilla kuvilla",
+        notifycardcombolen: "Määritä ilmoituskortissa oletusnäppäinten sijasta näytettävien kuvien määrä",
+        notifycardkeyimg1: "Lataa kuvatiedosto, joka näytetään ilmoituskortin ensimmäisenä näppäimenä",
+        notifycardkeyimg2: "Lataa kuvatiedosto, joka näytetään ilmoituskortin toisena näppäimenä",
+        notifycardkeyimg3: "Lataa kuvatiedosto, joka näytetään ilmoituskortin kolmantena näppäimenä"
     },
     update: {
         updateavailable: "Päivitys saatavilla",

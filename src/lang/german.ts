@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Scrollen",
                 setplat: "100%-Abschlussbenachrichtigungen",
                 notifycard: "Benachrichtigungskarten",
-                notifycardshortcut: "Tastenkombination für Karte"
+                notifycardshortcut: "Tastenkombination für Karte",
+                notifycardclick: "Mausklicks akzeptieren"
             }
         },
         games: {
@@ -565,6 +566,14 @@ export const translations = {
                 showhiddenicon: "Verstecktes Symbol anzeigen",
                 hiddenicon: "Verstecktes Symbol",
                 replacelogo: "Logo Ersetzen",
+                notifycardcustomkeys: "Benutzerdefinierte Kartentasten",
+                notifycardcombolen: "Kombinationslänge",
+                notifycardkeyimg1: "Kombinationsbild 1",
+                notifycardkeyimg2: "Kombinationsbild 2",
+                notifycardkeyimg3: "Kombinationsbild 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Verbindung zur RetroAchievements-API mit den angegebenen Zugangsdaten testen",
         notifycard: `Erweitere die aktuelle Benachrichtigung mithilfe einer Tastenkombination zu einer "Kartenansicht"<br><br><span class="ttdesc">Die aktuelle Benachrichtigung bleibt auf dem Bildschirm pausiert, bis die festgelegte Tastenkombination erneut gedrückt wird</span><br><br><span class="ttdesc">Diese Option ist nur verfügbar, wenn <span class="hl">Maximale Anzahl an Benachrichtigungen</span> auf 1 gesetzt ist</span>`,
         notifycardshortcut: `Lege die Tastenkombination fest, mit der die aktuelle Benachrichtigung zu einer "Kartenansicht" erweitert oder eine aktive Benachrichtigungskarte geschlossen wird`,
+        notifycardclick: `Ermöglichen, die Benachrichtigung anzuklicken, um sie zu einer "Kartenansicht" zu erweitern oder eine aktive Benachrichtigungskarte durch Klicken auf die Tastenkombination-Schaltfläche zu schließen<br><br><span class="ttdesc">Wenn Benachrichtigungen Mausklicks akzeptieren, während sie über einem aktiven Spiel angezeigt werden, kann dies verhindern, dass Klicks im Spielfenster registriert werden</span>`,
         notifycardprogresslblfontcolor: "Lege die Textfarbe der Bezeichnung für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
         notifycardprogressnumfontcolor: "Lege die Farbe des Prozentwerts für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
         notifycardshortcutbtncolor: "Lege die Hintergrundfarbe der Tastenkombination-Schaltfläche innerhalb der Benachrichtigungskarte fest",
         notifycardshortcutbtnkeycolor: "Lege die Hintergrundfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest",
-        notifycardshortcutbtnfontcolor: "Lege die Schriftfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest"
+        notifycardshortcutbtnfontcolor: "Lege die Schriftfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest",
+        notifycardcustomkeys: "Die auf der Benachrichtigungskarte angezeigten Tastaturtasten durch benutzerdefinierte Bilder ersetzen",
+        notifycardcombolen: "Die Anzahl der Bilder festlegen, die anstelle der standardmäßigen Tastaturtasten auf der Benachrichtigungskarte angezeigt werden",
+        notifycardkeyimg1: "Eine Bilddatei laden, die als erste Taste auf der Benachrichtigungskarte angezeigt wird",
+        notifycardkeyimg2: "Eine Bilddatei laden, die als zweite Taste auf der Benachrichtigungskarte angezeigt wird",
+        notifycardkeyimg3: "Eine Bilddatei laden, die als dritte Taste auf der Benachrichtigungskarte angezeigt wird"
     },
     update: {
         updateavailable: "Update verfügbar",

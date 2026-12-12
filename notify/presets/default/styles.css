@@ -269,3 +269,10 @@ body[scrollmode] .wrapper#achcont:has(> .wrapper#achcontent > #desc) #achcontent
 body[scrollmode] .wrapper#achcont:has(> .wrapper#achcontent > #desc) #achcontent:has(#decoration) {
     grid-template-columns: calc(10px * var(--scale)) calc(var(--fontsize) * 0.6rem) auto calc(var(--notifyheight) - (10px * var(--scale)));
 }
+
+#notifycard_title,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Titillium Web", "Roboto";
+}

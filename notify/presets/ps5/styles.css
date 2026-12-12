@@ -189,20 +189,11 @@ body:not([alldetails]) #unlockmsg {
 }
 
 #unlockmsg,
-#title,
-#notifycard_title,
-#notifycard_shortcutbtn {
+#title {
     font-family: "customfont", "Source Sans Pro Light", "Roboto";
 }
 
-#notifycard_shortcutbtn {
-    font-weight: bold;
-}
-
-#desc,
-#notifycard_desc,
-#notifycard_progresslbl,
-#notifycard_progressnum {
+#desc {
     font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
     font-size: calc(0.9rem * var(--fontsize));
 }
@@ -242,4 +233,14 @@ body:not([ss])[ssdisplay] .wrapper#bg {
     animation:
         var(--ssbrin),
         var(--ssbrout);
+}
+
+#notifycard_title {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+}
+
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
 }

@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "تمرير",
                 setplat: "إشعارات إكمال 100%",
                 notifycard: "بطاقات الإشعارات",
-                notifycardshortcut: "اختصار البطاقة"
+                notifycardshortcut: "اختصار البطاقة",
+                notifycardclick: "قبول نقرات الماوس"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "الندرة",
                 showhiddenicon: "عرض الرمز المخفي",
                 hiddenicon: "الرمز المخفي",
-                replacelogo: "استبدال الشعار"
+                replacelogo: "استبدال الشعار",
+                notifycardcustomkeys: "مفاتيح البطاقة المخصصة",
+                notifycardcombolen: "طول مجموعة المفاتيح",
+                notifycardkeyimg1: "صورة المجموعة 1",
+                notifycardkeyimg2: "صورة المجموعة 2",
+                notifycardkeyimg3: "صورة المجموعة 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "اختبار الاتصال بواجهة RetroAchievements API باستخدام بيانات الاعتماد المقدمة",
         notifycard: `توسيع الإشعار الحالي إلى عرض "بطاقة" باستخدام اختصار لوحة المفاتيح<br><br><span class="ttdesc">سيظل الإشعار الحالي معروضًا على الشاشة مؤقتًا حتى يتم الضغط على اختصار لوحة المفاتيح المحدد مرة أخرى</span><br><br><span class="ttdesc">لن يكون هذا الخيار متاحًا إلا عند ضبط <span class="hl">الحد الأقصى للإشعارات</span> على 1</span>`,
         notifycardshortcut: `تحديد اختصار لوحة المفاتيح المستخدم لتوسيع الإشعار الحالي إلى عرض "بطاقة" أو إغلاق بطاقة إشعارات نشطة`,
+        notifycardclick: `السماح بالنقر على الإشعار لتوسيعه إلى عرض "بطاقة" أو لإغلاق بطاقة إشعار نشطة بالنقر على زر الاختصار<br><br><span class="ttdesc">قد يؤدي السماح للإشعارات بقبول نقرات الماوس أثناء ظهورها فوق لعبة نشطة إلى منع تسجيل النقرات داخل نافذة اللعبة</span>`,
         notifycardprogresslblfontcolor: "تعيين لون تسمية النص لإجمالي تقدم الإنجازات داخل بطاقة الإشعارات",
         notifycardprogressnumfontcolor: "تعيين لون النسبة المئوية لإجمالي تقدم الإنجازات داخل بطاقة الإشعارات",
         notifycardshortcutbtncolor: "تعيين لون خلفية زر الاختصار داخل بطاقة الإشعارات",
         notifycardshortcutbtnkeycolor: "تعيين لون خلفية مفاتيح لوحة المفاتيح المعروضة داخل زر الاختصار في بطاقة الإشعارات",
-        notifycardshortcutbtnfontcolor: "تعيين لون خط مفاتيح لوحة المفاتيح المعروضة داخل زر الاختصار في بطاقة الإشعارات"
+        notifycardshortcutbtnfontcolor: "تعيين لون خط مفاتيح لوحة المفاتيح المعروضة داخل زر الاختصار في بطاقة الإشعارات",
+        notifycardcustomkeys: "استبدال مفاتيح لوحة المفاتيح المعروضة في بطاقة الإشعار بصور مخصصة",
+        notifycardcombolen: "تحديد عدد الصور التي سيتم عرضها بدلاً من مفاتيح لوحة المفاتيح الافتراضية في بطاقة الإشعار",
+        notifycardkeyimg1: "تحميل ملف صورة لعرضه كمفتاح أول في بطاقة الإشعار",
+        notifycardkeyimg2: "تحميل ملف صورة لعرضه كمفتاح ثانٍ في بطاقة الإشعار",
+        notifycardkeyimg3: "تحميل ملف صورة لعرضه كمفتاح ثالث في بطاقة الإشعار"
     },
     update: {
         updateavailable: "تحديث متاح",

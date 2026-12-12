@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Görgetés",
                 setplat: "100%-os értesítések",
                 notifycard: "Értesítési kártyák",
-                notifycardshortcut: "Kártya gyorsbillentyű"
+                notifycardshortcut: "Kártya gyorsbillentyű",
+                notifycardclick: "Egérkattintások elfogadása"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Ritkaság",
                 showhiddenicon: "Rejtett ikon megjelenítése",
                 hiddenicon: "Rejtett ikon",
-                replacelogo: "Logó cseréje"
+                replacelogo: "Logó cseréje",
+                notifycardcustomkeys: "Egyéni kártyagombok",
+                notifycardcombolen: "Kombináció hossza",
+                notifycardkeyimg1: "1. kombináció képe",
+                notifycardkeyimg2: "2. kombináció képe",
+                notifycardkeyimg3: "3. kombináció képe",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Kapcsolat tesztelése a RetroAchievements API-val a megadott hitelesítő adatokkal",
         notifycard: `Az aktuális értesítés kibontása "kártya" nézetbe egy billentyűparancs segítségével<br><br><span class="ttdesc">Az aktuális értesítés a képernyőn marad szüneteltetve, amíg a megadott billentyűparancsot újra meg nem nyomják</span><br><br><span class="ttdesc">Ez a beállítás csak akkor lesz elérhető, ha a <span class="hl">Maximális értesítések</span> értéke 1</span>`,
         notifycardshortcut: `A billentyűparancs megadása, amellyel az aktuális értesítés "kártya" nézetbe bontható ki, vagy egy aktív értesítési kártya bezárható`,
+        notifycardclick: `Értesítések kattintással történő kibontásának engedélyezése "kártya" nézetbe, vagy egy aktív értesítési kártya bezárása a gyorsbillentyű gombjára kattintva<br><br><span class="ttdesc">Ha engedélyezed az egérkattintások fogadását az értesítéseknél, miközben azok egy aktív játék fölött jelennek meg, előfordulhat, hogy a játékablak nem érzékeli a kattintásokat</span>`,
         notifycardprogresslblfontcolor: "A teljes achievement előrehaladás címkéjének színének beállítása az értesítési kártyán",
         notifycardprogressnumfontcolor: "A teljes achievement előrehaladás százalékának színének beállítása az értesítési kártyán",
         notifycardshortcutbtncolor: "Az értesítési kártyán található gyorsbillentyűgomb háttérszínének beállítása",
         notifycardshortcutbtnkeycolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk háttérszínének beállítása",
-        notifycardshortcutbtnfontcolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk betűszínének beállítása"
+        notifycardshortcutbtnfontcolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk betűszínének beállítása",
+        notifycardcustomkeys: "Az értesítési kártyán megjelenített billentyűk lecserélése egyéni képekre",
+        notifycardcombolen: "Az értesítési kártyán az alapértelmezett billentyűk helyett megjelenített képek számának beállítása",
+        notifycardkeyimg1: "Képfájl betöltése az értesítési kártya első billentyűjeként való megjelenítéshez",
+        notifycardkeyimg2: "Képfájl betöltése az értesítési kártya második billentyűjeként való megjelenítéshez",
+        notifycardkeyimg3: "Képfájl betöltése az értesítési kártya harmadik billentyűjeként való megjelenítéshez"
     },
     update: {
         updateavailable: "Frissítés elérhető",

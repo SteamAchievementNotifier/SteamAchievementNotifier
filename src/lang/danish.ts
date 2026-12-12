@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Rulning",
                 setplat: "100% fuldførelsesnotifikationer",
                 notifycard: "Notifikationskort",
-                notifycardshortcut: "Kortgenvej"
+                notifycardshortcut: "Kortgenvej",
+                notifycardclick: "Accepter museklik"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Sjældenhed",
                 showhiddenicon: "Vis Skjult Ikon",
                 hiddenicon: "Skjult Ikon",
-                replacelogo: "Erstat Logo"
+                replacelogo: "Erstat Logo",
+                notifycardcustomkeys: "Brugerdefinerede korttaster",
+                notifycardcombolen: "Kombinationslængde",
+                notifycardkeyimg1: "Kombinationsbillede 1",
+                notifycardkeyimg2: "Kombinationsbillede 2",
+                notifycardkeyimg3: "Kombinationsbillede 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Test forbindelsen til RetroAchievements API med de angivne loginoplysninger",
         notifycard: `Udvid den aktuelle notifikation til en "kortvisning" ved hjælp af en tastaturgenvej<br><br><span class="ttdesc">Den aktuelle notifikation sættes på pause på skærmen, indtil den angivne tastaturgenvej trykkes igen</span><br><br><span class="ttdesc">Denne indstilling er kun tilgængelig, når <span class="hl">Maks. antal notifikationer</span> er indstillet til 1</span>`,
         notifycardshortcut: `Angiv den tastaturgenvej, der bruges til at udvide den aktuelle notifikation til en "kortvisning" eller lukke et aktivt notifikationskort`,
+        notifycardclick: `Tillad, at der klikkes på meddelelsen for at udvide den til en "kortvisning", eller at et aktivt meddelelseskort lukkes ved at klikke på genvejsknappen<br><br><span class="ttdesc">Hvis meddelelser tillades at modtage museklik, mens de er placeret over et aktivt spil, kan det forhindre klik i at blive registreret i spilvinduet</span>`,
         notifycardprogresslblfontcolor: "Indstil tekstfarven for den samlede præstationsfremgang i notifikationskortet",
         notifycardprogressnumfontcolor: "Indstil procentfarven for den samlede præstationsfremgang i notifikationskortet",
         notifycardshortcutbtncolor: "Indstil baggrundsfarven for genvejsknappen i notifikationskortet",
         notifycardshortcutbtnkeycolor: "Indstil baggrundsfarven for tastaturtasterne, der vises i genvejsknappen i notifikationskortet",
-        notifycardshortcutbtnfontcolor: "Indstil skriftfarven for tastaturtasterne, der vises i genvejsknappen i notifikationskortet"
+        notifycardshortcutbtnfontcolor: "Indstil skriftfarven for tastaturtasterne, der vises i genvejsknappen i notifikationskortet",
+        notifycardcustomkeys: "Erstat tastaturtasterne, der vises på meddelelseskortet, med brugerdefinerede billeder",
+        notifycardcombolen: "Angiv antallet af billeder, der skal vises i stedet for standardtastaturtasterne på meddelelseskortet",
+        notifycardkeyimg1: "Indlæs en billedfil, der skal vises som den første tast på meddelelseskortet",
+        notifycardkeyimg2: "Indlæs en billedfil, der skal vises som den anden tast på meddelelseskortet",
+        notifycardkeyimg3: "Indlæs en billedfil, der skal vises som den tredje tast på meddelelseskortet"
     },
     update: {
         updateavailable: "Opdatering tilgængelig",

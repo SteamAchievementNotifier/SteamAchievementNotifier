@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "捲動",
                 setplat: "100% 完成通知",
                 notifycard: "通知卡片",
-                notifycardshortcut: "卡片快捷鍵"
+                notifycardshortcut: "卡片快捷鍵",
+                notifycardclick: "接受滑鼠點擊"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "稀有度",
                 showhiddenicon: "顯示隱藏圖示",
                 hiddenicon: "隱藏圖示",
-                replacelogo: "替換標誌"
+                replacelogo: "替換標誌",
+                notifycardcustomkeys: "自訂卡片按鍵",
+                notifycardcombolen: "組合鍵數量",
+                notifycardkeyimg1: "組合鍵圖片 1",
+                notifycardkeyimg2: "組合鍵圖片 2",
+                notifycardkeyimg3: "組合鍵圖片 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "使用提供的憑證測試與 RetroAchievements API 的連線",
         notifycard: `使用鍵盤快捷鍵將目前的通知展開為「卡片」檢視模式<br><br><span class="ttdesc">目前的通知將暫停顯示在畫面上，直到再次按下指定的鍵盤快捷鍵</span><br><br><span class="ttdesc">只有當 <span class="hl">最大通知數量</span> 設定為 1 時，才能使用此選項</span>`,
         notifycardshortcut: `指定用於將目前的通知展開為「卡片」檢視模式，或關閉目前啟用的通知卡片的鍵盤快捷鍵`,
+        notifycardclick: `允許點擊通知以展開為「卡片」檢視，或點擊快捷按鈕以關閉目前啟用的通知卡片<br><br><span class="ttdesc">當通知顯示在執行中的遊戲上方時，允許通知接受滑鼠點擊可能會導致遊戲視窗無法正常接收點擊</span>`,
         notifycardprogresslblfontcolor: "設定通知卡片中總成就進度文字標籤的顏色",
         notifycardprogressnumfontcolor: "設定通知卡片中總成就進度百分比的顏色",
         notifycardshortcutbtncolor: "設定通知卡片中快捷鍵按鈕的背景顏色",
         notifycardshortcutbtnkeycolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的背景顏色",
-        notifycardshortcutbtnfontcolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的字體顏色"
+        notifycardshortcutbtnfontcolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的字體顏色",
+        notifycardcustomkeys: "使用自訂圖片取代通知卡片中顯示的鍵盤按鍵",
+        notifycardcombolen: "設定通知卡片中用來取代預設鍵盤按鍵的圖片數量",
+        notifycardkeyimg1: "載入圖片檔案，作為通知卡片中的第一個按鍵",
+        notifycardkeyimg2: "載入圖片檔案，作為通知卡片中的第二個按鍵",
+        notifycardkeyimg3: "載入圖片檔案，作為通知卡片中的第三個按鍵"
     },
     update: {
         updateavailable: "有可用更新",

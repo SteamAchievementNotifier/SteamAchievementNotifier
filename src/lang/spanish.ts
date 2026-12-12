@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Desplazamiento",
                 setplat: "Notificaciones de finalización al 100%",
                 notifycard: "Tarjetas de notificación",
-                notifycardshortcut: "Atajo de tarjeta"
+                notifycardshortcut: "Atajo de tarjeta",
+                notifycardclick: "Aceptar clics del ratón"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Rareza",
                 showhiddenicon: "Mostrar Icono Oculto",
                 hiddenicon: "Icono Oculto",
-                replacelogo: "Reemplazar Logo"
+                replacelogo: "Reemplazar Logo",
+                notifycardcustomkeys: "Teclas personalizadas de la tarjeta",
+                notifycardcombolen: "Longitud de la combinación",
+                notifycardkeyimg1: "Imagen de combinación 1",
+                notifycardkeyimg2: "Imagen de combinación 2",
+                notifycardkeyimg3: "Imagen de combinación 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Probar la conexión a la API de RetroAchievements con las credenciales proporcionadas",
         notifycard: `Expande la notificación actual a una vista de "tarjeta" mediante un atajo de teclado<br><br><span class="ttdesc">La notificación actual permanecerá pausada en pantalla hasta que se vuelva a pulsar el atajo de teclado especificado</span><br><br><span class="ttdesc">Esta opción solo estará disponible cuando <span class="hl">Máximo de notificaciones</span> esté establecido en 1</span>`,
         notifycardshortcut: `Especifica el atajo de teclado utilizado para expandir la notificación actual a una vista de "tarjeta" o cerrar una tarjeta de notificación activa`,
+        notifycardclick: `Permitir hacer clic en la notificación para expandirla a una vista de "tarjeta" o cerrar una tarjeta de notificación activa haciendo clic en el botón de acceso directo<br><br><span class="ttdesc">Permitir que las notificaciones reciban clics del ratón mientras se muestran sobre un juego activo puede impedir que se registren los clics dentro de la ventana del juego</span>`,
         notifycardprogresslblfontcolor: "Establece el color de la etiqueta de texto del progreso total de logros dentro de la tarjeta de notificación",
         notifycardprogressnumfontcolor: "Establece el color del porcentaje del progreso total de logros dentro de la tarjeta de notificación",
         notifycardshortcutbtncolor: "Establece el color de fondo del botón de acceso directo dentro de la tarjeta de notificación",
         notifycardshortcutbtnkeycolor: "Establece el color de fondo de las teclas mostradas dentro del botón de acceso directo de la tarjeta de notificación",
-        notifycardshortcutbtnfontcolor: "Establece el color de fuente de las teclas mostradas dentro del botón de acceso directo de la tarjeta de notificación"
+        notifycardshortcutbtnfontcolor: "Establece el color de fuente de las teclas mostradas dentro del botón de acceso directo de la tarjeta de notificación",
+        notifycardcustomkeys: "Sustituir las teclas mostradas en la tarjeta de notificación por imágenes personalizadas",
+        notifycardcombolen: "Establecer el número de imágenes que se mostrarán en lugar de las teclas predeterminadas en la tarjeta de notificación",
+        notifycardkeyimg1: "Cargar un archivo de imagen para mostrarlo como la primera tecla en la tarjeta de notificación",
+        notifycardkeyimg2: "Cargar un archivo de imagen para mostrarlo como la segunda tecla en la tarjeta de notificación",
+        notifycardkeyimg3: "Cargar un archivo de imagen para mostrarlo como la tercera tecla en la tarjeta de notificación"
     },
     update: {
         updateavailable: "Actualización disponible",

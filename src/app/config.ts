@@ -58,10 +58,12 @@ export const customfilekeys = [
     "sounddir",
     "soundfile",
     "percentbadgeimg",
-    "iconborderimg"
+    "iconborderimg",
+    "notifycardkeyimg"
 ].flatMap(id => {
     if (id === "percentbadgeimg") return ["bronze","silver","gold"].flatMap(type => [`${id}${type}`,`ss${id}${type}`])
     if (id === "iconborderimg") return ["bronze","silver"].map(type => `${id}${type}`).concat(id)
+    if (id === "notifycardkeyimg") return [1,2,3].map(n => `${id}${n}`)
     
     return [id]
 })
@@ -399,6 +401,7 @@ export const sanconfig = {
                 plugins: false,
                 notifycard: false,
                 notifycardshortcut: "CTRL+SHIFT+P",
+                notifycardclick: false,
                 customisation: {
                     main: {} as Customisation,
                     semi: {} as Customisation,
@@ -560,6 +563,11 @@ export const sanconfig = {
                 notifycardshortcutbtncolor: "#bbbbbb",
                 notifycardshortcutbtnkeycolor: "#dddddd",
                 notifycardshortcutbtnfontcolor: "#161616",
+                notifycardcustomkeys: false,
+                notifycardcombolen: "3",
+                notifycardkeyimg1: sanhelper.setfilepath("img","keys/_ctrl.svg"),
+                notifycardkeyimg2: sanhelper.setfilepath("img","keys/_shift.svg"),
+                notifycardkeyimg3: sanhelper.setfilepath("img","keys/p.svg"),
                 usertheme: [] as UserTheme[]
             }
 

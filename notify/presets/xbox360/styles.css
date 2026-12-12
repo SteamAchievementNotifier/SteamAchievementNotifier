@@ -253,3 +253,11 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 #achcontent > span:has(.scroller) {
     margin-right: 1rem;
 }
+
+#notifycard_title,
+#notifycard_shortcutbtn,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Open Sans", "Roboto";
+}

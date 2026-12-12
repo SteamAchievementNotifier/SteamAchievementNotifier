@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Posouvání",
                 setplat: "Oznámení o 100% dokončení",
                 notifycard: "Karty oznámení",
-                notifycardshortcut: "Klávesová zkratka karty"
+                notifycardshortcut: "Klávesová zkratka karty",
+                notifycardclick: "Povolit kliknutí myší"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Vzácnost",
                 showhiddenicon: "Zobrazit skrytou ikonu",
                 hiddenicon: "Skrytá ikona",
-                replacelogo: "Nahradit logo"
+                replacelogo: "Nahradit logo",
+                notifycardcustomkeys: "Vlastní klávesy karty",
+                notifycardcombolen: "Délka kombinace",
+                notifycardkeyimg1: "Obrázek kombinace 1",
+                notifycardkeyimg2: "Obrázek kombinace 2",
+                notifycardkeyimg3: "Obrázek kombinace 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Otestovat připojení k API RetroAchievements pomocí zadaných přihlašovacích údajů",
         notifycard: `Rozbalte aktuální oznámení do zobrazení ve formě "karty" pomocí klávesové zkratky<br><br><span class="ttdesc">Aktuální oznámení zůstane pozastavené na obrazovce, dokud znovu nestisknete zadanou klávesovou zkratku</span><br><br><span class="ttdesc">Tato možnost bude dostupná pouze tehdy, když je <span class="hl">Maximální počet oznámení</span> nastaven na 1</span>`,
         notifycardshortcut: `Určete klávesovou zkratku pro rozbalení aktuálního oznámení do zobrazení ve formě "karty" nebo zavření aktivní karty oznámení`,
+        notifycardclick: `Povolit kliknutím na oznámení rozbalit zobrazení ve formě "karty" nebo zavřít aktivní kartu oznámení kliknutím na tlačítko zkratky<br><br><span class="ttdesc">Povolení klikání myší na oznámení, která se nacházejí nad aktivní hrou, může zabránit zaznamenávání kliknutí v okně hry</span>`,
         notifycardprogresslblfontcolor: "Nastavte barvu textového popisku celkového postupu achievementů v kartě oznámení",
         notifycardprogressnumfontcolor: "Nastavte barvu procentuálního vyjádření celkového postupu achievementů v kartě oznámení",
         notifycardshortcutbtncolor: "Nastavte barvu pozadí tlačítka zkratky v kartě oznámení",
         notifycardshortcutbtnkeycolor: "Nastavte barvu pozadí kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení",
-        notifycardshortcutbtnfontcolor: "Nastavte barvu písma kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení"
+        notifycardshortcutbtnfontcolor: "Nastavte barvu písma kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení",
+        notifycardcustomkeys: "Nahradit klávesy zobrazené na kartě oznámení vlastními obrázky",
+        notifycardcombolen: "Nastavit počet obrázků, které se zobrazí místo výchozích kláves na kartě oznámení",
+        notifycardkeyimg1: "Načíst soubor obrázku, který se zobrazí jako první klávesa na kartě oznámení",
+        notifycardkeyimg2: "Načíst soubor obrázku, který se zobrazí jako druhá klávesa na kartě oznámení",
+        notifycardkeyimg3: "Načíst soubor obrázku, který se zobrazí jako třetí klávesa na kartě oznámení"
     },
     update: {
         updateavailable: "Aktualizace je k dispozici",

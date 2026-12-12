@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Kaydırma",
                 setplat: "%100 Tamamlanma Bildirimleri",
                 notifycard: "Bildirim Kartları",
-                notifycardshortcut: "Kart Kısayolu"
+                notifycardshortcut: "Kart Kısayolu",
+                notifycardclick: "Fare Tıklamalarını Etkinleştir"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Nadirlik",
                 showhiddenicon: "Gizli Simgeleri Göster",
                 hiddenicon: "Gizli Simge",
-                replacelogo: "Logoyu Değiştir"
+                replacelogo: "Logoyu Değiştir",
+                notifycardcustomkeys: "Özel Kart Tuşları",
+                notifycardcombolen: "Kombinasyon Uzunluğu",
+                notifycardkeyimg1: "Kombinasyon Görseli 1",
+                notifycardkeyimg2: "Kombinasyon Görseli 2",
+                notifycardkeyimg3: "Kombinasyon Görseli 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Sağlanan kimlik bilgileriyle RetroAchievements API bağlantısını test et",
         notifycard: `Bir klavye kısayolu kullanarak mevcut bildirimi "kart" görünümüne genişletin<br><br><span class="ttdesc">Belirtilen klavye kısayoluna tekrar basılana kadar mevcut bildirim ekranda duraklatılır</span><br><br><span class="ttdesc">Bu seçenek yalnızca <span class="hl">Maksimum Bildirim Sayısı</span> 1 olarak ayarlandığında kullanılabilir</span>`,
         notifycardshortcut: `Mevcut bildirimi "kart" görünümüne genişletmek veya etkin bir bildirim kartını kapatmak için kullanılacak klavye kısayolunu belirleyin`,
+        notifycardclick: `Bildirime tıklayarak "kart" görünümüne genişletilmesine veya kısayol düğmesine tıklayarak etkin bildirim kartının kapatılmasına izin ver<br><br><span class="ttdesc">Bildirimlerin etkin bir oyunun üzerinde görüntülenirken fare tıklamalarını kabul etmesine izin vermek, oyun penceresindeki tıklamaların algılanmasını engelleyebilir</span>`,
         notifycardprogresslblfontcolor: "Bildirim kartında toplam başarı ilerlemesinin metin etiketinin rengini belirleyin",
         notifycardprogressnumfontcolor: "Bildirim kartında toplam başarı ilerlemesinin yüzdesinin rengini belirleyin",
         notifycardshortcutbtncolor: "Bildirim kartındaki kısayol düğmesinin arka plan rengini belirleyin",
         notifycardshortcutbtnkeycolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının arka plan rengini belirleyin",
-        notifycardshortcutbtnfontcolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının yazı tipi rengini belirleyin"
+        notifycardshortcutbtnfontcolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının yazı tipi rengini belirleyin",
+        notifycardcustomkeys: "Bildirim kartında görüntülenen klavye tuşlarını özel görsellerle değiştir",
+        notifycardcombolen: "Bildirim kartında varsayılan klavye tuşları yerine görüntülenecek görsel sayısını ayarla",
+        notifycardkeyimg1: "Bildirim kartındaki ilk tuş olarak görüntülenecek bir görsel dosyası yükle",
+        notifycardkeyimg2: "Bildirim kartındaki ikinci tuş olarak görüntülenecek bir görsel dosyası yükle",
+        notifycardkeyimg3: "Bildirim kartındaki üçüncü tuş olarak görüntülenecek bir görsel dosyası yükle"
     },
     update: {
         updateavailable: "Güncelleme mevcut",

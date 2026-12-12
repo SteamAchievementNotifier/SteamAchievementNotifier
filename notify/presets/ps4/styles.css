@@ -310,7 +310,7 @@ body[topcenter][animdir="down"] {
     padding: 0;
 }
 
-body[bottomcenter][notifycard][animdir="up"] .wrapper#notifycard {
+/* body[bottomcenter][notifycard][animdir="up"] .wrapper#notifycard {
     bottom: 0;
     animation:
         cardfadein var(--cardtransition) linear forwards,
@@ -332,4 +332,40 @@ body[topcenter][notifycard][animdir="down"] .wrapper#notifycard {
 
 @keyframes cardinsetdown {
     to { top: var(--cardpady); }
+} */
+
+body[bottomcenter][notifycard][animdir="up"] .wrapper#notifycard {
+    bottom: 0;
+    animation:
+        cardfadein var(--notifycardtransition) linear forwards,
+        cardexpand var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        cardinsetup var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        var(--glowanim);
+}
+
+body[topcenter][notifycard][animdir="down"] .wrapper#notifycard {
+    top: 0;
+    animation:
+        cardfadein var(--notifycardtransition) linear forwards,
+        cardexpand var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        cardinsetdown var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        var(--glowanim);
+}
+
+@keyframes cardinsetup {
+    to { bottom: var(--notifycardpady); }
+}
+
+@keyframes cardinsetdown {
+    to { top: var(--notifycardpady); }
+}
+
+#notifycard_title {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+}
+
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
 }

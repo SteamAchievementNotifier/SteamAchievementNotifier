@@ -431,9 +431,11 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 for (const id of (["","bronze","silver"] as const)) {
                     if (optbtn.id === `iconborderimg${id}`) return sanhelper.setfilepath("img",`saniconborder${id ? `_${id}` : ""}.png`)
                 }
+                
                 if (optbtn.id === "plat") return sanhelper.setfilepath("img","ribbon.svg")
                 if (optbtn.id === "maskimg") return sanhelper.setfilepath("img","san_trophy_mask.png")
                 if (optbtn.id === "customimgicon") return sanhelper.setfilepath("img","sanlogosquare.svg")
+                if (optbtn.id.startsWith("notifycardkeyimg")) return sanconfig.defaultfiles[optbtn.id] as string
                 if (optbtn.id !== "logo" && !optbtn.id.includes("decoration")) return ""
 
                 if (optbtn.id === "logo") return sanconfig.defaulticons.get(preset)!["logo"] as string

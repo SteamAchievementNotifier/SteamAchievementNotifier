@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "스크롤",
                 setplat: "100% 달성 알림",
                 notifycard: "알림 카드",
-                notifycardshortcut: "카드 단축키"
+                notifycardshortcut: "카드 단축키",
+                notifycardclick: "마우스 클릭 허용"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "희귀도",
                 showhiddenicon: "숨은 아이콘 표시",
                 hiddenicon: "숨은 아이콘",
-                replacelogo: "로고 바꾸기"
+                replacelogo: "로고 바꾸기",
+                notifycardcustomkeys: "사용자 지정 카드 키",
+                notifycardcombolen: "콤보 길이",
+                notifycardkeyimg1: "콤보 이미지 1",
+                notifycardkeyimg2: "콤보 이미지 2",
+                notifycardkeyimg3: "콤보 이미지 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "제공된 인증 정보로 RetroAchievements API 연결 테스트",
         notifycard: `키보드 단축키를 사용하여 현재 알림을 "카드" 보기로 확장합니다<br><br><span class="ttdesc">지정한 키보드 단축키를 다시 누를 때까지 현재 알림이 화면에 일시 정지된 상태로 표시됩니다</span><br><br><span class="ttdesc"><span class="hl">최대 알림 수</span>가 1로 설정된 경우에만 이 옵션을 사용할 수 있습니다</span>`,
         notifycardshortcut: `현재 알림을 "카드" 보기로 확장하거나 활성 알림 카드를 닫는 데 사용할 키보드 단축키를 지정합니다`,
+        notifycardclick: `알림을 클릭하여 "카드" 보기로 확장하거나 단축키 버튼을 클릭하여 활성 알림 카드를 닫을 수 있도록 허용합니다<br><br><span class="ttdesc">활성 게임 위에 표시된 알림이 마우스 클릭을 허용하도록 설정하면 게임 창 내부에서 클릭이 인식되지 않을 수 있습니다</span>`,
         notifycardprogresslblfontcolor: "알림 카드 내 전체 도전 과제 진행률 텍스트 레이블의 색상을 설정합니다",
         notifycardprogressnumfontcolor: "알림 카드 내 전체 도전 과제 진행률 백분율의 색상을 설정합니다",
         notifycardshortcutbtncolor: "알림 카드 내 단축키 버튼의 배경색을 설정합니다",
         notifycardshortcutbtnkeycolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 배경색을 설정합니다",
-        notifycardshortcutbtnfontcolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 글꼴 색상을 설정합니다"
+        notifycardshortcutbtnfontcolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 글꼴 색상을 설정합니다",
+        notifycardcustomkeys: "알림 카드에 표시되는 키보드 키를 사용자 지정 이미지로 대체합니다",
+        notifycardcombolen: "알림 카드에서 기본 키보드 키 대신 표시할 이미지의 개수를 설정합니다",
+        notifycardkeyimg1: "알림 카드의 첫 번째 키로 표시할 이미지 파일을 불러옵니다",
+        notifycardkeyimg2: "알림 카드의 두 번째 키로 표시할 이미지 파일을 불러옵니다",
+        notifycardkeyimg3: "알림 카드의 세 번째 키로 표시할 이미지 파일을 불러옵니다"
     },
     update: {
         updateavailable: "업데이트 가능",

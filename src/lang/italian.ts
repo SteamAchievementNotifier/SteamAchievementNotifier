@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Scorrimento",
                 setplat: "Notifiche di completamento al 100%",
                 notifycard: "Schede di notifica",
-                notifycardshortcut: "Scorciatoia scheda"
+                notifycardshortcut: "Scorciatoia scheda",
+                notifycardclick: "Accetta clic del mouse"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Rarità",
                 showhiddenicon: "Mostra Icona Nascosta",
                 hiddenicon: "Icona Nascosta",
-                replacelogo: "Sostituisci Logo"
+                replacelogo: "Sostituisci Logo",
+                notifycardcustomkeys: "Tasti personalizzati della scheda",
+                notifycardcombolen: "Lunghezza della combinazione",
+                notifycardkeyimg1: "Immagine combinazione 1",
+                notifycardkeyimg2: "Immagine combinazione 2",
+                notifycardkeyimg3: "Immagine combinazione 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Verifica la connessione all'API di RetroAchievements con le credenziali fornite",
         notifycard: `Espandi la notifica corrente in una visualizzazione a "scheda" utilizzando una scorciatoia da tastiera<br><br><span class="ttdesc">La notifica corrente verrà messa in pausa sullo schermo finché la scorciatoia da tastiera specificata non verrà premuta nuovamente</span><br><br><span class="ttdesc">Questa opzione sarà disponibile solo quando <span class="hl">Numero massimo di notifiche</span> è impostato su 1</span>`,
         notifycardshortcut: `Specifica la scorciatoia da tastiera utilizzata per espandere la notifica corrente in una visualizzazione a "scheda" o per chiudere una scheda di notifica attiva`,
+        notifycardclick: `Consenti di fare clic sulla notifica per espanderla in una visualizzazione a "scheda" oppure di chiudere una scheda di notifica attiva facendo clic sul pulsante della scorciatoia<br><br><span class="ttdesc">Consentire alle notifiche di ricevere clic del mouse mentre si trovano sopra un gioco attivo potrebbe impedire la registrazione dei clic all'interno della finestra del gioco</span>`,
         notifycardprogresslblfontcolor: "Imposta il colore dell'etichetta di testo per l'avanzamento totale degli achievement all'interno della scheda di notifica",
         notifycardprogressnumfontcolor: "Imposta il colore della percentuale di avanzamento totale degli achievement all'interno della scheda di notifica",
         notifycardshortcutbtncolor: "Imposta il colore di sfondo del pulsante di scelta rapida all'interno della scheda di notifica",
         notifycardshortcutbtnkeycolor: "Imposta il colore di sfondo dei tasti della tastiera visualizzati all'interno del pulsante di scelta rapida nella scheda di notifica",
-        notifycardshortcutbtnfontcolor: "Imposta il colore del testo dei tasti della tastiera visualizzati all'interno del pulsante di scelta rapida nella scheda di notifica"
+        notifycardshortcutbtnfontcolor: "Imposta il colore del testo dei tasti della tastiera visualizzati all'interno del pulsante di scelta rapida nella scheda di notifica",
+        notifycardcustomkeys: "Sostituisci i tasti visualizzati nella scheda di notifica con immagini personalizzate",
+        notifycardcombolen: "Imposta il numero di immagini da visualizzare al posto dei tasti predefiniti nella scheda di notifica",
+        notifycardkeyimg1: "Carica un file immagine da visualizzare come primo tasto nella scheda di notifica",
+        notifycardkeyimg2: "Carica un file immagine da visualizzare come secondo tasto nella scheda di notifica",
+        notifycardkeyimg3: "Carica un file immagine da visualizzare come terzo tasto nella scheda di notifica"
     },
     update: {
         updateavailable: "Aggiornamento disponibile",

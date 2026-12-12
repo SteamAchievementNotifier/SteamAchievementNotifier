@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Scrollen",
                 setplat: "100%-voltooiingsmeldingen",
                 notifycard: "Meldingskaarten",
-                notifycardshortcut: "Kaartsnelkoppeling"
+                notifycardshortcut: "Kaartsnelkoppeling",
+                notifycardclick: "Muisklikken accepteren"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Zeldzaamheid",
                 showhiddenicon: "Toon Verborgen Pictogram",
                 hiddenicon: "Verborgen Pictogram",
-                replacelogo: "Vervang Logo"
+                replacelogo: "Vervang Logo",
+                notifycardcustomkeys: "Aangepaste kaarttoetsen",
+                notifycardcombolen: "Combinatielengte",
+                notifycardkeyimg1: "Combinatieafbeelding 1",
+                notifycardkeyimg2: "Combinatieafbeelding 2",
+                notifycardkeyimg3: "Combinatieafbeelding 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "De verbinding met de RetroAchievements API testen met de opgegeven inloggegevens",
         notifycard: `Vouw de huidige melding uit naar een "kaartweergave" met behulp van een sneltoets<br><br><span class="ttdesc">De huidige melding blijft op het scherm gepauzeerd totdat de opgegeven sneltoets opnieuw wordt ingedrukt</span><br><br><span class="ttdesc">Deze optie is alleen beschikbaar wanneer <span class="hl">Maximum aantal meldingen</span> is ingesteld op 1</span>`,
         notifycardshortcut: `Geef de sneltoets op die wordt gebruikt om de huidige melding uit te vouwen naar een "kaartweergave" of om een actieve meldingskaart te sluiten`,
+        notifycardclick: `Sta toe dat er op de melding wordt geklikt om deze uit te vouwen tot een "kaartweergave", of om een actieve meldingskaart te sluiten door op de sneltoetsknop te klikken<br><br><span class="ttdesc">Als meldingen muisklikken accepteren terwijl ze boven een actieve game worden weergegeven, worden muisklikken mogelijk niet geregistreerd in het gamevenster</span>`,
         notifycardprogresslblfontcolor: "Stel de tekstkleur in van het label voor de totale voortgang van prestaties in de meldingskaart",
         notifycardprogressnumfontcolor: "Stel de kleur in van het percentage voor de totale voortgang van prestaties in de meldingskaart",
         notifycardshortcutbtncolor: "Stel de achtergrondkleur in van de sneltoetsknop in de meldingskaart",
         notifycardshortcutbtnkeycolor: "Stel de achtergrondkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven",
-        notifycardshortcutbtnfontcolor: "Stel de tekstkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven"
+        notifycardshortcutbtnfontcolor: "Stel de tekstkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven",
+        notifycardcustomkeys: "Vervang de toetsen op het toetsenbord die op de meldingskaart worden weergegeven door aangepaste afbeeldingen",
+        notifycardcombolen: "Stel het aantal afbeeldingen in dat wordt weergegeven in plaats van de standaardtoetsen op de meldingskaart",
+        notifycardkeyimg1: "Laad een afbeeldingsbestand om weer te geven als de eerste toets op de meldingskaart",
+        notifycardkeyimg2: "Laad een afbeeldingsbestand om weer te geven als de tweede toets op de meldingskaart",
+        notifycardkeyimg3: "Laad een afbeeldingsbestand om weer te geven als de derde toets op de meldingskaart"
     },
     update: {
         updateavailable: "Update beschikbaar",

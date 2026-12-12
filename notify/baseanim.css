@@ -46,3 +46,8 @@ body[ss] .wrapper#achcontent > #title,
 body[ss] .wrapper#achcontent > #desc {
     opacity: 1;
 }
+
+body[ss] .scroller {
+    animation: none !important;
+    translate: none !important;
+}

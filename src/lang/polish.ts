@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Przewijanie",
                 setplat: "Powiadomienia o ukończeniu w 100%",
                 notifycard: "Karty powiadomień",
-                notifycardshortcut: "Skrót karty"
+                notifycardshortcut: "Skrót karty",
+                notifycardclick: "Akceptuj kliknięcia myszy"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Rzadkość",
                 showhiddenicon: "Pokaż Ukrytą Ikonę",
                 hiddenicon: "Ukryta Ikona",
-                replacelogo: "Zmień Logo"
+                replacelogo: "Zmień Logo",
+                notifycardcustomkeys: "Niestandardowe klawisze karty",
+                notifycardcombolen: "Długość kombinacji",
+                notifycardkeyimg1: "Obraz kombinacji 1",
+                notifycardkeyimg2: "Obraz kombinacji 2",
+                notifycardkeyimg3: "Obraz kombinacji 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Przetestuj połączenie z API RetroAchievements przy użyciu podanych danych logowania",
         notifycard: `Rozwiń bieżące powiadomienie do widoku „karty” za pomocą skrótu klawiaturowego<br><br><span class="ttdesc">Bieżące powiadomienie zostanie wstrzymane na ekranie do momentu ponownego naciśnięcia określonego skrótu klawiaturowego</span><br><br><span class="ttdesc">Ta opcja będzie dostępna tylko wtedy, gdy <span class="hl">Maksymalna liczba powiadomień</span> jest ustawiona na 1</span>`,
         notifycardshortcut: `Określ skrót klawiaturowy służący do rozwijania bieżącego powiadomienia do widoku „karty” lub zamykania aktywnej karty powiadomienia`,
+        notifycardclick: `Zezwalaj na kliknięcie powiadomienia, aby rozwinąć je do widoku „karty”, lub zamknąć aktywną kartę powiadomienia poprzez kliknięcie przycisku skrótu<br><br><span class="ttdesc">Zezwolenie powiadomieniom na odbieranie kliknięć myszy podczas wyświetlania nad aktywną grą może uniemożliwić rejestrowanie kliknięć w oknie gry</span>`,
         notifycardprogresslblfontcolor: "Ustaw kolor etykiety tekstowej całkowitego postępu osiągnięć na karcie powiadomienia",
         notifycardprogressnumfontcolor: "Ustaw kolor wartości procentowej całkowitego postępu osiągnięć na karcie powiadomienia",
         notifycardshortcutbtncolor: "Ustaw kolor tła przycisku skrótu na karcie powiadomienia",
         notifycardshortcutbtnkeycolor: "Ustaw kolor tła klawiszy wyświetlanych wewnątrz przycisku skrótu na karcie powiadomienia",
-        notifycardshortcutbtnfontcolor: "Ustaw kolor czcionki klawiszy wyświetlanych wewnątrz przycisku skrótu na karcie powiadomienia"
+        notifycardshortcutbtnfontcolor: "Ustaw kolor czcionki klawiszy wyświetlanych wewnątrz przycisku skrótu na karcie powiadomienia",
+        notifycardcustomkeys: "Zastąp klawisze wyświetlane na karcie powiadomienia niestandardowymi obrazami",
+        notifycardcombolen: "Ustaw liczbę obrazów wyświetlanych zamiast domyślnych klawiszy na karcie powiadomienia",
+        notifycardkeyimg1: "Wczytaj plik obrazu, który będzie wyświetlany jako pierwszy klawisz na karcie powiadomienia",
+        notifycardkeyimg2: "Wczytaj plik obrazu, który będzie wyświetlany jako drugi klawisz na karcie powiadomienia",
+        notifycardkeyimg3: "Wczytaj plik obrazu, który będzie wyświetlany jako trzeci klawisz na karcie powiadomienia"
     },
     update: {
         updateavailable: "Dostępna aktualizacja",

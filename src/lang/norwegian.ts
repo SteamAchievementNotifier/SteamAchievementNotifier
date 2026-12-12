@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Rulling",
                 setplat: "100 % fullføringsvarsler",
                 notifycard: "Varslingskort",
-                notifycardshortcut: "Kortsnarvei"
+                notifycardshortcut: "Kortsnarvei",
+                notifycardclick: "Tillat museklikk"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Sjeldenhet",
                 showhiddenicon: "Vis skjult ikon",
                 hiddenicon: "Skjult ikon",
-                replacelogo: "Erstatt Logo"
+                replacelogo: "Erstatt Logo",
+                notifycardcustomkeys: "Egendefinerte korttaster",
+                notifycardcombolen: "Kombinasjonslengde",
+                notifycardkeyimg1: "Kombinasjonsbilde 1",
+                notifycardkeyimg2: "Kombinasjonsbilde 2",
+                notifycardkeyimg3: "Kombinasjonsbilde 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen",
         notifycard: `Utvid det gjeldende varselet til en «kortvisning» ved hjelp av en hurtigtast<br><br><span class="ttdesc">Det gjeldende varselet settes på pause på skjermen til den angitte hurtigtasten trykkes på igjen</span><br><br><span class="ttdesc">Dette alternativet er bare tilgjengelig når <span class="hl">Maksimalt antall varsler</span> er satt til 1</span>`,
         notifycardshortcut: `Angi hurtigtasten som brukes til å utvide det gjeldende varselet til en «kortvisning» eller lukke et aktivt varslingskort`,
+        notifycardclick: `Tillat at et klikk på varslingen utvider den til en «kortvisning», eller at et aktivt varslingskort lukkes ved å klikke på snarveiknappen<br><br><span class="ttdesc">Hvis varsler tillates å motta museklikk mens de vises over et aktivt spill, kan det føre til at klikk ikke registreres i spillvinduet</span>`,
         notifycardprogresslblfontcolor: "Angi fargen på tekstetiketten for total fremgang for prestasjoner i varslingskortet",
         notifycardprogressnumfontcolor: "Angi fargen på prosentandelen for total fremgang for prestasjoner i varslingskortet",
         notifycardshortcutbtncolor: "Angi bakgrunnsfargen på snarveiknappen i varslingskortet",
         notifycardshortcutbtnkeycolor: "Angi bakgrunnsfargen på tastene som vises i snarveiknappen i varslingskortet",
-        notifycardshortcutbtnfontcolor: "Angi skriftfargen på tastene som vises i snarveiknappen i varslingskortet"
+        notifycardshortcutbtnfontcolor: "Angi skriftfargen på tastene som vises i snarveiknappen i varslingskortet",
+        notifycardcustomkeys: "Erstatt tastene som vises på varslingskortet med egendefinerte bilder",
+        notifycardcombolen: "Angi antall bilder som skal vises i stedet for standardtastene på varslingskortet",
+        notifycardkeyimg1: "Last inn en bildefil som skal vises som den første tasten på varslingskortet",
+        notifycardkeyimg2: "Last inn en bildefil som skal vises som den andre tasten på varslingskortet",
+        notifycardkeyimg3: "Last inn en bildefil som skal vises som den tredje tasten på varslingskortet"
     },
     update: {
         updateavailable: "Oppdatering tilgjengelig",

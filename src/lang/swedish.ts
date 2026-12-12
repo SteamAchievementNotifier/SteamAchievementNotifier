@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Rullning",
                 setplat: "100 % slutförandemeddelanden",
                 notifycard: "Aviseringskort",
-                notifycardshortcut: "Kortkommando för kort"
+                notifycardshortcut: "Kortkommando för kort",
+                notifycardclick: "Tillåt musklick"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Sällsynthet",
                 showhiddenicon: "Visa Dold ikon",
                 hiddenicon: "Dold ikon",
-                replacelogo: "Ersätt Logo"
+                replacelogo: "Ersätt Logo",
+                notifycardcustomkeys: "Anpassade korttangenter",
+                notifycardcombolen: "Kombinationslängd",
+                notifycardkeyimg1: "Kombinationsbild 1",
+                notifycardkeyimg2: "Kombinationsbild 2",
+                notifycardkeyimg3: "Kombinationsbild 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna",
         notifycard: `Expandera den aktuella aviseringen till en "kortvy" med hjälp av ett kortkommando<br><br><span class="ttdesc">Den aktuella aviseringen pausas på skärmen tills det angivna kortkommandot trycks ned igen</span><br><br><span class="ttdesc">Det här alternativet är endast tillgängligt när <span class="hl">Maximalt antal aviseringar</span> är inställt på 1</span>`,
         notifycardshortcut: `Ange det kortkommando som används för att expandera den aktuella aviseringen till en "kortvy" eller stänga ett aktivt aviseringskort`,
+        notifycardclick: `Tillåt att ett klick på aviseringen expanderar den till en "kortvy", eller att ett aktivt aviseringskort stängs genom att klicka på genvägsknappen<br><br><span class="ttdesc">Om aviseringar tillåts ta emot musklick medan de visas ovanför ett aktivt spel kan det leda till att klick inte registreras i spelfönstret</span>`,
         notifycardprogresslblfontcolor: "Ange textetikettens färg för de totala prestationernas förlopp i aviseringskortet",
         notifycardprogressnumfontcolor: "Ange procenttalets färg för de totala prestationernas förlopp i aviseringskortet",
         notifycardshortcutbtncolor: "Ange bakgrundsfärgen för genvägsknappen i aviseringskortet",
         notifycardshortcutbtnkeycolor: "Ange bakgrundsfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
-        notifycardshortcutbtnfontcolor: "Ange teckenfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet"
+        notifycardshortcutbtnfontcolor: "Ange teckenfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardcustomkeys: "Ersätt tangenterna som visas på aviseringskortet med anpassade bilder",
+        notifycardcombolen: "Ange antalet bilder som ska visas istället för standardtangenterna på aviseringskortet",
+        notifycardkeyimg1: "Ladda en bildfil som ska visas som den första tangenten på aviseringskortet",
+        notifycardkeyimg2: "Ladda en bildfil som ska visas som den andra tangenten på aviseringskortet",
+        notifycardkeyimg3: "Ladda en bildfil som ska visas som den tredje tangenten på aviseringskortet"
     },
     update: {
         updateavailable: "Uppdatering tillgänglig",

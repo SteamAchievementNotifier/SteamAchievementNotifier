@@ -1176,8 +1176,9 @@ export const listeners = {
             const notifycard = !!type && wintype !== "sswin" && !!config.get("notifycard")
             const cardwindowheight = 175 * scale
             const cardpad = 25 * scale
+            const cardglowspace = 30 * scale
 
-            const notifyheight = notifycard ? Math.max(cardwindowheight, (dims.height + ssheight) * scale + cardpad) + glowsize : (dims.height + ssheight) * scale
+            const notifyheight = notifycard ? Math.max(cardwindowheight, (dims.height + ssheight) * scale + cardpad) + cardglowspace + glowsize : (dims.height + ssheight) * scale
 
             // `!offset ? 0 : ...` fixes issue where presets containing HTML with a `meta` tag "offset" attribute value of 0 would still be assigned an offset, causing incorrect placement
             const top = !offset ? 0 : ((glowsize / 2) * -1) + (bordersize / 2)
@@ -1216,6 +1217,11 @@ export const listeners = {
 
         const notifywins = new Map<number,BrowserWindow | Notification | null>()
         const offscreenwins = new Map<number,BrowserWindow | null>()
+
+        const iscardclickable = () => {
+            const { notifycard, notifycardclick, notifymax } = sanconfig.get().store
+            return notifycard && notifycardclick && notifymax === 1
+        }
 
         const checkifrunning = (info: BuildNotifyInfo,monitorid?: number): any => {
             const i = queue.findIndex(obj => obj.notify.id === info.id)
@@ -1297,8 +1303,8 @@ export const listeners = {
                 notifywin.loadFile(basehtml)
                 config.get("screenshots") !== "off" && config.get("ssdelay") > 0 && notifywin.setContentProtection(true) // If `ssdelay` > 0, prevents on-screen notification from being captured to prevent duplicate notifications in screenshots
 
-                const clickable = !!config.get("notifycard") && config.get("notifymax") === 1
-                notifywin.setIgnoreMouseEvents(!clickable || process.platform !== "linux",{ forward: clickable })
+                const clickable = iscardclickable()
+                notifywin.setIgnoreMouseEvents(!clickable || process.platform !== "linux", { forward: clickable })
                 
                 notifywin.setAlwaysOnTop(true,"screen-saver",1000)
                 config.get("extwin") && !config.get("nohwa") && process.platform !== "linux" && notifywin.setOpacity(!config.get("extwinnotify") ? (sanhelper.devmode ? 0.5 : 0) : 1)
@@ -1334,7 +1340,8 @@ export const listeners = {
                         notifylinemode,
                         notifyoverflow,
                         ra: notify.ra,
-                        notifycard: !!config.get("notifycard")
+                        notifycard: !!config.get("notifycard"),
+                        notifycardclick: iscardclickable()
                     } as Info
                 }
 
@@ -1583,8 +1590,7 @@ export const listeners = {
         })
 
         ipcMain.on("notifyhover",(event,hover: boolean) => {
-            const { notifycard, notifymax } = sanconfig.get().store
-            if (!notifycard || notifymax !== 1 || process.platform === "linux") return
+            if (!iscardclickable() || process.platform === "linux") return
             BrowserWindow.fromWebContents(event.sender)?.setIgnoreMouseEvents(!hover,{ forward: true })
         })
 

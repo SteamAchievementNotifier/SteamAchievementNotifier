@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Scroll",
                 setplat: "100% Set Notifications",
                 notifycard: "Notification Cards",
-                notifycardshortcut: "Card Shortcut"
+                notifycardshortcut: "Card Shortcut",
+                notifycardclick: "Accept Mouse Clicks"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Rarity",
                 showhiddenicon: "Show Hidden Icon",
                 hiddenicon: "Hidden Icon",
-                replacelogo: "Replace Logo"
+                replacelogo: "Replace Logo",
+                notifycardcustomkeys: "Custom Card Keys",
+                notifycardcombolen: "Combo Length",
+                notifycardkeyimg1: "Combo Image 1",
+                notifycardkeyimg2: "Combo Image 2",
+                notifycardkeyimg3: "Combo Image 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Test connection to the RetroAchievements API with the provided credentials",
         notifycard: `Expand the current notification into a "card" view using a keyboard shortcut<br><br><span class="ttdesc">The current notification will be paused onscreen until the specified keyboard shortcut is pressed again</span><br><br><span class="ttdesc">This option will only be available when <span class="hl">Max Notifications</span> is set to 1</span>`,
         notifycardshortcut: `Specify the keyboard shortcut used to expand the current notification into a "card" view or close an active notification card`,
+        notifycardclick: `Allow clicking the notification to expand into a "card" view or to close an active notification card by clicking the shortcut button<br><br><span class="ttdesc">Allowing notifications to accept mouse clicks while located above an active game may prevent clicks from being registered within the game window</span>`,
         notifycardprogresslblfontcolor: "Set the color of the text label for total achievement progress within the notification card",
         notifycardprogressnumfontcolor: "Set the color of the percentage for total achievement progress within the notification card",
         notifycardshortcutbtncolor: "Set the background color of the shortcut button within the notification card",
         notifycardshortcutbtnkeycolor: "Set the background color of the keyboard keys displayed inside the shortcut button within the notification card",
-        notifycardshortcutbtnfontcolor: "Set the font color of the keyboard keys displayed inside the shortcut button within the notification card"
+        notifycardshortcutbtnfontcolor: "Set the font color of the keyboard keys displayed inside the shortcut button within the notification card",
+        notifycardcustomkeys: "Override the keyboard keys displayed in the notification card with custom images",
+        notifycardcombolen: "Set the number of images to be displayed in place of the default keyboard keys in the notification card",
+        notifycardkeyimg1: "Load an image file to display as the first key in the notification card",
+        notifycardkeyimg2: "Load an image file to display as the second key in the notification card",
+        notifycardkeyimg3: "Load an image file to display as the third key in the notification card"
     },
     update: {
         updateavailable: "Update available",

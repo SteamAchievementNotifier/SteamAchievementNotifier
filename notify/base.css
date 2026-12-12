@@ -64,6 +64,7 @@
     --notifycardpad: calc(25px * var(--scale));
     --notifycardpadx: var(--notifycardpad);
     --notifycardpady: var(--notifycardpad);
+    --notifycardglowspace: calc(30px * var(--scale));
     --notifycardscale: 1;
     --notifycardtransition: calc(var(--transition) / 2);
     --shortcutbtncolor: #bbbbbb;
@@ -536,7 +537,7 @@ body[notify1line] .wrapper#achcontent span#desc {
     to { border-radius: var(--roundness); }
 }
 
-#achcontent > span:has(.scroller) {
+body:not([ss]) #achcontent > span:has(.scroller) {
     text-wrap: nowrap;
     text-overflow: clip;
 }
@@ -661,7 +662,7 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
 }
 
 @keyframes cardexpand {
-    to { height: calc(99% - var(--notifycardpady)); }
+    to { height: calc(99% - var(--notifycardpady) - var(--notifycardglowspace)); }
 }
 
 .wrapper#notifycard_cont > .wrapper:has(> #notifycard_achicon) {
@@ -770,9 +771,26 @@ body[nodecorationshadow] #notifycard_decoration {
     background-color: color-mix(in srgb,var(--shortcutbtncolor),white 100%);
 }
 
+@font-face {
+    font-family: "Source Sans Pro Light";
+    src: url("../fonts/SourceSansPro-Light.ttf");
+}
+
+#notifycard_shortcutbtn {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+    font-weight: bold;
+}
+
 .notifycard_shortcutkey {
     background: var(--shortcutbtnkeycolor);
     padding: 0.1rem 0.5rem;
     border-radius: 0.25rem;
     filter: drop-shadow(0 0.15rem 0.05rem var(--mediumgrey)) drop-shadow(0 0.1rem 0.05rem var(--mediumgrey));
+}
+
+.notifycard_shortcutimg {
+    height: 1.5rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
 }

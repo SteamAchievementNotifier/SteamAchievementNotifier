@@ -166,6 +166,7 @@ declare interface Config {
     plugins: boolean,
     notifycard: boolean,
     notifycardshortcut: string,
+    notifycardclick: boolean,
     customisation: {
         main: Customisation,
         semi: Customisation,
@@ -320,6 +321,11 @@ declare interface Customisation {
     notifycardshortcutbtncolor: string,
     notifycardshortcutbtnkeycolor: string,
     notifycardshortcutbtnfontcolor: string,
+    notifycardcustomkeys: boolean,
+    notifycardcombolen: "1" | "2" | "3",
+    notifycardkeyimg1: string,
+    notifycardkeyimg2: string,
+    notifycardkeyimg3: string,
     usertheme: UserTheme[],
     [key: string]: string | number | boolean | object | null
 }
@@ -460,7 +466,8 @@ declare interface Info {
     notifylinemode: "single" | "max",
     notifyoverflow: "ellipsis" | "scroll",
     ra?: boolean,
-    notifycard?: boolean
+    notifycard?: boolean,
+    notifycardclick?: boolean
 }
 
 declare interface PercentInfo {

@@ -208,7 +208,8 @@ body:not([trophymode]) .wrapper#webhooktypeswrapper > .opt:has(#webhooksemi),
 .optcont:has(select#showpercent > option[value="off"]:checked) > .opt:has(select#showpercentpos,select#showpercentstyle),
 .optcont:has(select#notifylinemode > option[value="single"]:not(:checked)) > .opt:has(select#notifyoverflow),
 body:not([setplat]) .multiselect .wrapper:has(> input[id$="set"]),
-.opt:has(#plugins:not(:checked)) + button#loadplugin {
+.opt:has(#plugins:not(:checked)) + button#loadplugin,
+.opt:has(#notifycard:not(:checked)) ~ .wrapper:has([id^="notifycard"]) {
     display: none;
 }
 

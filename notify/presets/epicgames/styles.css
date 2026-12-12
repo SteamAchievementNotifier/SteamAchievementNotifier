@@ -2,7 +2,7 @@
     --addroundness: calc(var(--roundness) * 1.5);
     --addiconroundness: calc(var(--iconroundness) * 2.25);
     --ssbr: var(--addroundness);
-    --cardscale: 0.95;
+    --notifycardscale: 0.95;
 }
 
 .wrapper#achcont {
@@ -382,4 +382,20 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 
 @keyframes ssbrout {
     to { border-radius: var(--addroundness); }
+}
+
+#notifycard_title,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Titillium Web", "Roboto";
+    font-size: 0.9rem;
+}
+
+#notifycard_title {
+    font-size: 1.1rem !important;
+}
+
+#notifycard_desc {
+    font-size: 1rem !important;
 }

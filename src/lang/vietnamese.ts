@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "Cuộn",
                 setplat: "Thông báo hoàn thành 100%",
                 notifycard: "Thẻ thông báo",
-                notifycardshortcut: "Phím tắt thẻ"
+                notifycardshortcut: "Phím tắt thẻ",
+                notifycardclick: "Cho phép nhấp chuột"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "Độ hiếm",
                 showhiddenicon: "Hiển thị biểu tượng ẩn",
                 hiddenicon: "Biểu tượng ẩn",
-                replacelogo: "Thay Đổi Logo"
+                replacelogo: "Thay Đổi Logo",
+                notifycardcustomkeys: "Phím thẻ tùy chỉnh",
+                notifycardcombolen: "Độ dài tổ hợp phím",
+                notifycardkeyimg1: "Hình ảnh tổ hợp phím 1",
+                notifycardkeyimg2: "Hình ảnh tổ hợp phím 2",
+                notifycardkeyimg3: "Hình ảnh tổ hợp phím 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp",
         notifycard: `Mở rộng thông báo hiện tại thành dạng xem "thẻ" bằng phím tắt bàn phím<br><br><span class="ttdesc">Thông báo hiện tại sẽ được tạm dừng hiển thị trên màn hình cho đến khi phím tắt bàn phím được chỉ định được nhấn lại</span><br><br><span class="ttdesc">Tùy chọn này chỉ khả dụng khi <span class="hl">Số lượng thông báo tối đa</span> được đặt thành 1</span>`,
         notifycardshortcut: `Chỉ định phím tắt bàn phím được sử dụng để mở rộng thông báo hiện tại thành dạng xem "thẻ" hoặc đóng thẻ thông báo đang hoạt động`,
+        notifycardclick: `Cho phép nhấp vào thông báo để mở rộng thành chế độ xem "thẻ" hoặc nhấp vào nút phím tắt để đóng thẻ thông báo đang hoạt động<br><br><span class="ttdesc">Cho phép thông báo nhận thao tác nhấp chuột khi hiển thị phía trên một trò chơi đang chạy có thể khiến các thao tác nhấp chuột trong cửa sổ trò chơi không được ghi nhận</span>`,
         notifycardprogresslblfontcolor: "Đặt màu cho nhãn văn bản của tiến trình thành tích tổng thể trong thẻ thông báo",
         notifycardprogressnumfontcolor: "Đặt màu cho tỷ lệ phần trăm của tiến trình thành tích tổng thể trong thẻ thông báo",
         notifycardshortcutbtncolor: "Đặt màu nền của nút phím tắt trong thẻ thông báo",
         notifycardshortcutbtnkeycolor: "Đặt màu nền của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
-        notifycardshortcutbtnfontcolor: "Đặt màu chữ của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo"
+        notifycardshortcutbtnfontcolor: "Đặt màu chữ của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardcustomkeys: "Thay thế các phím bàn phím hiển thị trên thẻ thông báo bằng hình ảnh tùy chỉnh",
+        notifycardcombolen: "Đặt số lượng hình ảnh sẽ hiển thị thay cho các phím bàn phím mặc định trên thẻ thông báo",
+        notifycardkeyimg1: "Tải tệp hình ảnh để hiển thị làm phím đầu tiên trên thẻ thông báo",
+        notifycardkeyimg2: "Tải tệp hình ảnh để hiển thị làm phím thứ hai trên thẻ thông báo",
+        notifycardkeyimg3: "Tải tệp hình ảnh để hiển thị làm phím thứ ba trên thẻ thông báo"
     },
     update: {
         updateavailable: "Có bản cập nhật mới",

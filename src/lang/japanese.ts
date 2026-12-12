@@ -251,7 +251,8 @@ export const translations = {
                 scroll: "スクロール",
                 setplat: "100%達成通知",
                 notifycard: "通知カード",
-                notifycardshortcut: "カードのショートカット"
+                notifycardshortcut: "カードのショートカット",
+                notifycardclick: "マウスクリックを受け付ける"
             }
         },
         games: {
@@ -564,7 +565,15 @@ export const translations = {
                 rarity: "希少度",
                 showhiddenicon: "隠しアイコンを表示",
                 hiddenicon: "隠しアイコン",
-                replacelogo: "ロゴの置換"
+                replacelogo: "ロゴの置換",
+                notifycardcustomkeys: "カスタムカードキー",
+                notifycardcombolen: "コンボの長さ",
+                notifycardkeyimg1: "コンボ画像 1",
+                notifycardkeyimg2: "コンボ画像 2",
+                notifycardkeyimg3: "コンボ画像 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -944,11 +953,17 @@ export const translations = {
         ratestconnection: "指定された認証情報を使用してRetroAchievements APIへの接続をテスト",
         notifycard: `キーボードショートカットを使用して、現在の通知を「カード」表示に展開します<br><br><span class="ttdesc">指定したキーボードショートカットを再度押すまで、現在の通知は画面上に一時停止状態で表示されます</span><br><br><span class="ttdesc"><span class="hl">最大通知数</span>が1に設定されている場合のみ、このオプションを利用できます</span>`,
         notifycardshortcut: `現在の通知を「カード」表示に展開する、またはアクティブな通知カードを閉じるために使用するキーボードショートカットを指定します`,
+        notifycardclick: `通知をクリックして「カード」表示に展開したり、ショートカットボタンをクリックしてアクティブな通知カードを閉じたりできるようにします<br><br><span class="ttdesc">アクティブなゲームの上に表示されている通知がマウスクリックを受け付けるようにすると、ゲームウィンドウ内でのクリックが認識されなくなる場合があります</span>`,
         notifycardprogresslblfontcolor: "通知カード内の実績の総合進捗を示すテキストラベルの色を設定します",
         notifycardprogressnumfontcolor: "通知カード内の実績の総合進捗率の色を設定します",
         notifycardshortcutbtncolor: "通知カード内のショートカットボタンの背景色を設定します",
         notifycardshortcutbtnkeycolor: "通知カード内のショートカットボタンに表示されるキーボードキーの背景色を設定します",
-        notifycardshortcutbtnfontcolor: "通知カード内のショートカットボタンに表示されるキーボードキーの文字色を設定します"
+        notifycardshortcutbtnfontcolor: "通知カード内のショートカットボタンに表示されるキーボードキーの文字色を設定します",
+        notifycardcustomkeys: "通知カードに表示されるキーボードキーをカスタム画像に置き換えます",
+        notifycardcombolen: "通知カード内でデフォルトのキーボードキーの代わりに表示する画像の数を設定します",
+        notifycardkeyimg1: "通知カードの最初のキーとして表示する画像ファイルを読み込みます",
+        notifycardkeyimg2: "通知カードの2番目のキーとして表示する画像ファイルを読み込みます",
+        notifycardkeyimg3: "通知カードの3番目のキーとして表示する画像ファイルを読み込みます"
     },
     update: {
         updateavailable: "アップデートが利用可能です",

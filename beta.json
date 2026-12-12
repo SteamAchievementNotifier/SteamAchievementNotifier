@@ -47,6 +47,7 @@
         "artifactName": "SteamAchievementNotifier_V${version}_BETA.exe",
         "createDesktopShortcut": false,
         "deleteAppDataOnUninstall": true,
+        "include": "installer.nsh",
         "shortcutName": "Steam Achievement Notifier (V2.0)"
     },
     "linux": {

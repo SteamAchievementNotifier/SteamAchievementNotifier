@@ -12,6 +12,8 @@ export const update = {
     check: () => !sanhelper.devmode ? autoUpdater.checkForUpdates() : log.write("INFO",`Unable to check for updates in devmode`),
     setlisteners: (win: BrowserWindow) => {
         autoUpdater.autoDownload = false
+        // Portable mode: installs updates into the current app folder (NSIS `/D=` arg) instead of the default install location
+        if (sanhelper.portabledir && "installDirectory" in autoUpdater) autoUpdater.installDirectory = sanhelper.portabledir
         sanhelper.devmode && ipcMain.on("availabletest",(event,newversion: string) => win.webContents.send("updateavailable",newversion || semver.inc(sanhelper.semver!,"patch")!))
         sanhelper.devmode && ipcMain.on("noupdatetest",(event,currentversion: string) => win.webContents.send("noupdateavailable",currentversion || sanhelper.semver!))
 

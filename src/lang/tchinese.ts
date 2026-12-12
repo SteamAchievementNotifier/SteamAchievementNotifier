@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "已解鎖/總百分比"
         },
         customtextvarsset: "成就集合名稱",
-        customtextvarsplat: `"$gamecomplete" 訊息`
+        customtextvarsplat: `"$gamecomplete" 訊息`,
+        customtextnotifycardprogresslbl: "總成就進度"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "溢出模式",
                 ellipsis: "省略號",
                 scroll: "捲動",
-                setplat: "100% 完成通知"
+                setplat: "100% 完成通知",
+                notifycard: "通知卡片",
+                notifycardshortcut: "卡片快捷鍵"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "解鎖訊息",
                 customtexttitle: "成就標題",
                 customtextdesc: "成就描述",
+                customtextnotifycardprogresslbl: "卡片進度標籤",
                 scrollrepeat: "捲動重複次數"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "字型陰影縮放",
                 fontshadowx: "水平偏移",
                 fontshadowy: "垂直偏移",
-                decorationshadow: "裝飾陰影"
+                decorationshadow: "裝飾陰影",
+                notifycardprogresslblfontcolor: "卡片進度標籤",
+                notifycardprogressnumfontcolor: "卡片進度百分比",
+                notifycardshortcutbtncolor: "卡片按鈕顏色",
+                notifycardshortcutbtnkeycolor: "卡片按鍵顏色",
+                notifycardshortcutbtnfontcolor: "卡片字體顏色"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `設定要在解鎖訊息元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 解鎖訊息停用時，此選項將會隱藏</span>`,
         customtexttitle: `設定要在成就標題元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 成就標題停用時，此選項將會隱藏</span>`,
         customtextdesc: `設定要在成就描述元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 成就描述停用時，此選項將會隱藏</span>`,
+        customtextnotifycardprogresslbl: `設定自訂訊息，作為通知卡片中總成就進度的標籤顯示<br><br><span class="ttdesc">當「設定」>「通知」>「通知卡片」停用時，此選項將會隱藏</span>`,
         notifylinemode: "設定通知中顯示的最大文字行數",
         notifyoverflow: "設定通知中文字溢出時的處理方式",
         scrollrepeat: `設定通知顯示期間溢出文字的捲動次數<br><br><span class="ttdesc">捲動速度取決於顯示時間，但較高的重複次數可能不適用於所有預設設定</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `選擇要自訂的 <span class="hl">100%</span> 通知子類型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">遊戲</span>：當遊戲中的所有成就都解鎖時顯示的通知</li><li><span class="hl">組合</span>：當單一成就組合中的所有成就都解鎖時顯示的通知</li></ul></span>`,
         plugins: `啟用應用程式內載入外掛程式的支援<br><br><span class="ttdesc">外掛程式可擴充其他平台／遊戲的功能，以便在應用程式內追蹤成就並顯示通知</span>`,
         loadplugin: "從磁碟載入外掛程式，並將其解壓縮至應用程式的外掛程式目錄",
-        ratestconnection: "使用提供的憑證測試與 RetroAchievements API 的連線"
+        ratestconnection: "使用提供的憑證測試與 RetroAchievements API 的連線",
+        notifycard: `使用鍵盤快捷鍵將目前的通知展開為「卡片」檢視模式<br><br><span class="ttdesc">目前的通知將暫停顯示在畫面上，直到再次按下指定的鍵盤快捷鍵</span><br><br><span class="ttdesc">只有當 <span class="hl">最大通知數量</span> 設定為 1 時，才能使用此選項</span>`,
+        notifycardshortcut: `指定用於將目前的通知展開為「卡片」檢視模式，或關閉目前啟用的通知卡片的鍵盤快捷鍵`,
+        notifycardprogresslblfontcolor: "設定通知卡片中總成就進度文字標籤的顏色",
+        notifycardprogressnumfontcolor: "設定通知卡片中總成就進度百分比的顏色",
+        notifycardshortcutbtncolor: "設定通知卡片中快捷鍵按鈕的背景顏色",
+        notifycardshortcutbtnkeycolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的背景顏色",
+        notifycardshortcutbtnfontcolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的字體顏色"
     },
     update: {
         updateavailable: "有可用更新",

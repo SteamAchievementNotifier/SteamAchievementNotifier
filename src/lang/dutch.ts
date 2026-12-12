@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Ontgrendeld/totaal percentage"
         },
         customtextvarsset: "Naam van de achievementset",
-        customtextvarsplat: `"$gamecomplete"-bericht`
+        customtextvarsplat: `"$gamecomplete"-bericht`,
+        customtextnotifycardprogresslbl: "Totale voortgang van prestaties"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Overloopmodus",
                 ellipsis: "Beletselteken",
                 scroll: "Scrollen",
-                setplat: "100%-voltooiingsmeldingen"
+                setplat: "100%-voltooiingsmeldingen",
+                notifycard: "Meldingskaarten",
+                notifycardshortcut: "Kaartsnelkoppeling"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Ontgrendelingsbericht",
                 customtexttitle: "Prestatietitel",
                 customtextdesc: "Prestatiebeschrijving",
+                customtextnotifycardprogresslbl: "Voortgangslabel van kaart",
                 scrollrepeat: "Scrollherhaling"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Schaal van letterschaduw",
                 fontshadowx: "Horizontale Offset",
                 fontshadowy: "Verticale Offset",
-                decorationshadow: "Decoratieschaduw"
+                decorationshadow: "Decoratieschaduw",
+                notifycardprogresslblfontcolor: "Voortgangslabel van kaart",
+                notifycardprogressnumfontcolor: "Voortgangspercentage van kaart",
+                notifycardshortcutbtncolor: "Knopkleur van kaart",
+                notifycardshortcutbtnkeycolor: "Toetskleur van kaart",
+                notifycardshortcutbtnfontcolor: "Tekstkleur van kaart"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Een aangepast bericht instellen dat wordt weergegeven in het element Ontgrendelingsbericht<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Ontgrendelingsbericht is uitgeschakeld</span>`,
         customtexttitle: `Een aangepast bericht instellen dat wordt weergegeven in het element Prestatietitel<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Prestatietitel is uitgeschakeld</span>`,
         customtextdesc: `Een aangepast bericht instellen dat wordt weergegeven in het element Prestatiebeschrijving<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Prestatiebeschrijving is uitgeschakeld</span>`,
+        customtextnotifycardprogresslbl: `Stel een aangepast bericht in dat wordt weergegeven als label voor de totale voortgang van prestaties in de meldingskaart<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Instellingen > Meldingen > Meldingskaarten is uitgeschakeld</span>`,
         notifylinemode: "Stel het maximale aantal tekstregels in dat in meldingen wordt weergegeven",
         notifyoverflow: "Stel in hoe overlopende tekst in meldingen wordt weergegeven",
         scrollrepeat: `Stel in hoe vaak overlopende tekst scrolt terwijl de melding op het scherm staat<br><br><span class="ttdesc">De scrollsnelheid is afhankelijk van de weergaveduur, maar hogere herhalingswaarden zijn mogelijk niet geschikt voor alle presets</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Selecteer het <span class="hl">100%</span>-meldingssubtype dat je wilt aanpassen<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: De melding die wordt weergegeven wanneer alle achievements in de game zijn ontgrendeld</li><li><span class="hl">Set</span>: De melding die wordt weergegeven wanneer alle achievements in één achievementset zijn ontgrendeld</li></ul></span>`,
         plugins: `Ondersteuning voor het laden van plugins in de app inschakelen<br><br><span class="ttdesc">Plugins breiden de functionaliteit uit voor andere platforms/games, zodat prestaties kunnen worden bijgehouden en meldingen binnen de app kunnen worden weergegeven</span>`,
         loadplugin: "Een plugin vanaf schijf laden en uitpakken naar de pluginmap van de app",
-        ratestconnection: "De verbinding met de RetroAchievements API testen met de opgegeven inloggegevens"
+        ratestconnection: "De verbinding met de RetroAchievements API testen met de opgegeven inloggegevens",
+        notifycard: `Vouw de huidige melding uit naar een "kaartweergave" met behulp van een sneltoets<br><br><span class="ttdesc">De huidige melding blijft op het scherm gepauzeerd totdat de opgegeven sneltoets opnieuw wordt ingedrukt</span><br><br><span class="ttdesc">Deze optie is alleen beschikbaar wanneer <span class="hl">Maximum aantal meldingen</span> is ingesteld op 1</span>`,
+        notifycardshortcut: `Geef de sneltoets op die wordt gebruikt om de huidige melding uit te vouwen naar een "kaartweergave" of om een actieve meldingskaart te sluiten`,
+        notifycardprogresslblfontcolor: "Stel de tekstkleur in van het label voor de totale voortgang van prestaties in de meldingskaart",
+        notifycardprogressnumfontcolor: "Stel de kleur in van het percentage voor de totale voortgang van prestaties in de meldingskaart",
+        notifycardshortcutbtncolor: "Stel de achtergrondkleur in van de sneltoetsknop in de meldingskaart",
+        notifycardshortcutbtnkeycolor: "Stel de achtergrondkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven",
+        notifycardshortcutbtnfontcolor: "Stel de tekstkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven"
     },
     update: {
         updateavailable: "Update beschikbaar",

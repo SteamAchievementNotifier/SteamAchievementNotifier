@@ -313,7 +313,13 @@ declare interface Customisation {
     customtextunlockmsg: string,
     customtexttitle: string,
     customtextdesc: string,
+    customtextnotifycardprogresslbl: string,
     scrollrepeat: number,
+    notifycardprogresslblfontcolor: string,
+    notifycardprogressnumfontcolor: string,
+    notifycardshortcutbtncolor: string,
+    notifycardshortcutbtnkeycolor: string,
+    notifycardshortcutbtnfontcolor: string,
     usertheme: UserTheme[],
     [key: string]: string | number | boolean | object | null
 }
@@ -477,7 +483,9 @@ declare interface BuildNotifyInfo {
     desc: string,
     icon: string,
     percent: PercentInfo,
-    hidden: boolean
+    hidden: boolean,
+    notifycardprogresslbl: string,
+    notifycardprogressnum: string
 }
 
 declare interface Positions {

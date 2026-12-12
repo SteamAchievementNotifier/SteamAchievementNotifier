@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Odblokowany/całkowity procent"
         },
         customtextvarsset: "Nazwa zestawu osiągnięć",
-        customtextvarsplat: `Wiadomość "$gamecomplete"`
+        customtextvarsplat: `Wiadomość "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Całkowity postęp osiągnięć"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Tryb przepełnienia",
                 ellipsis: "Wielokropek",
                 scroll: "Przewijanie",
-                setplat: "Powiadomienia o ukończeniu w 100%"
+                setplat: "Powiadomienia o ukończeniu w 100%",
+                notifycard: "Karty powiadomień",
+                notifycardshortcut: "Skrót karty"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Komunikat odblokowania",
                 customtexttitle: "Tytuł osiągnięcia",
                 customtextdesc: "Opis osiągnięcia",
+                customtextnotifycardprogresslbl: "Etykieta postępu karty",
                 scrollrepeat: "Powtarzanie przewijania"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Skala Cienia Czcionki",
                 fontshadowx: "Przesunięcie Poziome",
                 fontshadowy: "Przesunięcie Pionowe",
-                decorationshadow: "Cień dekoracji"
+                decorationshadow: "Cień dekoracji",
+                notifycardprogresslblfontcolor: "Etykieta postępu karty",
+                notifycardprogressnumfontcolor: "Procent postępu karty",
+                notifycardshortcutbtncolor: "Kolor przycisku karty",
+                notifycardshortcutbtnkeycolor: "Kolor klawiszy karty",
+                notifycardshortcutbtnfontcolor: "Kolor czcionki karty"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Ustaw niestandardowy komunikat wyświetlany w elemencie Komunikat odblokowania<br><br><span class="ttdesc">Ta opcja będzie ukryta, gdy Dostosowywanie > Ustawienie wstępne > Elementy powiadomień > Komunikat odblokowania będzie wyłączone</span>`,
         customtexttitle: `Ustaw niestandardowy komunikat wyświetlany w elemencie Tytuł osiągnięcia<br><br><span class="ttdesc">Ta opcja będzie ukryta, gdy Dostosowywanie > Ustawienie wstępne > Elementy powiadomień > Tytuł osiągnięcia będzie wyłączone</span>`,
         customtextdesc: `Ustaw niestandardowy komunikat wyświetlany w elemencie Opis osiągnięcia<br><br><span class="ttdesc">Ta opcja będzie ukryta, gdy Dostosowywanie > Ustawienie wstępne > Elementy powiadomień > Opis osiągnięcia będzie wyłączone</span>`,
+        customtextnotifycardprogresslbl: `Ustaw własny komunikat wyświetlany jako etykieta całkowitego postępu osiągnięć na karcie powiadomienia<br><br><span class="ttdesc">Ta opcja będzie ukryta, gdy Ustawienia > Powiadomienia > Karty powiadomień będzie wyłączone</span>`,
         notifylinemode: "Ustaw maksymalną liczbę wierszy tekstu wyświetlanych w powiadomieniach",
         notifyoverflow: "Ustaw sposób obsługi tekstu wykraczającego poza dostępny obszar w powiadomieniach",
         scrollrepeat: `Ustaw, ile razy nadmiarowy tekst będzie przewijany, gdy powiadomienie jest widoczne na ekranie<br><br><span class="ttdesc">Szybkość przewijania zależy od czasu wyświetlania, ale wyższe wartości powtórzeń mogą nie być odpowiednie dla wszystkich presetów</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Wybierz podtyp powiadomienia <span class="hl">100%</span> do dostosowania<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Gra</span>: Powiadomienie wyświetlane po odblokowaniu wszystkich osiągnięć w grze</li><li><span class="hl">Zestaw</span>: Powiadomienie wyświetlane po odblokowaniu wszystkich osiągnięć w pojedynczym zestawie osiągnięć</li></ul></span>`,
         plugins: `Włącz obsługę ładowania wtyczek w aplikacji<br><br><span class="ttdesc">Wtyczki rozszerzają funkcjonalność aplikacji, umożliwiając śledzenie osiągnięć i wyświetlanie powiadomień dla innych platform i gier</span>`,
         loadplugin: "Załaduj wtyczkę z dysku i rozpakuj ją do katalogu wtyczek aplikacji",
-        ratestconnection: "Przetestuj połączenie z API RetroAchievements przy użyciu podanych danych logowania"
+        ratestconnection: "Przetestuj połączenie z API RetroAchievements przy użyciu podanych danych logowania",
+        notifycard: `Rozwiń bieżące powiadomienie do widoku „karty” za pomocą skrótu klawiaturowego<br><br><span class="ttdesc">Bieżące powiadomienie zostanie wstrzymane na ekranie do momentu ponownego naciśnięcia określonego skrótu klawiaturowego</span><br><br><span class="ttdesc">Ta opcja będzie dostępna tylko wtedy, gdy <span class="hl">Maksymalna liczba powiadomień</span> jest ustawiona na 1</span>`,
+        notifycardshortcut: `Określ skrót klawiaturowy służący do rozwijania bieżącego powiadomienia do widoku „karty” lub zamykania aktywnej karty powiadomienia`,
+        notifycardprogresslblfontcolor: "Ustaw kolor etykiety tekstowej całkowitego postępu osiągnięć na karcie powiadomienia",
+        notifycardprogressnumfontcolor: "Ustaw kolor wartości procentowej całkowitego postępu osiągnięć na karcie powiadomienia",
+        notifycardshortcutbtncolor: "Ustaw kolor tła przycisku skrótu na karcie powiadomienia",
+        notifycardshortcutbtnkeycolor: "Ustaw kolor tła klawiszy wyświetlanych wewnątrz przycisku skrótu na karcie powiadomienia",
+        notifycardshortcutbtnfontcolor: "Ustaw kolor czcionki klawiszy wyświetlanych wewnątrz przycisku skrótu na karcie powiadomienia"
     },
     update: {
         updateavailable: "Dostępna aktualizacja",

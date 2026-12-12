@@ -34,10 +34,11 @@ const allow: Record<string,string[]> = {
 
 export const utils = {
     game: {
-        createinfo: (gameinfo: { gamename: string, appid: number, pollrate: number },event: "started" | "exited") => [
+        createinfo: (gameinfo: { gamename: string, appid: number, pollrate: number, switched?: number },event: "started" | "exited" | "switched") => [
             `Game process ${event}:\n`,
             `gamename: ${gameinfo.gamename}`,
             `appid: ${gameinfo.appid}`,
+            ...(event === "switched" && gameinfo.switched ? [`switched: ${gameinfo.switched}`] : []),
             `pollrate: ${gameinfo.pollrate}ms`,
         ].join("\n- ")
     },

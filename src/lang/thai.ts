@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "เปอร์เซ็นต์ที่ปลดล็อก/ทั้งหมด"
         },
         customtextvarsset: "ชื่อชุดความสำเร็จ",
-        customtextvarsplat: `ข้อความ "$gamecomplete"`
+        customtextvarsplat: `ข้อความ "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "ความคืบหน้าความสำเร็จทั้งหมด"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "โหมดข้อความล้น",
                 ellipsis: "จุดไข่ปลา",
                 scroll: "เลื่อน",
-                setplat: "การแจ้งเตือนเมื่อเล่นเกมครบ 100%"
+                setplat: "การแจ้งเตือนเมื่อเล่นเกมครบ 100%",
+                notifycard: "การ์ดการแจ้งเตือน",
+                notifycardshortcut: "ปุ่มลัดการ์ด"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "ข้อความปลดล็อก",
                 customtexttitle: "ชื่อความสำเร็จ",
                 customtextdesc: "คำอธิบายความสำเร็จ",
+                customtextnotifycardprogresslbl: "ป้ายกำกับความคืบหน้าการ์ด",
                 scrollrepeat: "จำนวนครั้งในการเลื่อนซ้ำ"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "ขนาดเงาของฟอนต์",
                 fontshadowx: "การเลื่อนแนวนอน",
                 fontshadowy: "การเลื่อนแนวตั้ง",
-                decorationshadow: "เงาตกแต่ง"
+                decorationshadow: "เงาตกแต่ง",
+                notifycardprogresslblfontcolor: "สีป้ายกำกับความคืบหน้าการ์ด",
+                notifycardprogressnumfontcolor: "สีเปอร์เซ็นต์ความคืบหน้าการ์ด",
+                notifycardshortcutbtncolor: "สีปุ่มการ์ด",
+                notifycardshortcutbtnkeycolor: "สีปุ่มคีย์การ์ด",
+                notifycardshortcutbtnfontcolor: "สีตัวอักษรการ์ด"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบข้อความปลดล็อก<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > ข้อความปลดล็อก ถูกปิดใช้งาน</span>`,
         customtexttitle: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบชื่อความสำเร็จ<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > ชื่อความสำเร็จ ถูกปิดใช้งาน</span>`,
         customtextdesc: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบคำอธิบายความสำเร็จ<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > คำอธิบายความสำเร็จ ถูกปิดใช้งาน</span>`,
+        customtextnotifycardprogresslbl: `กำหนดข้อความที่กำหนดเองเพื่อแสดงเป็นป้ายกำกับความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อปิดใช้งาน การตั้งค่า > การแจ้งเตือน > การ์ดการแจ้งเตือน</span>`,
         notifylinemode: "กำหนดจำนวนบรรทัดข้อความสูงสุดที่จะแสดงในการแจ้งเตือน",
         notifyoverflow: "กำหนดวิธีจัดการข้อความที่ยาวเกินพื้นที่ในการแจ้งเตือน",
         scrollrepeat: `กำหนดจำนวนครั้งที่ข้อความส่วนเกินจะเลื่อนขณะที่การแจ้งเตือนแสดงอยู่บนหน้าจอ<br><br><span class="ttdesc">ความเร็วในการเลื่อนขึ้นอยู่กับระยะเวลาแสดงผล แต่ค่าการเลื่อนซ้ำที่สูงอาจไม่เหมาะกับค่าที่ตั้งไว้ล่วงหน้าบางรูปแบบ</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `เลือกประเภทย่อยของการแจ้งเตือน <span class="hl">100%</span> ที่ต้องการปรับแต่ง<br><br><span class="ttdesc" nostar><ul><li><span class="hl">เกม</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในเกมแล้ว</li><li><span class="hl">ชุด</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในชุดความสำเร็จชุดเดียวแล้ว</li></ul></span>`,
         plugins: `เปิดใช้งานการรองรับการโหลดปลั๊กอินภายในแอป<br><br><span class="ttdesc">ปลั๊กอินช่วยเพิ่มความสามารถให้กับแพลตฟอร์ม/เกมอื่น ๆ เพื่อให้สามารถติดตามความสำเร็จและแสดงการแจ้งเตือนภายในแอปได้</span>`,
         loadplugin: "โหลดปลั๊กอินจากดิสก์และแตกไฟล์ไปยังไดเรกทอรีปลั๊กอินของแอป",
-        ratestconnection: "ทดสอบการเชื่อมต่อกับ RetroAchievements API โดยใช้ข้อมูลรับรองที่ระบุ"
+        ratestconnection: "ทดสอบการเชื่อมต่อกับ RetroAchievements API โดยใช้ข้อมูลรับรองที่ระบุ",
+        notifycard: `ขยายการแจ้งเตือนปัจจุบันเป็นมุมมอง "การ์ด" โดยใช้แป้นพิมพ์ลัด<br><br><span class="ttdesc">การแจ้งเตือนปัจจุบันจะหยุดแสดงบนหน้าจอชั่วคราวจนกว่าจะกดแป้นพิมพ์ลัดที่กำหนดอีกครั้ง</span><br><br><span class="ttdesc">ตัวเลือกนี้จะใช้งานได้เมื่อกำหนด <span class="hl">จำนวนการแจ้งเตือนสูงสุด</span> เป็น 1 เท่านั้น</span>`,
+        notifycardshortcut: `กำหนดแป้นพิมพ์ลัดที่ใช้ขยายการแจ้งเตือนปัจจุบันเป็นมุมมอง "การ์ด" หรือปิดการ์ดการแจ้งเตือนที่กำลังแสดงอยู่`,
+        notifycardprogresslblfontcolor: "กำหนดสีของป้ายกำกับข้อความสำหรับความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน",
+        notifycardprogressnumfontcolor: "กำหนดสีของเปอร์เซ็นต์ความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน",
+        notifycardshortcutbtncolor: "กำหนดสีพื้นหลังของปุ่มทางลัดภายในการ์ดการแจ้งเตือน",
+        notifycardshortcutbtnkeycolor: "กำหนดสีพื้นหลังของปุ่มบนแป้นพิมพ์ที่แสดงอยู่ภายในปุ่มทางลัดของการ์ดการแจ้งเตือน",
+        notifycardshortcutbtnfontcolor: "กำหนดสีตัวอักษรของปุ่มบนแป้นพิมพ์ที่แสดงอยู่ภายในปุ่มทางลัดของการ์ดการแจ้งเตือน"
     },
     update: {
         updateavailable: "มีการอัปเดตใหม่",

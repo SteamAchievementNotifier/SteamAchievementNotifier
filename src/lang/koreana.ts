@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "잠금 해제/전체 비율"
         },
         customtextvarsset: "업적 세트 이름",
-        customtextvarsplat: `"$gamecomplete" 메시지`
+        customtextvarsplat: `"$gamecomplete" 메시지`,
+        customtextnotifycardprogresslbl: "전체 도전 과제 진행률"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "오버플로 모드",
                 ellipsis: "줄임표",
                 scroll: "스크롤",
-                setplat: "100% 달성 알림"
+                setplat: "100% 달성 알림",
+                notifycard: "알림 카드",
+                notifycardshortcut: "카드 단축키"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "잠금 해제 메시지",
                 customtexttitle: "업적 제목",
                 customtextdesc: "업적 설명",
+                customtextnotifycardprogresslbl: "카드 진행률 레이블",
                 scrollrepeat: "스크롤 반복"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "폰트 그림자 크기",
                 fontshadowx: "수평 오프셋",
                 fontshadowy: "수직 오프셋",
-                decorationshadow: "장식 그림자"
+                decorationshadow: "장식 그림자",
+                notifycardprogresslblfontcolor: "카드 진행률 레이블",
+                notifycardprogressnumfontcolor: "카드 진행률 백분율",
+                notifycardshortcutbtncolor: "카드 버튼 색상",
+                notifycardshortcutbtnkeycolor: "카드 키 색상",
+                notifycardshortcutbtnfontcolor: "카드 글꼴 색상"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `잠금 해제 메시지 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 잠금 해제 메시지가 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         customtexttitle: `업적 제목 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 업적 제목이 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         customtextdesc: `업적 설명 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 업적 설명이 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
+        customtextnotifycardprogresslbl: `알림 카드 내 전체 도전 과제 진행률의 레이블로 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">설정 > 알림 > 알림 카드가 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         notifylinemode: "알림에 표시할 텍스트의 최대 줄 수를 설정합니다",
         notifyoverflow: "알림에서 텍스트가 넘칠 경우의 동작을 설정합니다",
         scrollrepeat: `알림이 화면에 표시되는 동안 넘치는 텍스트를 스크롤할 횟수를 설정합니다<br><br><span class="ttdesc">스크롤 속도는 표시 시간에 따라 달라지며, 반복 횟수가 너무 높으면 일부 프리셋에 적합하지 않을 수 있습니다</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `사용자 지정할 <span class="hl">100%</span> 알림 하위 유형을 선택하세요<br><br><span class="ttdesc" nostar><ul><li><span class="hl">게임</span>: 게임 내 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li><li><span class="hl">세트</span>: 하나의 도전 과제 세트에 포함된 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li></ul></span>`,
         plugins: `앱 내 플러그인 로드 기능 활성화<br><br><span class="ttdesc">플러그인을 사용하면 다른 플랫폼 및 게임의 업적을 추적하고 앱 내에 알림을 표시할 수 있습니다</span>`,
         loadplugin: "디스크에서 플러그인을 불러와 앱의 플러그인 디렉터리에 압축 해제",
-        ratestconnection: "제공된 인증 정보로 RetroAchievements API 연결 테스트"
+        ratestconnection: "제공된 인증 정보로 RetroAchievements API 연결 테스트",
+        notifycard: `키보드 단축키를 사용하여 현재 알림을 "카드" 보기로 확장합니다<br><br><span class="ttdesc">지정한 키보드 단축키를 다시 누를 때까지 현재 알림이 화면에 일시 정지된 상태로 표시됩니다</span><br><br><span class="ttdesc"><span class="hl">최대 알림 수</span>가 1로 설정된 경우에만 이 옵션을 사용할 수 있습니다</span>`,
+        notifycardshortcut: `현재 알림을 "카드" 보기로 확장하거나 활성 알림 카드를 닫는 데 사용할 키보드 단축키를 지정합니다`,
+        notifycardprogresslblfontcolor: "알림 카드 내 전체 도전 과제 진행률 텍스트 레이블의 색상을 설정합니다",
+        notifycardprogressnumfontcolor: "알림 카드 내 전체 도전 과제 진행률 백분율의 색상을 설정합니다",
+        notifycardshortcutbtncolor: "알림 카드 내 단축키 버튼의 배경색을 설정합니다",
+        notifycardshortcutbtnkeycolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 배경색을 설정합니다",
+        notifycardshortcutbtnfontcolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 글꼴 색상을 설정합니다"
     },
     update: {
         updateavailable: "업데이트 가능",

@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Porcentaje desbloqueado/total"
         },
         customtextvarsset: "Nombre del conjunto de logros",
-        customtextvarsplat: `Mensaje "$gamecomplete"`
+        customtextvarsplat: `Mensaje "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progreso total de logros"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Modo de desbordamiento",
                 ellipsis: "Puntos suspensivos",
                 scroll: "Desplazamiento",
-                setplat: "Notificaciones de finalización al 100%"
+                setplat: "Notificaciones de finalización al 100%",
+                notifycard: "Tarjetas de notificación",
+                notifycardshortcut: "Atajo de tarjeta"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Mensaje de desbloqueo",
                 customtexttitle: "Título del logro",
                 customtextdesc: "Descripción del logro",
+                customtextnotifycardprogresslbl: "Etiqueta de progreso de tarjeta",
                 scrollrepeat: "Repetición del desplazamiento"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Escala de Sombra de Fuente",
                 fontshadowx: "Desplazamiento Horizontal",
                 fontshadowy: "Desplazamiento Vertical",
-                decorationshadow: "Sombra de decoración"
+                decorationshadow: "Sombra de decoración",
+                notifycardprogresslblfontcolor: "Etiqueta de progreso de tarjeta",
+                notifycardprogressnumfontcolor: "Porcentaje de progreso de tarjeta",
+                notifycardshortcutbtncolor: "Color del botón de tarjeta",
+                notifycardshortcutbtnkeycolor: "Color de las teclas de tarjeta",
+                notifycardshortcutbtnfontcolor: "Color de fuente de tarjeta"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Establecer un mensaje personalizado para mostrar dentro del elemento Mensaje de desbloqueo<br><br><span class="ttdesc">Esta opción se ocultará cuando Personalización > Preajuste > Elementos de notificación > Mensaje de desbloqueo esté desactivado</span>`,
         customtexttitle: `Establecer un mensaje personalizado para mostrar dentro del elemento Título del logro<br><br><span class="ttdesc">Esta opción se ocultará cuando Personalización > Preajuste > Elementos de notificación > Título del logro esté desactivado</span>`,
         customtextdesc: `Establecer un mensaje personalizado para mostrar dentro del elemento Descripción del logro<br><br><span class="ttdesc">Esta opción se ocultará cuando Personalización > Preajuste > Elementos de notificación > Descripción del logro esté desactivado</span>`,
+        customtextnotifycardprogresslbl: `Establece un mensaje personalizado que se mostrará como etiqueta del progreso total de logros dentro de la tarjeta de notificación<br><br><span class="ttdesc">Esta opción estará oculta cuando Ajustes > Notificaciones > Tarjetas de notificación esté desactivado</span>`,
         notifylinemode: "Establece el número máximo de líneas de texto que se mostrarán en las notificaciones",
         notifyoverflow: "Establece el comportamiento del texto que se desborda en las notificaciones",
         scrollrepeat: `Establece cuántas veces se desplazará el texto desbordado mientras la notificación esté en pantalla<br><br><span class="ttdesc">La velocidad de desplazamiento depende del tiempo de visualización, pero los valores de repetición más altos pueden no ser adecuados para todos los ajustes preestablecidos</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Selecciona el subtipo de notificación <span class="hl">100%</span> que deseas personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Juego</span>: La notificación que se muestra cuando se desbloquean todos los logros del juego</li><li><span class="hl">Conjunto</span>: La notificación que se muestra cuando se desbloquean todos los logros de un único conjunto de logros</li></ul></span>`,
         plugins: `Habilitar la compatibilidad con la carga de complementos dentro de la aplicación<br><br><span class="ttdesc">Los complementos amplían la funcionalidad de otras plataformas/juegos para realizar un seguimiento de los logros y mostrar notificaciones dentro de la aplicación</span>`,
         loadplugin: "Cargar un complemento desde el disco y extraerlo en el directorio de complementos de la aplicación",
-        ratestconnection: "Probar la conexión a la API de RetroAchievements con las credenciales proporcionadas"
+        ratestconnection: "Probar la conexión a la API de RetroAchievements con las credenciales proporcionadas",
+        notifycard: `Expande la notificación actual a una vista de "tarjeta" mediante un atajo de teclado<br><br><span class="ttdesc">La notificación actual permanecerá pausada en pantalla hasta que se vuelva a pulsar el atajo de teclado especificado</span><br><br><span class="ttdesc">Esta opción solo estará disponible cuando <span class="hl">Máximo de notificaciones</span> esté establecido en 1</span>`,
+        notifycardshortcut: `Especifica el atajo de teclado utilizado para expandir la notificación actual a una vista de "tarjeta" o cerrar una tarjeta de notificación activa`,
+        notifycardprogresslblfontcolor: "Establece el color de la etiqueta de texto del progreso total de logros dentro de la tarjeta de notificación",
+        notifycardprogressnumfontcolor: "Establece el color del porcentaje del progreso total de logros dentro de la tarjeta de notificación",
+        notifycardshortcutbtncolor: "Establece el color de fondo del botón de acceso directo dentro de la tarjeta de notificación",
+        notifycardshortcutbtnkeycolor: "Establece el color de fondo de las teclas mostradas dentro del botón de acceso directo de la tarjeta de notificación",
+        notifycardshortcutbtnfontcolor: "Establece el color de fuente de las teclas mostradas dentro del botón de acceso directo de la tarjeta de notificación"
     },
     update: {
         updateavailable: "Actualización disponible",

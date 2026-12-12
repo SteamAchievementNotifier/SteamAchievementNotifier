@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Feloldott/összes százalék"
         },
         customtextvarsset: "Achievement készlet neve",
-        customtextvarsplat: `"$gamecomplete" üzenet`
+        customtextvarsplat: `"$gamecomplete" üzenet`,
+        customtextnotifycardprogresslbl: "Teljes eredményhaladás"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Túlcsordulási mód",
                 ellipsis: "Három pont",
                 scroll: "Görgetés",
-                setplat: "100%-os értesítések"
+                setplat: "100%-os értesítések",
+                notifycard: "Értesítési kártyák",
+                notifycardshortcut: "Kártya gyorsbillentyű"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Feloldási üzenet",
                 customtexttitle: "Teljesítmény címe",
                 customtextdesc: "Teljesítmény leírása",
+                customtextnotifycardprogresslbl: "Kártya előrehaladásának címkéje",
                 scrollrepeat: "Görgetés ismétlése"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Betűárnyék mérete",
                 fontshadowx: "Vízszintes eltolás",
                 fontshadowy: "Függőleges eltolás",
-                decorationshadow: "Dekoráció árnyéka"
+                decorationshadow: "Dekoráció árnyéka",
+                notifycardprogresslblfontcolor: "Kártya előrehaladási címkéje",
+                notifycardprogressnumfontcolor: "Kártya előrehaladási százaléka",
+                notifycardshortcutbtncolor: "Kártyagomb színe",
+                notifycardshortcutbtnkeycolor: "Kártya billentyűszíne",
+                notifycardshortcutbtnfontcolor: "Kártya betűszíne"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Az Feloldási üzenet elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Feloldási üzenet le van tiltva</span>`,
         customtexttitle: `A Teljesítmény címe elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Teljesítmény címe le van tiltva</span>`,
         customtextdesc: `A Teljesítmény leírása elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Teljesítmény leírása le van tiltva</span>`,
+        customtextnotifycardprogresslbl: `Egyéni üzenet beállítása, amely a teljes achievement előrehaladás címkéjeként jelenik meg az értesítési kártyán<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Beállítások > Értesítések > Értesítési kártyák opció le van tiltva</span>`,
         notifylinemode: "Az értesítésekben megjelenítendő szövegsorok maximális számának beállítása",
         notifyoverflow: "Az értesítésekben túlcsorduló szöveg viselkedésének beállítása",
         scrollrepeat: `Annak beállítása, hogy a túlcsorduló szöveg hányszor görgessen, amíg az értesítés a képernyőn látható<br><br><span class="ttdesc">A görgetési sebesség a megjelenítési időtől függ, de a magasabb ismétlési értékek nem feltétlenül megfelelőek minden előbeállításhoz</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Válaszd ki a testreszabni kívánt <span class="hl">100%-os</span> értesítés altípusát<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Játék</span>: Az értesítés akkor jelenik meg, amikor a játék összes achievementje feloldásra került</li><li><span class="hl">Készlet</span>: Az értesítés akkor jelenik meg, amikor egy adott achievement készlet összes achievementje feloldásra került</li></ul></span>`,
         plugins: `A beépülő modulok alkalmazáson belüli betöltésének engedélyezése<br><br><span class="ttdesc">A bővítmények kiterjesztik az alkalmazás funkcionalitását, lehetővé téve más platformok és játékok esetében az eredmények követését és az értesítések megjelenítését</span>`,
         loadplugin: "Bővítmény betöltése a lemezről és kibontása az alkalmazás bővítménykönyvtárába",
-        ratestconnection: "Kapcsolat tesztelése a RetroAchievements API-val a megadott hitelesítő adatokkal"
+        ratestconnection: "Kapcsolat tesztelése a RetroAchievements API-val a megadott hitelesítő adatokkal",
+        notifycard: `Az aktuális értesítés kibontása "kártya" nézetbe egy billentyűparancs segítségével<br><br><span class="ttdesc">Az aktuális értesítés a képernyőn marad szüneteltetve, amíg a megadott billentyűparancsot újra meg nem nyomják</span><br><br><span class="ttdesc">Ez a beállítás csak akkor lesz elérhető, ha a <span class="hl">Maximális értesítések</span> értéke 1</span>`,
+        notifycardshortcut: `A billentyűparancs megadása, amellyel az aktuális értesítés "kártya" nézetbe bontható ki, vagy egy aktív értesítési kártya bezárható`,
+        notifycardprogresslblfontcolor: "A teljes achievement előrehaladás címkéjének színének beállítása az értesítési kártyán",
+        notifycardprogressnumfontcolor: "A teljes achievement előrehaladás százalékának színének beállítása az értesítési kártyán",
+        notifycardshortcutbtncolor: "Az értesítési kártyán található gyorsbillentyűgomb háttérszínének beállítása",
+        notifycardshortcutbtnkeycolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk háttérszínének beállítása",
+        notifycardshortcutbtnfontcolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk betűszínének beállítása"
     },
     update: {
         updateavailable: "Frissítés elérhető",

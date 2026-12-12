@@ -14,7 +14,7 @@ const hiddenelems = [
 ]
 
 let notifyid: number = -1
-let carddata: { title: string, desc: string, icon: string, gameicon: string } | null = null
+let carddata: { title: string, desc: string, icon: string, gameicon: string, notifycardprogresslbl: string, notifycardprogressnum: string  } | null = null
 const paused = new Set<CSSAnimation>()
 
 const notifyhelper = {
@@ -179,7 +179,6 @@ const notifyhelper = {
                 ["--bgimgbrightness",`${customisation.bgimgbrightness}%`],
                 ["--brightness",`${customisation.brightness}%`],
                 ["--roundness",`${(customisation.roundness / 4) * (customisation.scale / 100)}px`],
-                // ["--fontsize", `${(customisation.usecustomfontsizes ? 1 : customisation.fontsize / 100) * fontsizescalefactor}`],
                 ["--fontsize", `${customisation.usecustomfontsizes ? 1 : customisation.fontsize / 100}`],
                 ["--opacity", `${customisation.opacity / 100}`],
                 ["--iconroundness",customisation.iconroundness === 100 ? "50%" : `${(customisation.iconroundness / 6) * (customisation.scale / 100)}px`],
@@ -187,6 +186,7 @@ const notifyhelper = {
                 ["--fontshadow",customisation.fontshadow ? `drop-shadow(${customisation.fontshadowx}px ${customisation.fontshadowy}px ${(customisation.scale / 100) * customisation.fontshadowscale}px ${customisation.fontshadowcolor}) `.repeat(3) : "none"],
                 ["--logo",getcustomicon("logo")],
                 ["--decoration",getcustomicon("decoration")],
+                ["--notifycarddecoration",getcustomicon("decoration") || getcustomicon("logo")],
                 ["--decorationdisplaytype","block"],
                 ["--gs",customisation.usepercent ? (percent.isplat ? "100" : percent.value.toFixed(1)) : `${getpercent()}`],
                 ["--unit",customisation.usepercent ? "%" : (customisation.preset === "epicgames" ? " XP" : (customisation.preset === "xbox360" || customisation.preset === "gfwl" ? "G" : ""))],
@@ -214,15 +214,14 @@ const notifyhelper = {
                 ["--iconanimcolor",`${customisation.iconanimcolor}`],
                 ["--logoscale",`${customisation.logoscale / 100}`],
                 ["--decorationscale",`${customisation.decorationscale / 100}`],
-                // ["--unlockmsgfontsize",`${((customisation.usecustomfontsizes ? customisation.unlockmsgfontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
-                // ["--titlefontsize",`${((customisation.usecustomfontsizes ? customisation.titlefontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
-                // ["--descfontsize",`${((customisation.usecustomfontsizes ? customisation.descfontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
                 ["--unlockmsgfontsize",`${(customisation.usecustomfontsizes ? customisation.unlockmsgfontsize : customisation.fontsize) / 100}`],
                 ["--titlefontsize",`${(customisation.usecustomfontsizes ? customisation.titlefontsize : customisation.fontsize) / 100}`],
                 ["--descfontsize",`${(customisation.usecustomfontsizes ? customisation.descfontsize : customisation.fontsize) / 100}`],
                 ["--unlockmsgfontcolor",`${customisation.usecustomfontcolors ? customisation.unlockmsgfontcolor : customisation.fontcolor}`],
                 ["--titlefontcolor",`${customisation.usecustomfontcolors ? customisation.titlefontcolor : customisation.fontcolor}`],
                 ["--descfontcolor",`${customisation.usecustomfontcolors ? customisation.descfontcolor : customisation.fontcolor}`],
+                ["--notifycardprogresslblfontcolor",`${customisation.usecustomfontcolors ? customisation.notifycardprogresslblfontcolor : customisation.fontcolor}`],
+                ["--notifycardprogressnumfontcolor",`${customisation.usecustomfontcolors ? customisation.notifycardprogressnumfontcolor : customisation.fontcolor}`],
                 ["--iconborder",customisation.showiconborder ? `url('${(!customisation.iconborderrarity ? customisation.iconborderimg : (percent.value > percent.semirarity ? customisation.iconborderimgbronze : (percent.value <= percent.semirarity && percent.value > percent.rarity ? customisation.iconborderimgsilver : customisation.iconborderimg)))}')` : ""],
                 ["--iconborderpos",`${customisation.iconborderpos === "back" ? -1 : 99}`],
                 ["--iconborderscale",`${customisation.iconborderscale / 100}`],
@@ -397,6 +396,8 @@ const notifyhelper = {
         // `textContent` (not `innerHTML`) so achievement text can never be parsed as markup
         notifycard.querySelector("#notifycard_title")!.textContent = data.title
         notifycard.querySelector("#notifycard_desc")!.textContent = data.desc
+        notifycard.querySelector("#notifycard_progresslbl")!.textContent = data.notifycardprogresslbl
+        notifycard.querySelector("#notifycard_progressnum")!.textContent = data.notifycardprogressnum
 
         const cssurl = (url: string) => `url("${url.replace(/\\/g,"/").replace(/"/g,"%22")}")`
         ;(notifycard.querySelector("#notifycard_achicon") as HTMLElement).style.setProperty("--icon",cssurl(data.icon))
@@ -411,7 +412,7 @@ try {
     document.body.addEventListener("animationend",({ animationName }) => animationName === "animend" && ipcRenderer.send(`animend_${notifyid}`,notifyid))
     
     ipcRenderer.on("notify",async (event,obj: Info,id: number) => {
-        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra, notifycard } = obj
+        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden, notifycardprogresslbl, notifycardprogressnum }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra, notifycard } = obj
         notifyid = id // Store globally to access in "notifyfinished" IPC event
     
         try {
@@ -425,6 +426,8 @@ try {
                 carddata = {
                     title,
                     desc,
+                    notifycardprogresslbl,
+                    notifycardprogressnum,
                     icon,
                     gameicon: (!ra && !appid) ? "../img/gameicon.png" : ((await notifyhelper.convertICO(gamearticon,temp)) || gamearticon)
                 }

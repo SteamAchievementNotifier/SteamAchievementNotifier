@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Procentaj deblocat/total"
         },
         customtextvarsset: "Numele setului de realizări",
-        customtextvarsplat: `Mesaj "$gamecomplete"`
+        customtextvarsplat: `Mesaj "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progresul total al realizărilor"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Modul de depășire",
                 ellipsis: "Puncte de suspensie",
                 scroll: "Derulare",
-                setplat: "Notificări de completare 100%"
+                setplat: "Notificări de completare 100%",
+                notifycard: "Carduri de notificare",
+                notifycardshortcut: "Scurtătură pentru card"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Mesaj de deblocare",
                 customtexttitle: "Titlul realizării",
                 customtextdesc: "Descrierea realizării",
+                customtextnotifycardprogresslbl: "Etichetă progres card",
                 scrollrepeat: "Repetarea derulării"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Scara Umbră Font",
                 fontshadowx: "Deplasare orizontală",
                 fontshadowy: "Deplasare verticală",
-                decorationshadow: "Umbră decorativă"
+                decorationshadow: "Umbră decorativă",
+                notifycardprogresslblfontcolor: "Etichetă progres card",
+                notifycardprogressnumfontcolor: "Procent progres card",
+                notifycardshortcutbtncolor: "Culoare buton card",
+                notifycardshortcutbtnkeycolor: "Culoare taste card",
+                notifycardshortcutbtnfontcolor: "Culoare text card"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Setează un mesaj personalizat care va fi afișat în elementul Mesaj de deblocare<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Mesaj de deblocare este dezactivat</span>`,
         customtexttitle: `Setează un mesaj personalizat care va fi afișat în elementul Titlul realizării<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Titlul realizării este dezactivat</span>`,
         customtextdesc: `Setează un mesaj personalizat care va fi afișat în elementul Descrierea realizării<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Descrierea realizării este dezactivat</span>`,
+        customtextnotifycardprogresslbl: `Setează un mesaj personalizat care va fi afișat ca etichetă pentru progresul total al realizărilor în cadrul cardului de notificare<br><br><span class="ttdesc">Această opțiune va fi ascunsă când Setări > Notificări > Carduri de notificare este dezactivată</span>`,
         notifylinemode: "Setează numărul maxim de linii de text afișate în notificări",
         notifyoverflow: "Setează comportamentul textului care depășește spațiul disponibil în notificări",
         scrollrepeat: `Setează de câte ori va derula textul care depășește spațiul disponibil cât timp notificarea este afișată pe ecran<br><br><span class="ttdesc">Viteza de derulare depinde de timpul de afișare, însă valorile mai mari ale repetării pot să nu fie potrivite pentru toate presetările</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Selectează subtipul notificării de <span class="hl">100%</span> pentru personalizare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Joc</span>: Notificarea afișată atunci când toate realizările din joc sunt deblocate</li><li><span class="hl">Set</span>: Notificarea afișată atunci când toate realizările dintr-un singur set sunt deblocate</li></ul></span>`,
         plugins: `Activează suportul pentru încărcarea pluginurilor în aplicație<br><br><span class="ttdesc">Pluginurile extind funcționalitatea aplicației, permițând urmărirea realizărilor și afișarea notificărilor pentru alte platforme și jocuri în cadrul aplicației</span>`,
         loadplugin: "Încarcă un plugin de pe disc și extrage-l în directorul de pluginuri al aplicației",
-        ratestconnection: "Testează conexiunea la API-ul RetroAchievements folosind datele de autentificare furnizate"
+        ratestconnection: "Testează conexiunea la API-ul RetroAchievements folosind datele de autentificare furnizate",
+        notifycard: `Extinde notificarea curentă într-o vizualizare de tip „card” folosind o comandă rapidă de la tastatură<br><br><span class="ttdesc">Notificarea curentă va fi pusă în pauză pe ecran până când comanda rapidă specificată este apăsată din nou</span><br><br><span class="ttdesc">Această opțiune va fi disponibilă numai când <span class="hl">Numărul maxim de notificări</span> este setat la 1</span>`,
+        notifycardshortcut: `Specifică comanda rapidă de la tastatură utilizată pentru a extinde notificarea curentă într-o vizualizare de tip „card” sau pentru a închide un card de notificare activ`,
+        notifycardprogresslblfontcolor: "Setează culoarea etichetei text pentru progresul total al realizărilor în cadrul cardului de notificare",
+        notifycardprogressnumfontcolor: "Setează culoarea procentului pentru progresul total al realizărilor în cadrul cardului de notificare",
+        notifycardshortcutbtncolor: "Setează culoarea de fundal a butonului de comandă rapidă din cardul de notificare",
+        notifycardshortcutbtnkeycolor: "Setează culoarea de fundal a tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare",
+        notifycardshortcutbtnfontcolor: "Setează culoarea textului tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare"
     },
     update: {
         updateavailable: "Actualizare disponibilă",

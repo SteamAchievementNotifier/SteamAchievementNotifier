@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Avattu/kokonaisprosentti"
         },
         customtextvarsset: "Saavutuskokoelman nimi",
-        customtextvarsplat: `"$gamecomplete"-viesti`
+        customtextvarsplat: `"$gamecomplete"-viesti`,
+        customtextnotifycardprogresslbl: "Saavutusten kokonaist edistyminen"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Ylivuototila",
                 ellipsis: "Kolme pistettä",
                 scroll: "Vieritys",
-                setplat: "100 %:n suoritusilmoitukset"
+                setplat: "100 %:n suoritusilmoitukset",
+                notifycard: "Ilmoituskortit",
+                notifycardshortcut: "Kortin pikanäppäin"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Avausviesti",
                 customtexttitle: "Saavutuksen otsikko",
                 customtextdesc: "Saavutuksen kuvaus",
+                customtextnotifycardprogresslbl: "Kortin edistymisen otsikko",
                 scrollrepeat: "Vierityksen toisto"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Fontin varjon skaala",
                 fontshadowx: "Vaakasuora Siirtymä",
                 fontshadowy: "Pystysuora Siirtymä",
-                decorationshadow: "Koristeen varjo"
+                decorationshadow: "Koristeen varjo",
+                notifycardprogresslblfontcolor: "Kortin edistymisen otsikko",
+                notifycardprogressnumfontcolor: "Kortin edistymisprosentti",
+                notifycardshortcutbtncolor: "Korttipainikkeen väri",
+                notifycardshortcutbtnkeycolor: "Kortin näppäinten väri",
+                notifycardshortcutbtnfontcolor: "Kortin tekstin väri"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Määritä mukautettu viesti, joka näytetään Avausviesti-elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Avausviesti on poistettu käytöstä</span>`,
         customtexttitle: `Määritä mukautettu viesti, joka näytetään Saavutuksen otsikko -elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Saavutuksen otsikko on poistettu käytöstä</span>`,
         customtextdesc: `Määritä mukautettu viesti, joka näytetään Saavutuksen kuvaus -elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Saavutuksen kuvaus on poistettu käytöstä</span>`,
+        customtextnotifycardprogresslbl: `Aseta mukautettu viesti, joka näytetään ilmoituskortissa saavutusten kokonaisedistymisen otsikkona<br><br><span class="ttdesc">Tämä asetus piilotetaan, kun Asetukset > Ilmoitukset > Ilmoituskortit on poistettu käytöstä</span>`,
         notifylinemode: "Määritä ilmoituksissa näytettävien tekstirivien enimmäismäärä",
         notifyoverflow: "Määritä, miten ilmoitusten ylivuotava teksti käsitellään",
         scrollrepeat: `Määritä, kuinka monta kertaa ylivuotavaa tekstiä vieritetään ilmoituksen ollessa näytöllä<br><br><span class="ttdesc">Vieritysnopeus riippuu näyttöajasta, mutta suuremmat toistoarvot eivät välttämättä sovi kaikkiin esiasetuksiin</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Valitse mukautettava <span class="hl">100%</span>-ilmoituksen alatyyppi<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Peli</span>: Ilmoitus, joka näytetään, kun kaikki pelin saavutukset on avattu</li><li><span class="hl">Sarja</span>: Ilmoitus, joka näytetään, kun kaikki yhden saavutusjoukon saavutukset on avattu</li></ul></span>`,
         plugins: `Ota käyttöön sovelluksen sisäisten liitännäisten lataustuki<br><br><span class="ttdesc">Liitännäiset laajentavat toimintoja muille alustoille/peleille mahdollistaen saavutusten seurannan ja ilmoitusten näyttämisen sovelluksessa</span>`,
         loadplugin: "Lataa liitännäinen levyltä ja pura se sovelluksen liitännäishakemistoon",
-        ratestconnection: "Testaa yhteys RetroAchievements-rajapintaan annetuilla kirjautumistiedoilla"
+        ratestconnection: "Testaa yhteys RetroAchievements-rajapintaan annetuilla kirjautumistiedoilla",
+        notifycard: `Laajenna nykyinen ilmoitus "korttinäkymäksi" pikanäppäimellä<br><br><span class="ttdesc">Nykyinen ilmoitus pysyy näytöllä keskeytettynä, kunnes määritettyä pikanäppäintä painetaan uudelleen</span><br><br><span class="ttdesc">Tämä asetus on käytettävissä vain, kun <span class="hl">Ilmoitusten enimmäismäärä</span> on asetettu arvoon 1</span>`,
+        notifycardshortcut: `Määritä pikanäppäin, jolla nykyinen ilmoitus laajennetaan "korttinäkymäksi" tai aktiivinen ilmoituskortti suljetaan`,
+        notifycardprogresslblfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen tekstin väri",
+        notifycardprogressnumfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen prosenttiluvun väri",
+        notifycardshortcutbtncolor: "Aseta ilmoituskortin pikanäppäinpainikkeen taustaväri",
+        notifycardshortcutbtnkeycolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten taustaväri",
+        notifycardshortcutbtnfontcolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten tekstin väri"
     },
     update: {
         updateavailable: "Päivitys saatavilla",

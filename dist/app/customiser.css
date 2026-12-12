@@ -111,7 +111,9 @@ body:not([plat]) .opt:has(input#platcustomtext),
 .optcont:has(.sub > input[type="checkbox"][id^="usegametitle"]:checked) > .opt > .sub:has(input[type="checkbox"][id^="usegametitle"]:not(:checked)),
 #elemselector:has(select#unlockmsg > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextunlockmsg),
 #elemselector:has(select#title > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtexttitle),
-#elemselector:has(select#desc > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextdesc) {
+#elemselector:has(select#desc > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextdesc),
+body:not([notifycard]) #customisercontent .opt:has(> [id^="notifycard"]),
+body:not([notifycard]) #customisercontent .opt:has(> [id^="customtextnotifycard"]) {
     display: none;
 }
 

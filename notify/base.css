@@ -54,19 +54,21 @@
     --unlockmsgfontcolor: #ffffff;
     --titlefontcolor: #ffffff;
     --descfontcolor: #ffffff;
+    --notifycardprogresslblfontcolor: #ffffff;
+    --notifycardprogressnumfontcolor: #ffffff;
     --ssimg: url("../img/santextlogobg.png");
     font-size: clamp(0.05rem,0.05rem + 3vmax,12.5rem);
     line-height: 1;
     --scrollstart: calc(var(--transition) * 3);
     --scrollend: calc(var(--displaytime) - var(--transition) * 4);
-    --cardpad: calc(25px * var(--scale));
-    --cardpadx: var(--cardpad);
-    --cardpady: var(--cardpad);
-    --cardscale: 1;
-    --cardtransition: calc(var(--transition) / 2);
+    --notifycardpad: calc(25px * var(--scale));
+    --notifycardpadx: var(--notifycardpad);
+    --notifycardpady: var(--notifycardpad);
+    --notifycardscale: 1;
+    --notifycardtransition: calc(var(--transition) / 2);
     --shortcutbtncolor: #bbbbbb;
     --shortcutbtnkeycolor: #dddddd;
-    --shortcutbtnfontcolor: var(--bggrey);
+    --shortcutbtnfontcolor: #161616;
 }
 
 html,
@@ -568,7 +570,7 @@ body[scrollmode]:not([ss]) #achcontent > span {
 }
 
 /* :root {
-    --cardtransition: calc(var(--transition) * 10);
+    --notifycardtransition: calc(var(--transition) * 10);
 } */
 
 /* body {
@@ -584,7 +586,7 @@ body {
 }
 
 body[paused][notifycard] .wrapper#outerwrapper {
-    animation: cardfadeout var(--cardtransition) var(--cardtransition) linear forwards !important;
+    animation: cardfadeout var(--notifycardtransition) var(--notifycardtransition) linear forwards !important;
     pointer-events: none;
 }
 
@@ -594,38 +596,20 @@ body[paused][notifycard] .wrapper#outerwrapper {
 
 body[animdir="up"] {
     align-content: end;
-    padding-bottom: var(--cardpady);
+    padding-bottom: var(--notifycardpady);
 }
 
 body[animdir="down"] {
     align-content: start;
-    padding-top: var(--cardpady);
+    padding-top: var(--notifycardpady);
 }
-
-/* .wrapper#notifycard {
-    position: absolute;
-    grid-template-rows: repeat(3,min-content) 3rem;
-    align-items: center;
-    align-content: space-between;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    width: calc((300px * var(--scale)) * var(--cardscale));
-    height: var(--notifyheight);
-    padding: 1.25rem;
-    background-color: var(--primarycolor);
-    border-radius: var(--roundness);
-    opacity: 0;
-    z-index: -1;
-    overflow: hidden;
-} */
 
 .wrapper#notifycard {
     position: absolute;
     top: 50%;
     left: 50%;
     translate: -50% -50%;
-    width: calc((300px * var(--scale)) * var(--cardscale));
+    width: calc((300px * var(--scale)) * var(--notifycardscale));
     height: var(--notifyheight);
     border-radius: var(--roundness);
     color: var(--fontcolor);
@@ -644,6 +628,7 @@ body[animdir="down"] {
 }
 
 .wrapper#notifycard_cont {
+    box-sizing: border-box;
     display: grid;
     grid-template-rows: repeat(3,min-content) 3rem;
     align-items: center;
@@ -651,30 +636,23 @@ body[animdir="down"] {
     width: 100%;
     height: 100%;
     padding: 1.25rem;
-    box-sizing: border-box;
 }
-
-/* body[notifycard] .wrapper#notifycard {
-    animation:
-        cardfadein var(--cardtransition) linear forwards,
-        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards;
-} */
 
 body[notifycard] .wrapper#notifycard {
     animation:
-        cardfadein var(--cardtransition) linear forwards,
-        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards,
+        cardfadein var(--notifycardtransition) linear forwards,
+        cardexpand var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
         var(--glowanim);
 }
 
 body[notifycard][animdir="up"] .wrapper#notifycard {
     top: auto;
-    bottom: var(--cardpady);
+    bottom: var(--notifycardpady);
     translate: -50% 0;
 }
 
 body[notifycard][animdir="down"] .wrapper#notifycard {
-    top: var(--cardpady);
+    top: var(--notifycardpady);
     translate: -50% 0;
 }
 
@@ -683,7 +661,7 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
 }
 
 @keyframes cardexpand {
-    to { height: calc(99% - var(--cardpady)); }
+    to { height: calc(99% - var(--notifycardpady)); }
 }
 
 .wrapper#notifycard_cont > .wrapper:has(> #notifycard_achicon) {
@@ -701,7 +679,12 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
 
 #notifycard_decoration {
     --size: 1.5rem;
-    background: var(--decoration) center / contain no-repeat;
+    background: var(--notifycarddecoration) center / contain no-repeat;
+    filter: var(--fontshadow);
+}
+
+body[nodecorationshadow] #notifycard_decoration {
+    filter: none;
 }
 
 #notifycard_achicon,
@@ -711,10 +694,19 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
 
 #notifycard_title {
     justify-self: start;
+    color: var(--titlefontcolor);
 }
 
 #notifycard_desc {
     font-size: 1.1rem !important;
+    color: var(--descfontcolor);
+}
+
+#notifycard_title,
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    filter: var(--fontshadow);
 }
 
 .wrapper:has(> #notifycard_gameicon) {
@@ -741,6 +733,11 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
 
 #notifycard_progresslbl {
     grid-column: 1 / -1;
+    color: var(--notifycardprogresslblfontcolor);
+}
+
+#notifycard_progressnum {
+    color: var(--notifycardprogressnumfontcolor);
 }
 
 #notifycard_progresslbl,
@@ -759,6 +756,14 @@ body[notifycard][animdir="down"] .wrapper#notifycard {
     border-radius: calc(100rem * var(--scale));
     color: var(--shortcutbtnfontcolor);
     transition: background-color var(--transition);
+}
+
+#notifycard_shortcutbtn,
+#notifycard_shortcutbtn * {
+  --fontoutline: 0 transparent;
+  --fontshadow: none;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
 }
 
 #notifycard_shortcutbtn:hover {

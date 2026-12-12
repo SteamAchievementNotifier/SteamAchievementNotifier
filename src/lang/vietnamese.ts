@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Tỷ lệ phần trăm đã mở khóa/tổng cộng"
         },
         customtextvarsset: "Tên bộ thành tích",
-        customtextvarsplat: `Thông báo "$gamecomplete"`
+        customtextvarsplat: `Thông báo "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Tiến trình thành tích tổng thể"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Chế độ tràn",
                 ellipsis: "Dấu ba chấm",
                 scroll: "Cuộn",
-                setplat: "Thông báo hoàn thành 100%"
+                setplat: "Thông báo hoàn thành 100%",
+                notifycard: "Thẻ thông báo",
+                notifycardshortcut: "Phím tắt thẻ"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Thông báo mở khóa",
                 customtexttitle: "Tiêu đề thành tích",
                 customtextdesc: "Mô tả thành tích",
+                customtextnotifycardprogresslbl: "Nhãn tiến trình thẻ",
                 scrollrepeat: "Số lần cuộn lặp lại"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Tỷ lệ bóng chữ",
                 fontshadowx: "Độ dịch chuyển ngang",
                 fontshadowy: "Độ dịch chuyển dọc",
-                decorationshadow: "Bóng trang trí"
+                decorationshadow: "Bóng trang trí",
+                notifycardprogresslblfontcolor: "Màu nhãn tiến trình thẻ",
+                notifycardprogressnumfontcolor: "Màu phần trăm tiến trình thẻ",
+                notifycardshortcutbtncolor: "Màu nút thẻ",
+                notifycardshortcutbtnkeycolor: "Màu phím thẻ",
+                notifycardshortcutbtnfontcolor: "Màu chữ thẻ"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Thông báo mở khóa<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Thông báo mở khóa bị tắt</span>`,
         customtexttitle: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Tiêu đề thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Tiêu đề thành tích bị tắt</span>`,
         customtextdesc: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Mô tả thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Mô tả thành tích bị tắt</span>`,
+        customtextnotifycardprogresslbl: `Đặt thông báo tùy chỉnh sẽ được hiển thị làm nhãn cho tiến trình thành tích tổng thể trong thẻ thông báo<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Cài đặt > Thông báo > Thẻ thông báo bị tắt</span>`,
         notifylinemode: "Thiết lập số dòng văn bản tối đa hiển thị trong thông báo",
         notifyoverflow: "Thiết lập cách xử lý văn bản tràn trong thông báo",
         scrollrepeat: `Thiết lập số lần văn bản tràn sẽ cuộn trong khi thông báo đang hiển thị trên màn hình<br><br><span class="ttdesc">Tốc độ cuộn phụ thuộc vào Thời gian hiển thị, nhưng giá trị lặp lại cao có thể không phù hợp với tất cả các cấu hình cài đặt sẵn</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Chọn loại phụ của thông báo <span class="hl">100%</span> để tùy chỉnh<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Trò chơi</span>: Thông báo hiển thị khi tất cả thành tích trong trò chơi đã được mở khóa</li><li><span class="hl">Bộ thành tích</span>: Thông báo hiển thị khi tất cả thành tích trong một bộ thành tích đã được mở khóa</li></ul></span>`,
         plugins: `Bật hỗ trợ tải tiện ích bổ sung trong ứng dụng<br><br><span class="ttdesc">Tiện ích bổ sung mở rộng chức năng cho các nền tảng/trò chơi khác, cho phép theo dõi thành tích và hiển thị thông báo trong ứng dụng</span>`,
         loadplugin: "Tải tiện ích bổ sung từ ổ đĩa và giải nén vào thư mục tiện ích bổ sung của ứng dụng",
-        ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp"
+        ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp",
+        notifycard: `Mở rộng thông báo hiện tại thành dạng xem "thẻ" bằng phím tắt bàn phím<br><br><span class="ttdesc">Thông báo hiện tại sẽ được tạm dừng hiển thị trên màn hình cho đến khi phím tắt bàn phím được chỉ định được nhấn lại</span><br><br><span class="ttdesc">Tùy chọn này chỉ khả dụng khi <span class="hl">Số lượng thông báo tối đa</span> được đặt thành 1</span>`,
+        notifycardshortcut: `Chỉ định phím tắt bàn phím được sử dụng để mở rộng thông báo hiện tại thành dạng xem "thẻ" hoặc đóng thẻ thông báo đang hoạt động`,
+        notifycardprogresslblfontcolor: "Đặt màu cho nhãn văn bản của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardprogressnumfontcolor: "Đặt màu cho tỷ lệ phần trăm của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardshortcutbtncolor: "Đặt màu nền của nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnkeycolor: "Đặt màu nền của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnfontcolor: "Đặt màu chữ của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo"
     },
     update: {
         updateavailable: "Có bản cập nhật mới",

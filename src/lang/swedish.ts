@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Upplåst/total procentandel"
         },
         customtextvarsset: "Namn på prestationsuppsättning",
-        customtextvarsplat: `"$gamecomplete"-meddelande`
+        customtextvarsplat: `"$gamecomplete"-meddelande`,
+        customtextnotifycardprogresslbl: "Totala prestationer"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Överflödesläge",
                 ellipsis: "Ellips",
                 scroll: "Rullning",
-                setplat: "100 % slutförandemeddelanden"
+                setplat: "100 % slutförandemeddelanden",
+                notifycard: "Aviseringskort",
+                notifycardshortcut: "Kortkommando för kort"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Upplåsningsmeddelande",
                 customtexttitle: "Prestationstitel",
                 customtextdesc: "Prestationsbeskrivning",
+                customtextnotifycardprogresslbl: "Förloppsetikett för kort",
                 scrollrepeat: "Upprepad rullning"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Teckensnittets skuggsalning",
                 fontshadowx: "Horisontell förskjutning",
                 fontshadowy: "Vertikal förskjutning",
-                decorationshadow: "Dekorationsskugga"
+                decorationshadow: "Dekorationsskugga",
+                notifycardprogresslblfontcolor: "Färg på kortets förloppsetikett",
+                notifycardprogressnumfontcolor: "Färg på kortets förloppsprocent",
+                notifycardshortcutbtncolor: "Färg på kortets knapp",
+                notifycardshortcutbtnkeycolor: "Färg på kortets tangenter",
+                notifycardshortcutbtnfontcolor: "Teckenfärg på kortet"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Ange ett anpassat meddelande som ska visas i elementet Upplåsningsmeddelande<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Upplåsningsmeddelande är inaktiverat</span>`,
         customtexttitle: `Ange ett anpassat meddelande som ska visas i elementet Prestationstitel<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationstitel är inaktiverat</span>`,
         customtextdesc: `Ange ett anpassat meddelande som ska visas i elementet Prestationsbeskrivning<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationsbeskrivning är inaktiverat</span>`,
+        customtextnotifycardprogresslbl: `Ange ett anpassat meddelande som ska visas som etikett för de totala prestationernas förlopp i aviseringskortet<br><br><span class="ttdesc">Det här alternativet döljs när Inställningar > Aviseringar > Aviseringskort är inaktiverat</span>`,
         notifylinemode: "Ställ in det maximala antalet textrader som ska visas i aviseringar",
         notifyoverflow: "Ställ in hur överflödande text ska hanteras i aviseringar",
         scrollrepeat: `Ställ in hur många gånger överflödande text ska rulla medan aviseringen visas på skärmen<br><br><span class="ttdesc">Rullningshastigheten beror på visningstiden, men högre upprepningsvärden kanske inte passar alla förinställningar</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Välj vilken <span class="hl">100%</span>-aviseringstyp som ska anpassas<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spel</span>: Aviseringen som visas när alla prestationer i spelet har låsts upp</li><li><span class="hl">Set</span>: Aviseringen som visas när alla prestationer i ett enskilt prestationsset har låsts upp</li></ul></span>`,
         plugins: `Aktivera stöd för att läsa in tillägg i appen<br><br><span class="ttdesc">Tillägg utökar funktionaliteten för andra plattformar/spel så att prestationer kan spåras och aviseringar visas i appen</span>`,
         loadplugin: "Läs in ett tillägg från disken och extrahera det till appens tilläggskatalog",
-        ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna"
+        ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna",
+        notifycard: `Expandera den aktuella aviseringen till en "kortvy" med hjälp av ett kortkommando<br><br><span class="ttdesc">Den aktuella aviseringen pausas på skärmen tills det angivna kortkommandot trycks ned igen</span><br><br><span class="ttdesc">Det här alternativet är endast tillgängligt när <span class="hl">Maximalt antal aviseringar</span> är inställt på 1</span>`,
+        notifycardshortcut: `Ange det kortkommando som används för att expandera den aktuella aviseringen till en "kortvy" eller stänga ett aktivt aviseringskort`,
+        notifycardprogresslblfontcolor: "Ange textetikettens färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardprogressnumfontcolor: "Ange procenttalets färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardshortcutbtncolor: "Ange bakgrundsfärgen för genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnkeycolor: "Ange bakgrundsfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnfontcolor: "Ange teckenfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet"
     },
     update: {
         updateavailable: "Uppdatering tillgänglig",

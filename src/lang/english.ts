@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Unlocked/total percentage"
         },
         customtextvarsset: "Achievement set name",
-        customtextvarsplat: `"$gamecomplete" message`
+        customtextvarsplat: `"$gamecomplete" message`,
+        customtextnotifycardprogresslbl: "Total achievement progress"
     },
     app: {
         content: {
@@ -250,7 +251,7 @@ export const translations = {
                 scroll: "Scroll",
                 setplat: "100% Set Notifications",
                 notifycard: "Notification Cards",
-                notifycardshortcut: "Card Shortcut",
+                notifycardshortcut: "Card Shortcut"
             }
         },
         games: {
@@ -438,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Unlock Message",
                 customtexttitle: "Achievement Title",
                 customtextdesc: "Achievement Description",
+                customtextnotifycardprogresslbl: "Card Progress Label",
                 scrollrepeat: "Scroll Repeat"
             }
         },
@@ -524,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Font Shadow Scale",
                 fontshadowx: "Horizontal Offset",
                 fontshadowy: "Vertical Offset",
-                decorationshadow: "Decoration Shadow"
+                decorationshadow: "Decoration Shadow",
+                notifycardprogresslblfontcolor: "Card Progress Label",
+                notifycardprogressnumfontcolor: "Card Progress Percentage",
+                notifycardshortcutbtncolor: "Card Button Color",
+                notifycardshortcutbtnkeycolor: "Card Key Color",
+                notifycardshortcutbtnfontcolor: "Card Font Color"
             }
         },
         icons: {
@@ -926,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Set a custom message to be displayed within the Unlock Message element<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Unlock Message is disabled</span>`,
         customtexttitle: `Set a custom message to be displayed within the Achievement Title element<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Achievement Title is disabled</span>`,
         customtextdesc: `Set a custom message to be displayed within the Achievement Description<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Achievement Description is disabled</span>`,
+        customtextnotifycardprogresslbl: `Set a custom message to be displayed as the label for total achievement progress within the notification card<br><br><span class="ttdesc">This option will be hidden when Settings > Notifications > Notification Cards is disabled</span>`,
         notifylinemode: "Set the maximum number of lines of text to display within notifications",
         notifyoverflow: "Set the behaviour of overflowing text within notifications",
         scrollrepeat: `Set how many times overflowing text will scroll while the notification is onscreen<br><br><span class="ttdesc">Scroll speed is dependent on Display Time, but higher repeat values may not be suitable for all presets</span>`,
@@ -935,7 +943,12 @@ export const translations = {
         loadplugin: "Load a plugin from disk and extract into the app's plugin directory",
         ratestconnection: "Test connection to the RetroAchievements API with the provided credentials",
         notifycard: `Expand the current notification into a "card" view using a keyboard shortcut<br><br><span class="ttdesc">The current notification will be paused onscreen until the specified keyboard shortcut is pressed again</span><br><br><span class="ttdesc">This option will only be available when <span class="hl">Max Notifications</span> is set to 1</span>`,
-        notifycardshortcut: `Specify the keyboard shortcut used to expand the current notification into a "card" view or close an active notification card`
+        notifycardshortcut: `Specify the keyboard shortcut used to expand the current notification into a "card" view or close an active notification card`,
+        notifycardprogresslblfontcolor: "Set the color of the text label for total achievement progress within the notification card",
+        notifycardprogressnumfontcolor: "Set the color of the percentage for total achievement progress within the notification card",
+        notifycardshortcutbtncolor: "Set the background color of the shortcut button within the notification card",
+        notifycardshortcutbtnkeycolor: "Set the background color of the keyboard keys displayed inside the shortcut button within the notification card",
+        notifycardshortcutbtnfontcolor: "Set the font color of the keyboard keys displayed inside the shortcut button within the notification card"
     },
     update: {
         updateavailable: "Update available",

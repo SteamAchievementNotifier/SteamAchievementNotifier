@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "解除済み/合計割合"
         },
         customtextvarsset: "実績セット名",
-        customtextvarsplat: `"$gamecomplete" メッセージ`
+        customtextvarsplat: `"$gamecomplete" メッセージ`,
+        customtextnotifycardprogresslbl: "実績の総合進捗"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "オーバーフローモード",
                 ellipsis: "省略記号",
                 scroll: "スクロール",
-                setplat: "100%達成通知"
+                setplat: "100%達成通知",
+                notifycard: "通知カード",
+                notifycardshortcut: "カードのショートカット"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "解除メッセージ",
                 customtexttitle: "実績タイトル",
                 customtextdesc: "実績の説明",
+                customtextnotifycardprogresslbl: "カード進捗ラベル",
                 scrollrepeat: "スクロールの繰り返し"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "フォントのシャドウスケール",
                 fontshadowx: "水平オフセット",
                 fontshadowy: "垂直オフセット",
-                decorationshadow: "装飾の影"
+                decorationshadow: "装飾の影",
+                notifycardprogresslblfontcolor: "カード進捗ラベル",
+                notifycardprogressnumfontcolor: "カード進捗率",
+                notifycardshortcutbtncolor: "カードボタンの色",
+                notifycardshortcutbtnkeycolor: "カードキーの色",
+                notifycardshortcutbtnfontcolor: "カードのフォント色"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `解除メッセージ要素に表示するカスタムメッセージを設定<br><br><span class="ttdesc">カスタマイズ > プリセット > 通知要素 > 解除メッセージが無効になっている場合、このオプションは非表示になります</span>`,
         customtexttitle: `実績タイトル要素に表示するカスタムメッセージを設定<br><br><span class="ttdesc">カスタマイズ > プリセット > 通知要素 > 実績タイトルが無効になっている場合、このオプションは非表示になります</span>`,
         customtextdesc: `実績の説明要素に表示するカスタムメッセージを設定<br><br><span class="ttdesc">カスタマイズ > プリセット > 通知要素 > 実績の説明が無効になっている場合、このオプションは非表示になります</span>`,
+        customtextnotifycardprogresslbl: `通知カード内の実績の総合進捗を示すラベルとして表示するカスタムメッセージを設定します<br><br><span class="ttdesc">設定 > 通知 > 通知カードが無効になっている場合、このオプションは非表示になります</span>`,
         notifylinemode: "通知内に表示するテキストの最大行数を設定します",
         notifyoverflow: "通知内でテキストがオーバーフローした場合の動作を設定します",
         scrollrepeat: `通知が画面に表示されている間に、オーバーフローしたテキストをスクロールする回数を設定します<br><br><span class="ttdesc">スクロール速度は表示時間に依存しますが、繰り返し回数を増やすと一部のプリセットに適さない場合があります</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `カスタマイズする<span class="hl">100%</span>通知のサブタイプを選択してください<br><br><span class="ttdesc" nostar><ul><li><span class="hl">ゲーム</span>: ゲーム内のすべての実績が解除されたときに表示される通知</li><li><span class="hl">セット</span>: 1つの実績セット内のすべての実績が解除されたときに表示される通知</li></ul></span>`,
         plugins: `アプリ内プラグインの読み込み機能を有効化<br><br><span class="ttdesc">プラグインを使用すると、他のプラットフォームやゲームの実績を追跡し、アプリ内に通知を表示できるようになります</span>`,
         loadplugin: "ディスクからプラグインを読み込み、アプリのプラグインディレクトリに展開",
-        ratestconnection: "指定された認証情報を使用してRetroAchievements APIへの接続をテスト"
+        ratestconnection: "指定された認証情報を使用してRetroAchievements APIへの接続をテスト",
+        notifycard: `キーボードショートカットを使用して、現在の通知を「カード」表示に展開します<br><br><span class="ttdesc">指定したキーボードショートカットを再度押すまで、現在の通知は画面上に一時停止状態で表示されます</span><br><br><span class="ttdesc"><span class="hl">最大通知数</span>が1に設定されている場合のみ、このオプションを利用できます</span>`,
+        notifycardshortcut: `現在の通知を「カード」表示に展開する、またはアクティブな通知カードを閉じるために使用するキーボードショートカットを指定します`,
+        notifycardprogresslblfontcolor: "通知カード内の実績の総合進捗を示すテキストラベルの色を設定します",
+        notifycardprogressnumfontcolor: "通知カード内の実績の総合進捗率の色を設定します",
+        notifycardshortcutbtncolor: "通知カード内のショートカットボタンの背景色を設定します",
+        notifycardshortcutbtnkeycolor: "通知カード内のショートカットボタンに表示されるキーボードキーの背景色を設定します",
+        notifycardshortcutbtnfontcolor: "通知カード内のショートカットボタンに表示されるキーボードキーの文字色を設定します"
     },
     update: {
         updateavailable: "アップデートが利用可能です",

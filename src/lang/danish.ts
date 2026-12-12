@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Låst op/samlet procentdel"
         },
         customtextvarsset: "Navn på achievement-sæt",
-        customtextvarsplat: `"$gamecomplete"-besked`
+        customtextvarsplat: `"$gamecomplete"-besked`,
+        customtextnotifycardprogresslbl: "Samlet præstation"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Tekstoverløbstilstand",
                 ellipsis: "Udeladelsestegn",
                 scroll: "Rulning",
-                setplat: "100% fuldførelsesnotifikationer"
+                setplat: "100% fuldførelsesnotifikationer",
+                notifycard: "Notifikationskort",
+                notifycardshortcut: "Kortgenvej"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Oplåsningsbesked",
                 customtexttitle: "Præstationstitel",
                 customtextdesc: "Præstationsbeskrivelse",
+                customtextnotifycardprogresslbl: "Kortets fremgangstekst",
                 scrollrepeat: "Gentagelse af rulning"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Skriftskyggens skala",
                 fontshadowx: "Horisontal Offset",
                 fontshadowy: "Vertikal Offset",
-                decorationshadow: "Dekorationsskygge"
+                decorationshadow: "Dekorationsskygge",
+                notifycardprogresslblfontcolor: "Kortets fremgangstekst",
+                notifycardprogressnumfontcolor: "Kortets fremgangsprocent",
+                notifycardshortcutbtncolor: "Kortknappens farve",
+                notifycardshortcutbtnkeycolor: "Kortets tastfarve",
+                notifycardshortcutbtnfontcolor: "Kortets skriftfarve"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Angiv en brugerdefineret besked, der skal vises i elementet Oplåsningsbesked<br><br><span class="ttdesc">Denne indstilling skjules, når Tilpasning > Forudindstilling > Notifikationselementer > Oplåsningsbesked er deaktiveret</span>`,
         customtexttitle: `Angiv en brugerdefineret besked, der skal vises i elementet Præstationstitel<br><br><span class="ttdesc">Denne indstilling skjules, når Tilpasning > Forudindstilling > Notifikationselementer > Præstationstitel er deaktiveret</span>`,
         customtextdesc: `Angiv en brugerdefineret besked, der skal vises i elementet Præstationsbeskrivelse<br><br><span class="ttdesc">Denne indstilling skjules, når Tilpasning > Forudindstilling > Notifikationselementer > Præstationsbeskrivelse er deaktiveret</span>`,
+        customtextnotifycardprogresslbl: `Angiv en brugerdefineret besked, der skal vises som tekst for den samlede præstation i notifikationskortet<br><br><span class="ttdesc">Denne indstilling skjules, når Indstillinger > Notifikationer > Notifikationskort er deaktiveret</span>`,
         notifylinemode: "Angiver det maksimale antal tekstlinjer, der skal vises i meddelelser",
         notifyoverflow: "Angiver, hvordan overskydende tekst håndteres i meddelelser",
         scrollrepeat: `Angiver, hvor mange gange overskydende tekst ruller, mens meddelelsen vises på skærmen<br><br><span class="ttdesc">Rullehastigheden afhænger af visningstiden, men højere gentagelsesværdier er muligvis ikke egnede til alle forudindstillinger</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Vælg den <span class="hl">100%</span>-notifikationstype, der skal tilpasses<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spil</span>: Notifikationen, der vises, når alle achievements i spillet er låst op</li><li><span class="hl">Sæt</span>: Notifikationen, der vises, når alle achievements i et enkelt achievementsæt er låst op</li></ul></span>`,
         plugins: `Aktivér understøttelse af indlæsning af plugins i appen<br><br><span class="ttdesc">Plugins udvider funktionaliteten til andre platforme/spil, så præstationer kan spores, og meddelelser kan vises i appen</span>`,
         loadplugin: "Indlæs et plugin fra disken, og udpak det til appens pluginmappe",
-        ratestconnection: "Test forbindelsen til RetroAchievements API med de angivne loginoplysninger"
+        ratestconnection: "Test forbindelsen til RetroAchievements API med de angivne loginoplysninger",
+        notifycard: `Udvid den aktuelle notifikation til en "kortvisning" ved hjælp af en tastaturgenvej<br><br><span class="ttdesc">Den aktuelle notifikation sættes på pause på skærmen, indtil den angivne tastaturgenvej trykkes igen</span><br><br><span class="ttdesc">Denne indstilling er kun tilgængelig, når <span class="hl">Maks. antal notifikationer</span> er indstillet til 1</span>`,
+        notifycardshortcut: `Angiv den tastaturgenvej, der bruges til at udvide den aktuelle notifikation til en "kortvisning" eller lukke et aktivt notifikationskort`,
+        notifycardprogresslblfontcolor: "Indstil tekstfarven for den samlede præstationsfremgang i notifikationskortet",
+        notifycardprogressnumfontcolor: "Indstil procentfarven for den samlede præstationsfremgang i notifikationskortet",
+        notifycardshortcutbtncolor: "Indstil baggrundsfarven for genvejsknappen i notifikationskortet",
+        notifycardshortcutbtnkeycolor: "Indstil baggrundsfarven for tastaturtasterne, der vises i genvejsknappen i notifikationskortet",
+        notifycardshortcutbtnfontcolor: "Indstil skriftfarven for tastaturtasterne, der vises i genvejsknappen i notifikationskortet"
     },
     update: {
         updateavailable: "Opdatering tilgængelig",

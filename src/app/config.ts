@@ -553,7 +553,13 @@ export const sanconfig = {
                 customtextunlockmsg: "",
                 customtexttitle: "",
                 customtextdesc: "",
+                customtextnotifycardprogresslbl: "",
                 scrollrepeat: 1,
+                notifycardprogresslblfontcolor: "#ffffff",
+                notifycardprogressnumfontcolor: "#ffffff",
+                notifycardshortcutbtncolor: "#bbbbbb",
+                notifycardshortcutbtnkeycolor: "#dddddd",
+                notifycardshortcutbtnfontcolor: "#161616",
                 usertheme: [] as UserTheme[]
             }
 

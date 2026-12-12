@@ -220,12 +220,15 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
         let processing = false
 
         const gameloop = async () => {
-            if (!sanhelper.gameinfo.appid) {
+            const current = sanhelper.gameinfo.appid
+
+            if (current !== appid) {
                 log.write("INFO",utils.game.createinfo({
                     gamename: gamename ?? "???",
                     appid,
-                    pollrate: pollrate ?? 250
-                },"exited"))
+                    pollrate: pollrate ?? 250,
+                    switched: current || undefined
+                },current ? "switched" : "exited"))
 
                 clearInterval(timer)
 

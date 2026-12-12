@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Kilidi açılan/toplam yüzde"
         },
         customtextvarsset: "Başarım setinin adı",
-        customtextvarsplat: `"$gamecomplete" mesajı`
+        customtextvarsplat: `"$gamecomplete" mesajı`,
+        customtextnotifycardprogresslbl: "Toplam başarı ilerlemesi"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Taşma Modu",
                 ellipsis: "Üç Nokta",
                 scroll: "Kaydırma",
-                setplat: "%100 Tamamlanma Bildirimleri"
+                setplat: "%100 Tamamlanma Bildirimleri",
+                notifycard: "Bildirim Kartları",
+                notifycardshortcut: "Kart Kısayolu"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Kilidi Açma Mesajı",
                 customtexttitle: "Başarım Başlığı",
                 customtextdesc: "Başarım Açıklaması",
+                customtextnotifycardprogresslbl: "Kart İlerleme Etiketi",
                 scrollrepeat: "Kaydırma Tekrarı"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Yazı Tipi Gölgesi Ölçeği",
                 fontshadowx: "Yatay Ofset",
                 fontshadowy: "Dikey Ofset",
-                decorationshadow: "Dekorasyon Gölgesi"
+                decorationshadow: "Dekorasyon Gölgesi",
+                notifycardprogresslblfontcolor: "Kart İlerleme Etiketi",
+                notifycardprogressnumfontcolor: "Kart İlerleme Yüzdesi",
+                notifycardshortcutbtncolor: "Kart Düğmesi Rengi",
+                notifycardshortcutbtnkeycolor: "Kart Tuş Rengi",
+                notifycardshortcutbtnfontcolor: "Kart Yazı Tipi Rengi"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Kilidi Açma Mesajı öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Kilidi Açma Mesajı devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         customtexttitle: `Başarım Başlığı öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Başarım Başlığı devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         customtextdesc: `Başarım Açıklaması öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Başarım Açıklaması devre dışı bırakıldığında bu seçenek gizlenir</span>`,
+        customtextnotifycardprogresslbl: `Bildirim kartında toplam başarı ilerlemesinin etiketi olarak görüntülenecek özel bir mesaj belirleyin<br><br><span class="ttdesc">Ayarlar > Bildirimler > Bildirim Kartları devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         notifylinemode: "Bildirimlerde görüntülenecek maksimum metin satırı sayısını ayarla",
         notifyoverflow: "Bildirimlerde taşan metnin nasıl davranacağını ayarla",
         scrollrepeat: `Bildirim ekrandayken taşan metnin kaç kez kaydırılacağını ayarla<br><br><span class="ttdesc">Kaydırma hızı Görüntüleme Süresine bağlıdır, ancak yüksek tekrar değerleri tüm ön ayarlar için uygun olmayabilir</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Özelleştirilecek <span class="hl">100%</span> bildirim alt türünü seç<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Oyun</span>: Oyundaki tüm başarımlar açıldığında gösterilen bildirim</li><li><span class="hl">Set</span>: Tek bir başarı setindeki tüm başarımlar açıldığında gösterilen bildirim</li></ul></span>`,
         plugins: `Uygulama içi eklentilerin yüklenmesi için desteği etkinleştir<br><br><span class="ttdesc">Eklentiler, diğer platformların/oyunların işlevselliğini genişleterek başarımların takip edilmesini ve uygulama içinde bildirimlerin görüntülenmesini sağlar</span>`,
         loadplugin: "Diskten bir eklenti yükle ve uygulamanın eklenti dizinine çıkart",
-        ratestconnection: "Sağlanan kimlik bilgileriyle RetroAchievements API bağlantısını test et"
+        ratestconnection: "Sağlanan kimlik bilgileriyle RetroAchievements API bağlantısını test et",
+        notifycard: `Bir klavye kısayolu kullanarak mevcut bildirimi "kart" görünümüne genişletin<br><br><span class="ttdesc">Belirtilen klavye kısayoluna tekrar basılana kadar mevcut bildirim ekranda duraklatılır</span><br><br><span class="ttdesc">Bu seçenek yalnızca <span class="hl">Maksimum Bildirim Sayısı</span> 1 olarak ayarlandığında kullanılabilir</span>`,
+        notifycardshortcut: `Mevcut bildirimi "kart" görünümüne genişletmek veya etkin bir bildirim kartını kapatmak için kullanılacak klavye kısayolunu belirleyin`,
+        notifycardprogresslblfontcolor: "Bildirim kartında toplam başarı ilerlemesinin metin etiketinin rengini belirleyin",
+        notifycardprogressnumfontcolor: "Bildirim kartında toplam başarı ilerlemesinin yüzdesinin rengini belirleyin",
+        notifycardshortcutbtncolor: "Bildirim kartındaki kısayol düğmesinin arka plan rengini belirleyin",
+        notifycardshortcutbtnkeycolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının arka plan rengini belirleyin",
+        notifycardshortcutbtnfontcolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının yazı tipi rengini belirleyin"
     },
     update: {
         updateavailable: "Güncelleme mevcut",

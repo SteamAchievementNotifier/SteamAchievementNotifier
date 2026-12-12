@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Låst opp/totalt prosent"
         },
         customtextvarsset: "Navn på prestasjonssett",
-        customtextvarsplat: `"$gamecomplete"-melding`
+        customtextvarsplat: `"$gamecomplete"-melding`,
+        customtextnotifycardprogresslbl: "Total fremgang for prestasjoner"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Overflytsmodus",
                 ellipsis: "Utelatelsestegn",
                 scroll: "Rulling",
-                setplat: "100 % fullføringsvarsler"
+                setplat: "100 % fullføringsvarsler",
+                notifycard: "Varslingskort",
+                notifycardshortcut: "Kortsnarvei"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Opplåsingsmelding",
                 customtexttitle: "Prestasjonstittel",
                 customtextdesc: "Prestasjonsbeskrivelse",
+                customtextnotifycardprogresslbl: "Etikett for kortfremgang",
                 scrollrepeat: "Gjenta rulling"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Fontskygge Skala",
                 fontshadowx: "Horisontal Forskyvning",
                 fontshadowy: "Vertikal Forskyvning",
-                decorationshadow: "Dekorasjonsskygge"
+                decorationshadow: "Dekorasjonsskygge",
+                notifycardprogresslblfontcolor: "Etikett for kortfremgang",
+                notifycardprogressnumfontcolor: "Prosent for kortfremgang",
+                notifycardshortcutbtncolor: "Farge på kortknapp",
+                notifycardshortcutbtnkeycolor: "Farge på korttaster",
+                notifycardshortcutbtnfontcolor: "Skriftfarge på kort"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Angi en egendefinert melding som skal vises i elementet Opplåsingsmelding<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Opplåsingsmelding er deaktivert</span>`,
         customtexttitle: `Angi en egendefinert melding som skal vises i elementet Prestasjonstittel<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Prestasjonstittel er deaktivert</span>`,
         customtextdesc: `Angi en egendefinert melding som skal vises i elementet Prestasjonsbeskrivelse<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Prestasjonsbeskrivelse er deaktivert</span>`,
+        customtextnotifycardprogresslbl: `Angi en egendefinert melding som skal vises som etikett for total fremgang for prestasjoner i varslingskortet<br><br><span class="ttdesc">Dette alternativet skjules når Innstillinger > Varsler > Varslingskort er deaktivert</span>`,
         notifylinemode: "Angi maksimalt antall tekstlinjer som skal vises i varsler",
         notifyoverflow: "Angi hvordan tekst som overskrider tilgjengelig plass, skal håndteres i varsler",
         scrollrepeat: `Angi hvor mange ganger tekst som overskrider tilgjengelig plass, skal rulle mens varslingen vises på skjermen<br><br><span class="ttdesc">Rullehastigheten avhenger av visningstiden, men høyere gjentakelsesverdier passer kanskje ikke for alle forhåndsinnstillinger</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Velg undertypen for <span class="hl">100 %</span>-varsler som skal tilpasses<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spill</span>: Varslet som vises når alle prestasjonene i spillet er låst opp</li><li><span class="hl">Sett</span>: Varslet som vises når alle prestasjonene i ett enkelt prestasjonssett er låst opp</li></ul></span>`,
         plugins: `Aktiver støtte for innlasting av programtillegg i appen<br><br><span class="ttdesc">Programtillegg utvider funksjonaliteten ved å gjøre det mulig å spore prestasjoner og vise varsler for andre plattformer og spill i appen</span>`,
         loadplugin: "Last inn et programtillegg fra disken og pakk det ut i appens programtilleggmappe",
-        ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen"
+        ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen",
+        notifycard: `Utvid det gjeldende varselet til en «kortvisning» ved hjelp av en hurtigtast<br><br><span class="ttdesc">Det gjeldende varselet settes på pause på skjermen til den angitte hurtigtasten trykkes på igjen</span><br><br><span class="ttdesc">Dette alternativet er bare tilgjengelig når <span class="hl">Maksimalt antall varsler</span> er satt til 1</span>`,
+        notifycardshortcut: `Angi hurtigtasten som brukes til å utvide det gjeldende varselet til en «kortvisning» eller lukke et aktivt varslingskort`,
+        notifycardprogresslblfontcolor: "Angi fargen på tekstetiketten for total fremgang for prestasjoner i varslingskortet",
+        notifycardprogressnumfontcolor: "Angi fargen på prosentandelen for total fremgang for prestasjoner i varslingskortet",
+        notifycardshortcutbtncolor: "Angi bakgrunnsfargen på snarveiknappen i varslingskortet",
+        notifycardshortcutbtnkeycolor: "Angi bakgrunnsfargen på tastene som vises i snarveiknappen i varslingskortet",
+        notifycardshortcutbtnfontcolor: "Angi skriftfargen på tastene som vises i snarveiknappen i varslingskortet"
     },
     update: {
         updateavailable: "Oppdatering tilgjengelig",

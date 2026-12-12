@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Pourcentage débloqué/total"
         },
         customtextvarsset: "Nom de l'ensemble de succès",
-        customtextvarsplat: `Message "$gamecomplete"`
+        customtextvarsplat: `Message "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progression totale des succès"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Mode de débordement",
                 ellipsis: "Points de suspension",
                 scroll: "Défilement",
-                setplat: "Notifications de complétion à 100 %"
+                setplat: "Notifications de complétion à 100 %",
+                notifycard: "Cartes de notification",
+                notifycardshortcut: "Raccourci de la carte"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Message de déverrouillage",
                 customtexttitle: "Titre du succès",
                 customtextdesc: "Description du succès",
+                customtextnotifycardprogresslbl: "Libellé de progression de la carte",
                 scrollrepeat: "Répétition du défilement"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Échelle de l'Ombre de la Police",
                 fontshadowx: "Décalage Horizontal",
                 fontshadowy: "Décalage Vertical",
-                decorationshadow: "Ombre de décoration"
+                decorationshadow: "Ombre de décoration",
+                notifycardprogresslblfontcolor: "Libellé de progression de la carte",
+                notifycardprogressnumfontcolor: "Pourcentage de progression de la carte",
+                notifycardshortcutbtncolor: "Couleur du bouton de la carte",
+                notifycardshortcutbtnkeycolor: "Couleur des touches de la carte",
+                notifycardshortcutbtnfontcolor: "Couleur de la police de la carte"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Définir un message personnalisé à afficher dans l’élément Message de déverrouillage<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Message de déverrouillage est désactivé</span>`,
         customtexttitle: `Définir un message personnalisé à afficher dans l’élément Titre du succès<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Titre du succès est désactivé</span>`,
         customtextdesc: `Définir un message personnalisé à afficher dans l’élément Description du succès<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Description du succès est désactivé</span>`,
+        customtextnotifycardprogresslbl: `Définissez un message personnalisé à afficher comme libellé de la progression totale des succès dans la carte de notification<br><br><span class="ttdesc">Cette option sera masquée lorsque Paramètres > Notifications > Cartes de notification est désactivé</span>`,
         notifylinemode: "Définir le nombre maximal de lignes de texte à afficher dans les notifications",
         notifyoverflow: "Définir le comportement du texte qui dépasse l'espace disponible dans les notifications",
         scrollrepeat: `Définir le nombre de fois que le texte excédentaire défile pendant que la notification est affichée à l'écran<br><br><span class="ttdesc">La vitesse de défilement dépend de la durée d'affichage, mais des valeurs de répétition plus élevées peuvent ne pas convenir à tous les préréglages</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Sélectionnez le sous-type de notification <span class="hl">100%</span> à personnaliser<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jeu</span> : La notification affichée lorsque tous les succès du jeu sont débloqués</li><li><span class="hl">Série</span> : La notification affichée lorsque tous les succès d'une seule série sont débloqués</li></ul></span>`,
         plugins: `Activer la prise en charge du chargement de plugins dans l'application<br><br><span class="ttdesc">Les plugins étendent les fonctionnalités à d'autres plateformes/jeux afin de suivre les succès et d'afficher des notifications dans l'application</span>`,
         loadplugin: "Charger un plugin depuis le disque et l'extraire dans le répertoire des plugins de l'application",
-        ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis"
+        ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis",
+        notifycard: `Développez la notification actuelle en une vue sous forme de "carte" à l'aide d'un raccourci clavier<br><br><span class="ttdesc">La notification actuelle restera figée à l'écran jusqu'à ce que le raccourci clavier spécifié soit à nouveau utilisé</span><br><br><span class="ttdesc">Cette option sera uniquement disponible lorsque <span class="hl">Nombre maximal de notifications</span> est défini sur 1</span>`,
+        notifycardshortcut: `Définissez le raccourci clavier permettant de développer la notification actuelle en une vue sous forme de "carte" ou de fermer une carte de notification active`,
+        notifycardprogresslblfontcolor: "Définissez la couleur du texte du libellé de la progression totale des succès dans la carte de notification",
+        notifycardprogressnumfontcolor: "Définissez la couleur du pourcentage de progression totale des succès dans la carte de notification",
+        notifycardshortcutbtncolor: "Définissez la couleur d'arrière-plan du bouton de raccourci dans la carte de notification",
+        notifycardshortcutbtnkeycolor: "Définissez la couleur d'arrière-plan des touches du clavier affichées dans le bouton de raccourci de la carte de notification",
+        notifycardshortcutbtnfontcolor: "Définissez la couleur du texte des touches du clavier affichées dans le bouton de raccourci de la carte de notification"
     },
     update: {
         updateavailable: "Mise à jour disponible",

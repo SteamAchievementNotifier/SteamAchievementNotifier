@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Odemčeno/celkové procento"
         },
         customtextvarsset: "Název sady achievementů",
-        customtextvarsplat: `Zpráva "$gamecomplete"`
+        customtextvarsplat: `Zpráva "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Celkový postup achievementů"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Režim přetečení",
                 ellipsis: "Trojtečka",
                 scroll: "Posouvání",
-                setplat: "Oznámení o 100% dokončení"
+                setplat: "Oznámení o 100% dokončení",
+                notifycard: "Karty oznámení",
+                notifycardshortcut: "Klávesová zkratka karty"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Zpráva o odemčení",
                 customtexttitle: "Název achievementu",
                 customtextdesc: "Popis achievementu",
+                customtextnotifycardprogresslbl: "Popisek postupu karty",
                 scrollrepeat: "Opakování posouvání"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Měřítko stínu písma",
                 fontshadowx: "Horizontální posunutí",
                 fontshadowy: "Vertikální posunutí",
-                decorationshadow: "Stín dekorace"
+                decorationshadow: "Stín dekorace",
+                notifycardprogresslblfontcolor: "Popisek postupu karty",
+                notifycardprogressnumfontcolor: "Procentuální postup karty",
+                notifycardshortcutbtncolor: "Barva tlačítka karty",
+                notifycardshortcutbtnkeycolor: "Barva kláves karty",
+                notifycardshortcutbtnfontcolor: "Barva písma karty"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Zpráva o odemčení<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Zpráva o odemčení zakázána</span>`,
         customtexttitle: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Název achievementu<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Název achievementu zakázána</span>`,
         customtextdesc: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Popis achievementu<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Popis achievementu zakázána</span>`,
+        customtextnotifycardprogresslbl: `Nastavte vlastní zprávu, která se zobrazí jako popisek celkového postupu achievementů v kartě oznámení<br><br><span class="ttdesc">Tato možnost bude skrytá, pokud je v Nastavení > Oznámení > Karty oznámení vypnuta</span>`,
         notifylinemode: "Nastaví maximální počet řádků textu zobrazovaných v oznámeních",
         notifyoverflow: "Nastaví chování přetékajícího textu v oznámeních",
         scrollrepeat: `Nastaví, kolikrát se bude přetékající text posouvat, dokud je oznámení na obrazovce<br><br><span class="ttdesc">Rychlost posouvání závisí na době zobrazení, ale vyšší hodnoty opakování nemusí být vhodné pro všechna přednastavení</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Vyberte podtyp oznámení <span class="hl">100%</span>, který chcete přizpůsobit<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Hra</span>: Oznámení zobrazené po odemknutí všech achievementů ve hře</li><li><span class="hl">Sada</span>: Oznámení zobrazené po odemknutí všech achievementů v jedné sadě</li></ul></span>`,
         plugins: `Povolit podporu načítání pluginů v aplikaci<br><br><span class="ttdesc">Pluginy rozšiřují funkčnost aplikace pro další platformy/hry a umožňují sledovat achievementy a zobrazovat oznámení přímo v aplikaci</span>`,
         loadplugin: "Načíst plugin z disku a rozbalit jej do adresáře pluginů aplikace",
-        ratestconnection: "Otestovat připojení k API RetroAchievements pomocí zadaných přihlašovacích údajů"
+        ratestconnection: "Otestovat připojení k API RetroAchievements pomocí zadaných přihlašovacích údajů",
+        notifycard: `Rozbalte aktuální oznámení do zobrazení ve formě "karty" pomocí klávesové zkratky<br><br><span class="ttdesc">Aktuální oznámení zůstane pozastavené na obrazovce, dokud znovu nestisknete zadanou klávesovou zkratku</span><br><br><span class="ttdesc">Tato možnost bude dostupná pouze tehdy, když je <span class="hl">Maximální počet oznámení</span> nastaven na 1</span>`,
+        notifycardshortcut: `Určete klávesovou zkratku pro rozbalení aktuálního oznámení do zobrazení ve formě "karty" nebo zavření aktivní karty oznámení`,
+        notifycardprogresslblfontcolor: "Nastavte barvu textového popisku celkového postupu achievementů v kartě oznámení",
+        notifycardprogressnumfontcolor: "Nastavte barvu procentuálního vyjádření celkového postupu achievementů v kartě oznámení",
+        notifycardshortcutbtncolor: "Nastavte barvu pozadí tlačítka zkratky v kartě oznámení",
+        notifycardshortcutbtnkeycolor: "Nastavte barvu pozadí kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení",
+        notifycardshortcutbtnfontcolor: "Nastavte barvu písma kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení"
     },
     update: {
         updateavailable: "Aktualizace je k dispozici",

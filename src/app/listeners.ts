@@ -1150,7 +1150,9 @@ export const listeners = {
                     semirarity: config.get("semirarity"),
                     isplat: sanhelper.plattype(type)
                 },
-                hidden
+                hidden,
+                notifycardprogresslbl: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextnotifycardprogresslbl,notify)) || text.progresslbl,
+                notifycardprogressnum: sanhelper.gettotalpercent(notify)
             } as BuildNotifyInfo
         }
 

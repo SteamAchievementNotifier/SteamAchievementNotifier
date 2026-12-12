@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Freigeschalteter/Gesamtprozentsatz"
         },
         customtextvarsset: "Name des Achievement-Sets",
-        customtextvarsplat: `"$gamecomplete"-Nachricht`
+        customtextvarsplat: `"$gamecomplete"-Nachricht`,
+        customtextnotifycardprogresslbl: "Gesamtfortschritt der Erfolge"
     },
     app: {
         content: {
@@ -248,7 +249,9 @@ export const translations = {
                 notifyoverflow: "Überlaufmodus",
                 ellipsis: "Auslassungspunkte",
                 scroll: "Scrollen",
-                setplat: "100%-Abschlussbenachrichtigungen"
+                setplat: "100%-Abschlussbenachrichtigungen",
+                notifycard: "Benachrichtigungskarten",
+                notifycardshortcut: "Tastenkombination für Karte"
             }
         },
         games: {
@@ -436,6 +439,7 @@ export const translations = {
                 customtextunlockmsg: "Freischaltungsnachricht",
                 customtexttitle: "Achievement-Titel",
                 customtextdesc: "Achievement-Beschreibung",
+                customtextnotifycardprogresslbl: "Fortschrittsbezeichnung der Karte",
                 scrollrepeat: "Scroll-Wiederholung"
             }
         },
@@ -522,7 +526,12 @@ export const translations = {
                 fontshadowscale: "Skalierung des Schriftschattens",
                 fontshadowx: "Horizontale Verschiebung",
                 fontshadowy: "Vertikale Verschiebung",
-                decorationshadow: "Dekorationsschatten"
+                decorationshadow: "Dekorationsschatten",
+                notifycardprogresslblfontcolor: "Fortschrittsbezeichnung der Karte",
+                notifycardprogressnumfontcolor: "Fortschrittsprozentsatz der Karte",
+                notifycardshortcutbtncolor: "Farbe der Kartenschaltfläche",
+                notifycardshortcutbtnkeycolor: "Farbe der Kartentasten",
+                notifycardshortcutbtnfontcolor: "Schriftfarbe der Karte"
             }
         },
         icons: {
@@ -924,6 +933,7 @@ export const translations = {
         customtextunlockmsg: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Freischaltungsnachricht angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Freischaltungsnachricht deaktiviert ist</span>`,
         customtexttitle: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Achievement-Titel angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Achievement-Titel deaktiviert ist</span>`,
         customtextdesc: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Achievement-Beschreibung angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Achievement-Beschreibung deaktiviert ist</span>`,
+        customtextnotifycardprogresslbl: `Lege eine benutzerdefinierte Nachricht fest, die als Bezeichnung für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Einstellungen > Benachrichtigungen > Benachrichtigungskarten deaktiviert ist</span>`,
         notifylinemode: "Legt die maximale Anzahl der Textzeilen fest, die in Benachrichtigungen angezeigt werden",
         notifyoverflow: "Legt fest, wie überlaufender Text in Benachrichtigungen behandelt wird",
         scrollrepeat: `Legt fest, wie oft überlaufender Text scrollt, während die Benachrichtigung auf dem Bildschirm angezeigt wird<br><br><span class="ttdesc">Die Scroll-Geschwindigkeit hängt von der Anzeigedauer ab, aber höhere Wiederholungswerte sind möglicherweise nicht für alle Voreinstellungen geeignet</span>`,
@@ -931,7 +941,14 @@ export const translations = {
         platsubtype: `Wähle den <span class="hl">100%</span>-Benachrichtigungsuntertyp aus, der angepasst werden soll<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spiel</span>: Die Benachrichtigung, die angezeigt wird, wenn alle Achievements im Spiel freigeschaltet wurden</li><li><span class="hl">Set</span>: Die Benachrichtigung, die angezeigt wird, wenn alle Achievements in einem einzelnen Achievement-Set freigeschaltet wurden</li></ul></span>`,
         plugins: `Unterstützung für das Laden von Plugins innerhalb der Anwendung aktivieren<br><br><span class="ttdesc">Plugins erweitern die Funktionalität für andere Plattformen/Spiele, um Erfolge zu verfolgen und Benachrichtigungen innerhalb der Anwendung anzuzeigen</span>`,
         loadplugin: "Ein Plugin von der Festplatte laden und in das Plugin-Verzeichnis der Anwendung extrahieren",
-        ratestconnection: "Verbindung zur RetroAchievements-API mit den angegebenen Zugangsdaten testen"
+        ratestconnection: "Verbindung zur RetroAchievements-API mit den angegebenen Zugangsdaten testen",
+        notifycard: `Erweitere die aktuelle Benachrichtigung mithilfe einer Tastenkombination zu einer "Kartenansicht"<br><br><span class="ttdesc">Die aktuelle Benachrichtigung bleibt auf dem Bildschirm pausiert, bis die festgelegte Tastenkombination erneut gedrückt wird</span><br><br><span class="ttdesc">Diese Option ist nur verfügbar, wenn <span class="hl">Maximale Anzahl an Benachrichtigungen</span> auf 1 gesetzt ist</span>`,
+        notifycardshortcut: `Lege die Tastenkombination fest, mit der die aktuelle Benachrichtigung zu einer "Kartenansicht" erweitert oder eine aktive Benachrichtigungskarte geschlossen wird`,
+        notifycardprogresslblfontcolor: "Lege die Textfarbe der Bezeichnung für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
+        notifycardprogressnumfontcolor: "Lege die Farbe des Prozentwerts für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtncolor: "Lege die Hintergrundfarbe der Tastenkombination-Schaltfläche innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtnkeycolor: "Lege die Hintergrundfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtnfontcolor: "Lege die Schriftfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest"
     },
     update: {
         updateavailable: "Update verfügbar",

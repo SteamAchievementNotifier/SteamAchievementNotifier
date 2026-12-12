@@ -595,6 +595,8 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 addHTML: Object.entries(vars).map(([key,value]) => `<span class="wrapper"><code class="ttcode">{${key}}</code></span>=<span>${value}`).join("</span>")
             })
         }
+
+        document.body.toggleAttribute("notifycard",config.get("notifycard"))
     }
 
     document.body.toggleAttribute("nativeos",config.get(`${keypath}.preset`) === "os")

@@ -1551,25 +1551,29 @@ export const sanhelper = {
         return sanhelper_rs.removeAutostartRegKeys(version)
     },
     // "set"/"plat" notifications have no achievement title/description, so their `title`/`desc` are the translated strings
-    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string }> => {
+    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string, progresslbl: string }> => {
+        const progresslbl = (notify.customisation.usecustomtext && notify.customisation.customtextnotifycardprogresslbl) || await language.get("customtextnotifycardprogresslbl") as string
+        
         switch (notify.type) {
-            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string }
-            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string }
-            default: return { title: notify.name, desc: notify.desc }
+            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string, progresslbl }
+            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string, progresslbl }
+            default: return { title: notify.name, desc: notify.desc, progresslbl }
         }
     },
+    gettotalpercent: (notify: Notify) => `${notify.achnum?.totalpercent ?? (sanhelper.plattype(notify.type) ? 100 : 10)}%`,
     resolvevars: async (text: string,notify: Notify) => {
         const isplat = sanhelper.plattype(notify.type)
-        const { title, desc } = await sanhelper.getnotifytext(notify)
+        const { title, desc, progresslbl } = await sanhelper.getnotifytext(notify)
 
         const vars: Record<string,string> = {
             game: notify.gamename ?? "Game Title",
             title,
             desc,
+            progresslbl,
             percent: `${isplat ? "100" : Math.max(parseFloat(notify.percent.toFixed(1)),0.1)}%`,
             emulator: notify.emu ?? "Emulator",
             total: `${notify.achnum?.unlocked ?? (isplat ? 10 : 1)}/${notify.achnum?.total ?? 10}`,
-            totalpercent: `${notify.achnum?.totalpercent ?? (isplat ? 100 : 10)}%`
+            totalpercent: sanhelper.gettotalpercent(notify)
         }
         
         return text.replace(/\{(\w+)\}/g,(match,key) => key in vars ? vars[key] : match)

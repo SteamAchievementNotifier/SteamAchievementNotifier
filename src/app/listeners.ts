@@ -48,6 +48,14 @@ export const listeners = {
             log.write("EXIT",reason || `No exit reason provided.`)
             app.exit()
         })
+
+        // Game Mode only: Electron handles these by closing every window, but the main window's "close" event is cancelled (to hide to the tray instead), which aborts the quit
+        // So exit the same way as the tray's "Exit" option, e.g. when stopped by the Decky plugin
+        if (gamescope.active) {
+            for (const signal of ["SIGTERM","SIGINT"] as const) {
+                process.once(signal,() => ipcMain.emit("exit",null,`${signal} received`))
+            }
+        }
     },
     set: (win: BrowserWindow): void => {
         listeners.setexit()
@@ -64,11 +72,18 @@ export const listeners = {
 
         sanconfig.get().store.logresourceusage && resourceusage.init()
 
-        // `--testnotify` allows a test notification to be triggered externally (e.g. from the Decky plugin in Game Mode, where the main window can't be used)
+        // Game Mode only: `--testnotify`/`SIGUSR2` allow a test notification to be triggered externally by the Decky plugin, as the main window can't be used
+        const testnotify = () => {
+            win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
+            .catch(err => log.write("WARN",`Unable to trigger test notification: ${err instanceof Error ? err.message : err}`))
+        }
+
         app.on("second-instance",(event,argv) => {
-            if (argv.includes("--testnotify")) return win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
+            if (gamescope.active && argv.includes("--testnotify")) return testnotify()
             !gamescope.active && win.show()
         })
+
+        gamescope.listentestsignal(testnotify)
 
         win.webContents.on("before-input-event",(event,input) => ((input.code === "Minus" || input.code === "Equal") && (input.control || input.meta)) && event.preventDefault()) // Prevent page zoom
 
@@ -345,7 +360,10 @@ export const listeners = {
             return appid
         }
 
-        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => appid = updategameinfo(workerinfo))
+        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => {
+            appid = updategameinfo(workerinfo)
+            gamescope.gamedetected(workerinfo)
+        })
         ipcMain.on("gameid",(event,workerinfo: WorkerInfo) => gameid = updategameinfo(workerinfo,!sanconfig.get().store.raui))
 
         ipcMain.on("nostats",(event,workerinfo: WorkerInfo) => {
@@ -356,6 +374,7 @@ export const listeners = {
             }
 
             refreshgamedisplay()
+            gamescope.gamedetected(workerinfo,true)
         })
         
         // Update Game Display/system tray UI on `raui` option toggle

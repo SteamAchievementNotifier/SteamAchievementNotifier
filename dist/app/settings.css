@@ -208,7 +208,8 @@ body:not([trophymode]) .wrapper#webhooktypeswrapper > .opt:has(#webhooksemi),
 .optcont:has(select#showpercent > option[value="off"]:checked) > .opt:has(select#showpercentpos,select#showpercentstyle),
 .optcont:has(select#notifylinemode > option[value="single"]:not(:checked)) > .opt:has(select#notifyoverflow),
 body:not([setplat]) .multiselect .wrapper:has(> input[id$="set"]),
-.opt:has(#plugins:not(:checked)) + button#loadplugin {
+.opt:has(#plugins:not(:checked)) + button#loadplugin,
+.opt:has(#notifycard:not(:checked)) ~ .wrapper:has([id^="notifycard"]) {
     display: none;
 }
 
@@ -344,6 +345,10 @@ dialog[menu]:has(#settingscontent) .optcont:has(select#screenshots > option[valu
     margin-block: 0.5rem;
 }
 
+.opt:has(> input#ovmatch) {
+    margin-bottom: 0.5rem;
+}
+
 dialog[menu]:has(#settingscontent) .optcont:has(.wrapper[overlay]) > .opt:last-child {
     margin-top: 0.5rem;
 }
@@ -409,11 +414,7 @@ body[plat] .rect#sspreview {
 
 #exclusionlist {
     --icon: url("../../icon/exclusion.svg");
-    background-color: #000000b5;
-}
-
-#exclusionlist:hover {
-    background-color: #000000;
+    --btn: black;
 }
 
 button#listmode {
@@ -459,7 +460,6 @@ button#listmode {
 }
 
 .cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist {
-    background-color: #ffffffb5;
     color: black;
 }
 
@@ -468,17 +468,17 @@ button#listmode {
 }
 
 .cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist:hover {
-    background-color: #ffffff;
+    color: white;
+}
+
+.cont:has(.title#games) > .optcont:has(button#listmode[mode="inclusion"]) > button#exclusionlist:hover::before {
+    filter: none;
 }
 
 #themeswitch {
     --icon: url("../../icon/autoswitchtheme.svg");
+    --btn: #7830ad;
     position: relative;
-    background-color: #7830adb5;
-}
-
-#themeswitch:hover {
-    background-color: #7830ad;
 }
 
 body[themeswitch] #themeswitch::after {
@@ -497,47 +497,26 @@ body[themeswitch] #themeswitch::after {
 
 #showcustomfiles {
     --icon: url("../../icon/customfiles.svg");
-    background-color: var(--defaultbtn);
-}
-
-#showcustomfiles:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #checkforupdates {
     --icon: url("../../icon/update_white.svg");
-    background-color: #1b8945b5;
-}
-
-#checkforupdates:hover {
-    background-color: #1b8945;
+    --btn: #1b8945;
 }
 
 #joinbetachannel {
     --icon: url("../../icon/beta.svg");
-    background-color: #8a2be2b5;
-}
-
-#joinbetachannel:hover {
-    background-color: #8a2be2;
+    --btn: #8a2be2;
 }
 
 #log {
     --icon: url("../../icon/clipboard.svg");
-    background-color: #4169e1b5;
-}
-
-#log:hover {
-    background-color: #4169e1;
+    --btn: #4169e1;
 }
 
 #reset {
     --icon: url("../../icon/reset.svg");
-    background-color: #b90505b5;
-}
-
-#reset:hover {
-    background-color: #b90505;
+    --btn: #b90505;
 }
 
 #reset:hover::before {
@@ -546,29 +525,16 @@ body[themeswitch] #themeswitch::after {
 
 #appdatadir {
     --icon: url("../../icon/folder.svg");
-    background-color: var(--defaultbtn);
-}
-
-#appdatadir:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #backup {
     --icon: url("../../icon/backup.svg");
-    background-color: #778899b5;
-}
-
-#backup:hover {
-    background-color: #778899;
+    --btn: #778899;
 }
 
 #restore {
     --icon: url("../../icon/restore.svg");
-    background-color: #6a5acdb5;
-}
-
-#restore:hover {
-    background-color: #6a5acd;
+    --btn: #6a5acd;
 }
 
 #settingscontent:has(#showsystrayopts:not(:checked)) .cont:has(.title#misc) button[systray] {
@@ -576,28 +542,11 @@ body[themeswitch] #themeswitch::after {
 }
 
 button[systray] {
-    background-color: #505050b5;
-}
-
-button[systray]:hover {
-    background-color: #505050;
+    --btn: #505050;
 }
 
 #resetwindow {
     --icon: url("../../icon/resetwin.png");
-}
-
-#suspendresume {
-    --icon: url("../../icon/power.svg");
-}
-
-#suspendresume::before {
-    mask: var(--icon) center / contain no-repeat;
-    background: red;
-}
-
-#suspendresume[suspend]::before {
-    background: limegreen;
 }
 
 #restartapp {
@@ -765,6 +714,10 @@ body[trophymode] .multiselect .wrapper:has(> input[id$="rare"]) > span::before {
     background-color: red;
 }
 
+.wrapper:has(> .opt#raemuswrapper) {
+    margin-bottom: 0.5rem;
+}
+
 .opt#raemuswrapper .opt:has(> input[type="text"]) {
     grid-template-columns: 1fr auto;
 }
@@ -805,6 +758,10 @@ body[trophymode] .multiselect .wrapper:has(> input[id$="rare"]) > span::before {
 
 .multiselect#raemuswrapper .wrapper:has(> input#ppsspp) > span::before {
     --trophy: url("../../img/ra/ppsspp.png");
+}
+
+.multiselect#raemuswrapper .wrapper:has(> input#flycast) > span::before {
+    --trophy: url("../../img/ra/flycast.png");
 }
 
 .opt#raemuswrapper input[type="text"] {
@@ -928,14 +885,14 @@ body[ragameid] .wrapper#rastatuswrapper > div#ragame > span:nth-child(2):after {
     content: " [" var(--ragameid) "]";
 }
 
-button#raloghelp {
-    --icon: url("../../icon/ranogame.svg");
-    font-size: 0.65rem;
-    background-color: #b90505b5;
+.opt:has(#raui) {
+    margin-block: 0.25rem 0.5rem;
 }
 
-button#raloghelp:hover {
-    background-color: #b90505;
+button#raloghelp {
+    --icon: url("../../icon/ranogame.svg");
+    --btn: #b90505;
+    font-size: 0.65rem;
 }
 
 .opt:has(input[type="checkbox"]#rauseemudir) {
@@ -966,6 +923,10 @@ button#raloghelp:hover {
     margin-bottom: 0.5rem;
 }
 
+#settingscontent .optcont > .opt:has(> .shortcutbtn#replaynotifyshortcut) {
+    margin-top: 0.25rem;
+}
+
 .rect#replaynotify {
     --icon: url("../../icon/history.svg");
 }
@@ -988,17 +949,13 @@ body:not([allowreplay]) #settingscontent button.rect#replaynotify::after {
 
 button#resetgametimer {
     --icon: url("../../icon/timer_start.svg");
+    --btn: #b90505;
     display: none;
-    background-color: #b90505b5;
 }
 
 body[active] button#resetgametimer,
 body[ragameid] button#resetgametimer {
     display: grid;
-}
-
-button#resetgametimer:hover {
-    background-color: #b90505;
 }
 
 .opt[beta] > span::before {
@@ -1043,36 +1000,16 @@ button.iconbtn:hover {
 
 #cleariconcache {
     --icon: url("../../icon/clearicons.svg");
-    background-color: var(--defaultbtn);
-}
-
-#cleariconcache:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 #loadplugin {
     --icon: url("../../icon/plugin.svg");
-    background-color: var(--defaultbtn);
-}
-
-#loadplugin:hover {
-    background-color: var(--defaultbtnhover);
 }
 
 .optcont > button[id^="sanplugin"] {
-    --bgcolor: var(--color, var(--defaultbtn));
-    --hover: var(--color, var(--defaultbtnhover));
+    --btn: var(--color,var(--defaultbtn));
     grid-column: 1 / -1;
-    background-color: var(--defaultbtn);
     font-size: 0.65rem;
-}
-
-.optcont > button[id^="sanplugin"][style*="--color"] {
-    background-color: color-mix(in srgb, var(--bgcolor) 50%, transparent);
-}
-
-.optcont > button[id^="sanplugin"]:hover {
-    background-color: var(--hover);
 }
 
 dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt:has(> input[type="checkbox"][plugin]) > .opt:has(input[type="text"][plugin]) {
@@ -1116,6 +1053,44 @@ dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt >  .o
 
 dialog[menu] #settingscontent .multiselect:has(button.rect[plugin]) > .opt >  .opt:has(> input[type="text"][plugin]) > button.rect[plugin]:hover::before {
     filter: invert();
+}
+
+button#ratestconnection {
+    --icon: url("../../icon/wifi.svg");
+    margin-block: 0.25rem 0.5rem;
+}
+
+.wrapper:has(> .multiselect#webhooktypeswrapper) {
+    margin-bottom: 0.25rem;
+}
+
+.wrapper:has(> input#webhookurl) {
+    margin-top: 0.25rem;
+}
+
+/* Emulates `.rect::after` animation for Settings buttons without affecting existing tooltip selectors */
+#settingscontent .optcont > button.wrapper:not(#listmode) {
+    --bgcolor: white;
+    background:
+        linear-gradient(90deg,var(--bgcolor) 50%,transparent 50%) 101% 0 / 200% 100% no-repeat,
+        var(--btn,var(--defaultbtn));
+    transition:
+        background-position var(--transition),
+        color var(--transition);
+}
+
+#settingscontent .optcont > button.wrapper:not(#listmode):hover {
+    background-position: 0 0, 0 0;
+    color: black;
+}
+
+#settingscontent .optcont > button.wrapper:not(#listmode):hover::before {
+    filter: invert();
+}
+
+#settingscontent .optcont:has(#listmode[mode="inclusion"]) > #exclusionlist {
+    --bgcolor: black;
+    --btn: white;
 }
 
 @media (orientation: portrait) {

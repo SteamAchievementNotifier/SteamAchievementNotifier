@@ -79,9 +79,9 @@ const startra = () => {
                 lastlog[keyname] = msg
 
                 const { action, value: appid, mode } = newaction
-                if (appid === null) continue
+                if (action !== "stop" && appid === null) continue
 
-                if (action !== "achievement") window.gameid = action === "start" ? appid : 0
+                if (action !== "achievement") window.gameid = action === "start" ? appid! : 0
                 const live = action !== "stop"
 
                 const {

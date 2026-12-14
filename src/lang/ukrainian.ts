@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Потрібна версія Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 листопада 2026 року) або новіша
+                    <br>
+                    <br>
+                    Параметр <span class="hl">Flycast > Settings > Advanced > Log to File</span> має бути увімкнений, а RetroAchievements має бути активовано та виконано вхід в обліковий запис
+                    <br>
+                    <br>
+                    За стандартних налаштувань встановлення файл <span class="hl">"flycast.log"</span> зберігається в:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Каталозі встановлення Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Не підтримується Beta-версія",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Розблокований/загальний відсоток"
         },
         customtextvarsset: "Назва набору досягнень",
-        customtextvarsplat: `Повідомлення "$gamecomplete"`
+        customtextvarsplat: `Повідомлення "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Загальний прогрес досягнень"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Режим переповнення",
                 ellipsis: "Багатокрапка",
                 scroll: "Прокручування",
-                setplat: "Сповіщення про 100% завершення"
+                setplat: "Сповіщення про 100% завершення",
+                notifycard: "Картки сповіщень",
+                notifycardshortcut: "Комбінація клавіш картки",
+                notifycardclick: "Дозволити клацання мишею"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Медіа",
             content: {
-                steamss: "Зробити знімок екрану Steam",
-                screenshots: "Додаткове медіа",
+                steamss: "Знімок екрана Steam",
+                screenshots: "Тип медіа",
                 off: "Вимкн.",
                 ssonly: "Тільки знімок екрана",
                 overlay: "Снимок екрана з наложенням сповіщення",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Вимкнути комбінації клавіш"
             }
         },
+        plugins: {
+            title: "Плагіни",
+            content: {
+                plugins: "Використовувати плагіни",
+                loadplugin: "Завантажити плагін"
+            }
+        },
         advanced: {
             title: "Розширені",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Шлях до файлу журналу",
                 rapercenttype: "Тип відсотка",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Повідомлення про розблокування",
                 customtexttitle: "Назва досягнення",
                 customtextdesc: "Опис досягнення",
+                customtextnotifycardprogresslbl: "Мітка прогресу картки",
                 scrollrepeat: "Повторення прокручування"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Масштаб тіні шрифта",
                 fontshadowx: "Горизонтальне зміщення",
                 fontshadowy: "Вертикальне зміщення",
-                decorationshadow: "Тінь декорації"
+                decorationshadow: "Тінь декорації",
+                notifycardprogresslblfontcolor: "Колір мітки прогресу картки",
+                notifycardprogressnumfontcolor: "Колір відсотка прогресу картки",
+                notifycardshortcutbtncolor: "Колір кнопки картки",
+                notifycardshortcutbtnkeycolor: "Колір клавіш картки",
+                notifycardshortcutbtnfontcolor: "Колір шрифту картки"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Рідкість",
                 showhiddenicon: "Показати приховану іконку",
                 hiddenicon: "Прихована іконка",
-                replacelogo: "Замінити Логотип"
+                replacelogo: "Замінити Логотип",
+                notifycardcustomkeys: "Власні клавіші картки",
+                notifycardcombolen: "Довжина комбінації",
+                notifycardkeyimg1: "Зображення комбінації 1",
+                notifycardkeyimg2: "Зображення комбінації 2",
+                notifycardkeyimg3: "Зображення комбінації 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Показувати повідомлення RetroAchievements для ігор, емульованих за допомогою PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Інструменти > Увімкнути запис у файл</span> повинно бути увімкнено</span>`,
         duckstation: `Показувати сповіщення RetroAchievements для ігор, емульованих через Duckstation<br><br><span class="ttdesc">❗ Файл <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> потрібно завантажити та перемістити в <span class="hl">каталог установки Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Налаштування > Досягнення > RAIntegration (Тільки для розробників)</span> має бути увімкнено</span>`,
         ppsspp: `Показувати сповіщення RetroAchievements для ігор, які емітуються через PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> має бути ввімкнено та налаштовано з такими параметрами:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Відображати сповіщення RetroAchievements для ігор, що емулюються через Flycast<br><br><span class="ttdesc">❗ Потрібна версія Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 листопада 2026 року) або новіша</span><br><br><span class="ttdesc">Параметр <span class="hl">Flycast > Settings > Advanced > Log to File</span> має бути увімкнений, а RetroAchievements має бути активовано та виконано вхід в обліковий запис</span>`,
         retroarchpath: `Встановіть шлях до лог-файлу RetroArch <span class="hl">"retroarch.log"</span><br><br><span class="ttdesc">За умовчанням, лог-файл <span class="hl">"retroarch.log"</span> зберігається в <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Встановіть шлях до лог-файлу Dolphin <span class="hl">"dolphin.log"</span><br><br><span class="ttdesc">За умовчанням, лог-файл <span class="hl">"dolphin.log"</span> зберігається в одному з наступних місць:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Встановіть шлях до лог-файлу PCSX2 <span class="hl">"emulog.txt"</span><br><br><span class="ttdesc">За умовчанням, лог-файл <span class="hl">"emulog.txt"</span> зберігається в <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Встановіть шлях до файлу журналу <span class="hl">"RALog.txt"</span> Duckstation<br><br><span class="ttdesc">За умовчанням, <span class="hl">"RALog.txt"</span> зберігається у <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Встановіть шлях до файлу журналу <span class="hl">"log.txt"</span> PPSSPP<br><br><span class="ttdesc">За стандартних параметрів встановлення <span class="hl">"log.txt"</span> зберігається в <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Вказати шлях до файлу журналу Flycast <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">За стандартних налаштувань встановлення файл <span class="hl">"flycast.log"</span> зберігається в <span class="hllb">каталозі встановлення Flycast</span></span>`,
         usecustomfontcolors: "Окремо налаштувати колір текстових елементів у сповіщенні",
         unlockmsgfontcolor: "Встановити колір першого текстового елемента",
         titlefontcolor: "Встановити колір другого текстового елемента",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Налаштувати власне повідомлення, яке відображатиметься в елементі Повідомлення про розблокування<br><br><span class="ttdesc">Цей параметр буде приховано, якщо Налаштування вигляду > Попереднє налаштування > Елементи сповіщень > Повідомлення про розблокування вимкнено</span>`,
         customtexttitle: `Налаштувати власне повідомлення, яке відображатиметься в елементі Назва досягнення<br><br><span class="ttdesc">Цей параметр буде приховано, якщо Налаштування вигляду > Попереднє налаштування > Елементи сповіщень > Назва досягнення вимкнено</span>`,
         customtextdesc: `Налаштувати власне повідомлення, яке відображатиметься в елементі Опис досягнення<br><br><span class="ttdesc">Цей параметр буде приховано, якщо Налаштування вигляду > Попереднє налаштування > Елементи сповіщень > Опис досягнення вимкнено</span>`,
+        customtextnotifycardprogresslbl: `Задайте власне повідомлення, яке відображатиметься як мітка загального прогресу досягнень у картці сповіщення<br><br><span class="ttdesc">Цей параметр буде приховано, якщо в розділі Налаштування > Сповіщення > Картки сповіщень вимкнено відповідну функцію</span>`,
         notifylinemode: "Встановити максимальну кількість рядків тексту, що відображатимуться у сповіщеннях",
         notifyoverflow: "Встановити поведінку тексту, що виходить за межі сповіщення",
         scrollrepeat: `Встановити кількість прокручувань тексту, що виходить за межі сповіщення, поки воно відображається на екрані<br><br><span class="ttdesc">Швидкість прокручування залежить від часу відображення, але великі значення повторень можуть підходити не для всіх попередніх налаштувань</span>`,
         setplat: "Показувати сповіщення про завершення кожного набору досягнень в сумісних іграх",
-        platsubtype: `Виберіть підтип сповіщення <span class="hl">100%</span> для налаштування<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Гра</span>: Сповіщення, яке відображається після розблокування всіх досягнень у грі</li><li><span class="hl">Набір</span>: Сповіщення, яке відображається після розблокування всіх досягнень в одному наборі досягнень</li></ul></span>`
+        platsubtype: `Виберіть підтип сповіщення <span class="hl">100%</span> для налаштування<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Гра</span>: Сповіщення, яке відображається після розблокування всіх досягнень у грі</li><li><span class="hl">Набір</span>: Сповіщення, яке відображається після розблокування всіх досягнень в одному наборі досягнень</li></ul></span>`,
+        plugins: `Увімкнути підтримку завантаження плагінів у застосунку<br><br><span class="ttdesc">Плагіни розширюють функціональність інших платформ/ігор, даючи змогу відстежувати досягнення та відображати сповіщення в застосунку</span>`,
+        loadplugin: "Завантажити плагін із диска та розпакувати його до каталогу плагінів застосунку",
+        ratestconnection: "Перевірити підключення до API RetroAchievements за допомогою наданих облікових даних",
+        notifycard: `Розгорніть поточне сповіщення у вигляді «картки» за допомогою комбінації клавіш<br><br><span class="ttdesc">Поточне сповіщення буде призупинено на екрані, доки ви знову не натиснете вказану комбінацію клавіш</span><br><br><span class="ttdesc">Цей параметр доступний лише тоді, коли значення <span class="hl">Максимальна кількість сповіщень</span> встановлено на 1</span>`,
+        notifycardshortcut: `Вкажіть комбінацію клавіш, яка використовуватиметься для розгортання поточного сповіщення у вигляді «картки» або закриття активної картки сповіщення`,
+        notifycardclick: `Дозволити натискання на сповіщення для розгортання його у вигляд «картки» або закриття активної картки сповіщення натисканням кнопки швидкого доступу<br><br><span class="ttdesc">Дозвіл на використання клацань мишею для сповіщень, розташованих поверх активної гри, може перешкоджати реєстрації клацань у вікні гри</span>`,
+        notifycardprogresslblfontcolor: "Задайте колір текстової мітки загального прогресу досягнень у картці сповіщення",
+        notifycardprogressnumfontcolor: "Задайте колір відсоткового значення загального прогресу досягнень у картці сповіщення",
+        notifycardshortcutbtncolor: "Задайте колір фону кнопки швидкого доступу в картці сповіщення",
+        notifycardshortcutbtnkeycolor: "Задайте колір фону клавіш, що відображаються всередині кнопки швидкого доступу в картці сповіщення",
+        notifycardshortcutbtnfontcolor: "Задайте колір шрифту клавіш, що відображаються всередині кнопки швидкого доступу в картці сповіщення",
+        notifycardcustomkeys: "Замінити клавіші клавіатури, що відображаються на картці сповіщення, власними зображеннями",
+        notifycardcombolen: "Встановити кількість зображень, які відображатимуться замість стандартних клавіш клавіатури на картці сповіщення",
+        notifycardkeyimg1: "Завантажити файл зображення для відображення першої клавіші на картці сповіщення",
+        notifycardkeyimg2: "Завантажити файл зображення для відображення другої клавіші на картці сповіщення",
+        notifycardkeyimg3: "Завантажити файл зображення для відображення третьої клавіші на картці сповіщення"
     },
     update: {
         updateavailable: "Доступне оновлення",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `URL <span class="hl">сторінки гри</span> на сайті RetroAchievements — це число після <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Встановити типовим для RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Перевірити підключення",
+        success: {
+            title: "Підключено",
+            sub: "Успішно підключено до RetroAchievements."
+        },
+        failure: {
+            title: "Не підключено",
+            sub: "Не вдалося підключитися до API RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Помилка облікових даних",
+                    sub: "Необхідно вказати ім’я користувача RetroAchievements та ключ API."
+                },
+                decrypt: {
+                    title: "Помилка розшифрування",
+                    sub: "Не вдалося розшифрувати ключ API RetroAchievements, збережений на диску. Будь ласка, введіть свій ключ API RetroAchievements ще раз."
+                },
+                auth: {
+                    title: "Помилка авторизації",
+                    sub: "Не вдалося отримати доступ до RetroAchievements за допомогою наданих облікових даних. Будь ласка, перевірте ім’я користувача та ключ API RetroAchievements."
+                },
+                user: {
+                    title: "Користувача не знайдено",
+                    sub: `Не знайдено користувача RetroAchievements, який відповідає "$rauser". Будь ласка, перевірте своє ім’я користувача RetroAchievements.`
+                },
+                network: {
+                    title: "Помилка мережі",
+                    sub: "Не вдалося отримати доступ до RetroAchievements. Будь ласка, перевірте підключення до Інтернету та спробуйте ще раз."
+                },
+                server: {
+                    title: "Помилка сервера",
+                    sub: "Не вдалося підключитися до RetroAchievements через помилку сервера. Будь ласка, спробуйте ще раз пізніше."
+                }
+            }
         }
     }
 }

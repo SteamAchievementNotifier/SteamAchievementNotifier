@@ -304,3 +304,68 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 @keyframes ssbrout {
     to { border-radius: var(--br); }
 }
+
+body[bottomcenter][animdir="up"],
+body[topcenter][animdir="down"] {
+    padding: 0;
+}
+
+/* body[bottomcenter][notifycard][animdir="up"] .wrapper#notifycard {
+    bottom: 0;
+    animation:
+        cardfadein var(--cardtransition) linear forwards,
+        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards,
+        cardinsetup var(--cardtransition) var(--cardtransition) ease-out forwards;
+}
+
+body[topcenter][notifycard][animdir="down"] .wrapper#notifycard {
+    top: 0;
+    animation:
+        cardfadein var(--cardtransition) linear forwards,
+        cardexpand var(--cardtransition) var(--cardtransition) ease-out forwards,
+        cardinsetdown var(--cardtransition) var(--cardtransition) ease-out forwards;
+}
+
+@keyframes cardinsetup {
+    to { bottom: var(--cardpady); }
+}
+
+@keyframes cardinsetdown {
+    to { top: var(--cardpady); }
+} */
+
+body[bottomcenter][notifycard][animdir="up"] .wrapper#notifycard {
+    bottom: 0;
+    animation:
+        cardfadein var(--notifycardtransition) linear forwards,
+        cardexpand var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        cardinsetup var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        var(--glowanim);
+}
+
+body[topcenter][notifycard][animdir="down"] .wrapper#notifycard {
+    top: 0;
+    animation:
+        cardfadein var(--notifycardtransition) linear forwards,
+        cardexpand var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        cardinsetdown var(--notifycardtransition) var(--notifycardtransition) ease-out forwards,
+        var(--glowanim);
+}
+
+@keyframes cardinsetup {
+    to { bottom: var(--notifycardpady); }
+}
+
+@keyframes cardinsetdown {
+    to { top: var(--notifycardpady); }
+}
+
+#notifycard_title {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+}
+
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
+}

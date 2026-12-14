@@ -163,3 +163,13 @@ body:not([ss])[ssdisplay] .wrapper#bg {
 #achcontent > span:has(.scroller) {
     margin-right: 1rem;
 }
+
+#notifycard_title {
+    font-family: "customfont", "Noto Sans Medium", "Roboto";
+}
+
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Noto Sans Light", "Roboto";
+}

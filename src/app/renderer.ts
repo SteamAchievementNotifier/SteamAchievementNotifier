@@ -104,6 +104,12 @@ config.set("logtype","san") // Reset App Log to "san.log" on launch
     }
 })().catch(err => log.write("WARN",`Unable to verify localStorage: ${(err as Error).message}`))
 
+// If present, checks/repairs each property of the desktop shortcut
+if (config.get("desktop")) {
+    const { repaired, err } = sanhelper.repairshortcut()
+    repaired ? log.write("INFO",`Desktop shortcut repaired successfully`) : (!repaired && err ? log.write("WARN",`Unable to repair desktop shortcut: ${err}`) : null)
+}
+
 sanhelper.beta && sanhelper.checkbetastatus()
 
 ipcRenderer.on("noshortcuts",(event,value: boolean) => document.body.toggleAttribute("noshortcuts",value))
@@ -425,9 +431,11 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 for (const id of (["","bronze","silver"] as const)) {
                     if (optbtn.id === `iconborderimg${id}`) return sanhelper.setfilepath("img",`saniconborder${id ? `_${id}` : ""}.png`)
                 }
+                
                 if (optbtn.id === "plat") return sanhelper.setfilepath("img","ribbon.svg")
                 if (optbtn.id === "maskimg") return sanhelper.setfilepath("img","san_trophy_mask.png")
                 if (optbtn.id === "customimgicon") return sanhelper.setfilepath("img","sanlogosquare.svg")
+                if (optbtn.id.startsWith("notifycardkeyimg")) return sanconfig.defaultfiles[optbtn.id] as string
                 if (optbtn.id !== "logo" && !optbtn.id.includes("decoration")) return ""
 
                 if (optbtn.id === "logo") return sanconfig.defaulticons.get(preset)!["logo"] as string
@@ -589,6 +597,8 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 addHTML: Object.entries(vars).map(([key,value]) => `<span class="wrapper"><code class="ttcode">{${key}}</code></span>=<span>${value}`).join("</span>")
             })
         }
+
+        document.body.toggleAttribute("notifycard",config.get("notifycard"))
     }
 
     document.body.toggleAttribute("nativeos",config.get(`${keypath}.preset`) === "os")
@@ -915,7 +925,11 @@ ipcRenderer.on("appaudio",(event,type) => {
 document.getElementById("test")!.onclick = sendtestnotify
 
 ipcRenderer.on("customisernotify",(event,obj: Info) => {
-    const wrapper = document.querySelector(".wrapper:has(> webview)")! as HTMLElement
+    if (!webview) return
+
+    const wrapper = document.querySelector(".wrapper:has(> webview)") as HTMLElement | null
+    if (!wrapper) return
+    
     let { width, height } = sanhelper.getpresetbounds(obj.customisation.preset)
     !width && !height && log.write("WARN",`Error parsing "width"/"height" values for "${obj.customisation.preset}" preset: No <meta> tag found in body`)
 
@@ -934,7 +948,11 @@ ipcRenderer.on("customisernotify",(event,obj: Info) => {
         obj.customisation = themeswitchcustomisation || obj.customisation
     }
 
-    webview && webview.send("notify",obj)
+    try {
+        webview && webview.send("notify",obj)
+    } catch (err) {
+        !(err as Error).message.startsWith("The WebView must be attached to the DOM") && log.write("WARN",err as Error)
+    }
 })
 
 ipcRenderer.on("queue",(event,queue: WinType[]) => {
@@ -1007,11 +1025,13 @@ window.addEventListener("lang",async () => {
 
 const checkdialogstatus = (input: HTMLInputElement) => config.set(input.id,input.checked)
 
+ipcRenderer.on("notifypause",(event,pause: boolean) => document.querySelector(".rect#test > #progresscircle")!.toggleAttribute("paused",pause))
+
 ipcRenderer.on("notifyprogress",(event,displaytime: number,finish?: boolean) => {
     const progresscircle = document.querySelector(".rect#test > #progresscircle")! as HTMLElement
     progresscircle.style.setProperty("--displaytime",`${displaytime * 1000}ms`)
 
-    if (finish) return progresscircle.removeAttribute("running")
+    if (finish) return ["running","paused"].forEach(attr => progresscircle.removeAttribute(attr))
     progresscircle.setAttribute("running","")
 })
 

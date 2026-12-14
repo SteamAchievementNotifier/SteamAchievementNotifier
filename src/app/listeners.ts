@@ -20,7 +20,6 @@ let extwin: BrowserWindow | null = null
 let statwin: BrowserWindow | null = null
 let gametimerwin: BrowserWindow | null = null
 let replay: { queueobj: WinType, src?: number } | null = null
-const gameartfiles: string[] = []
 let emu: string | null = null
 
 const extwinsstate: ExtWinsState = {
@@ -321,7 +320,7 @@ export const listeners = {
 
             try {
                 fs.rmSync(temp,{ recursive: true, force: true })
-                fs.mkdirSync(temp)
+                fs.mkdirSync(temp,{ recursive: true })
                 return log.write("INFO",`"${temp}" directory cleared successfully`)
             } catch (err) {
                 return log.write("ERROR",`Error clearing "${temp}" directory: ${err as Error}`)
@@ -425,11 +424,11 @@ export const listeners = {
                     steampath,
                     gamename
                 }
-
-                const getgameartimgs = async (obj: object,files: string[]): Promise<{ icon: string, gameartlibhero: string }> => {
+                
+                const getgameartimgs = async (obj: object): Promise<{ icon: string, gameartlibhero: string }> => {
                     return {
-                        icon: await gameart.get({ ...obj, type: "icon" } as GameArt,files).then(res => res).catch(fallback => fallback),
-                        gameartlibhero: await gameart.get({ ...obj, type: "library_hero" } as GameArt,files).then(res => res).catch(fallback => fallback)
+                        icon: await gameart.get({ ...obj, type: "icon" } as GameArt).then(res => res).catch(fallback => fallback),
+                        gameartlibhero: await gameart.get({ ...obj, type: "library_hero" } as GameArt).then(res => res).catch(fallback => fallback)
                     }
                 }
 
@@ -437,14 +436,14 @@ export const listeners = {
                     !ra && worker && worker.webContents.send("steam3id",true)
 
                     const { steam3id, skipss } = ra ? { steam3id: 0, skipss: true } : await new Promise<{ steam3id: number, skipss?: boolean }>(resolve => ipcMain.once("steam3id",async (event,steam3id: number = 0,skipss?: boolean) => resolve({ steam3id, skipss })))
-                    const { icon, gameartlibhero } = ra ?? await getgameartimgs({ ...gameartobj, steam3id },gameartfiles)
+                    const { icon, gameartlibhero } = ra ?? await getgameartimgs({ ...gameartobj, steam3id })
                     const gamearticon = ra ? null : await gameart.convertICO(icon,tempdir)
 
                     skipss && sendtrackinfo(gamename,gamearticon || icon,gameartlibhero)
                 } catch (err) {
                     log.write("ERROR",`Error sending tracking info to Worker: ${err}`)
                     
-                    const { icon, gameartlibhero } = ra ?? await getgameartimgs(gameartobj,gameartfiles)
+                    const { icon, gameartlibhero } = ra ?? await getgameartimgs(gameartobj)
                     const gamearticon = ra ? null : await gameart.convertICO(icon,tempdir)
 
                     sendtrackinfo(gamename,gamearticon ?? icon,gameartlibhero)
@@ -913,6 +912,7 @@ export const listeners = {
             }
 
             globalShortcut.register(config.get("replaynotifyshortcut") as string,() => ipcMain.emit("replaynotify"))
+            syncpauseshortcut()
         })
 
         ipcMain.on("loadfile",async (event,filetype) => {
@@ -942,6 +942,44 @@ export const listeners = {
 
         const queue: WinType[] = []
         const runningmap = new Map<number,BrowserWindow | Notification>()
+        
+        const pausemap = new Map<number,"paused" | "closing">()
+        const finishmap = new Map<number,() => void>()
+        const customisationmap = new Map<number,Customisation>()
+
+        // The pause shortcut is only registered while a pausable notification is on screen
+        const syncpauseshortcut = () => {
+            const config = sanconfig.get()
+            const { notifycard, notifycardshortcut, noshortcuts, notifymax } = config.store
+
+            const [id] = runningmap.keys()
+            const pausable = notifycard && !noshortcuts && notifymax === 1 && runningmap.get(id) instanceof BrowserWindow
+
+            globalShortcut.unregister(notifycardshortcut)
+            if (!pausable) return
+
+            !globalShortcut.register(notifycardshortcut,() => ipcMain.emit("pausenotify")) && log.write("WARN",`Unable to register "notifycardshortcut" "${notifycardshortcut}" - it may already be in use by another application`)
+        }
+
+        const clearpause = (id: number) => {
+            pausemap.delete(id)
+            finishmap.delete(id)
+            customisationmap.delete(id)
+            syncpauseshortcut()
+        }
+                    
+        // Pauses/resumes the notification's animations (including `offscreenwin` if `extwin` is active), pauses the progress circle and increases window height
+        const setplayback = (id: number,pause: boolean,shortcut: string,pos?: NotifyPos) => {
+            for (const notifywin of [notifywins.get(id),offscreenwins.get(id)]) {
+                if (notifywin instanceof BrowserWindow && !notifywin.isDestroyed()) {
+                    notifywin.webContents.send("playback",pause,shortcut,pos)
+                    notifywin.on("will-resize",event => event.preventDefault())
+                }
+            }
+
+            win.webContents.send("notifypause",pause)
+        }
+        
         const posmap = new Map<"topleft" | "topcenter" | "topright" | "bottomleft" | "bottomcenter" | "bottomright",{ y: number, items: { id: number, win: BrowserWindow, bounds: { width: number, height: number, x: number, y: number }, type: NotifyType }[] }>()
 
         const gameartobj: GameArtObj = {
@@ -1057,10 +1095,9 @@ export const listeners = {
                         gameartobj[key] = value
                     }
                 } else {
-                    // Gets all Game Art img files and assigns them to the global "gameartobj" object
+                    // Gets all Game Art img files
                     for (const [key,value] of Object.entries(await gameart.getall(
                         { appid, hqicon, steam3id, steampath },
-                        gameartfiles,
                         __temp,
                         __root
                     ))) {
@@ -1100,7 +1137,8 @@ export const listeners = {
 
         const buildnotify = async (notify: Notify): Promise<BuildNotifyInfo> => {
             const config = sanconfig.get()
-            const { id, type, customisation, gamename, steam3id, apiname, icon, percent, hidden, setname } = notify
+            const { id, type, customisation, gamename, steam3id, apiname, icon, percent, hidden } = notify
+            const text = await sanhelper.getnotifytext(notify)
 
             return {
                 id,
@@ -1110,9 +1148,9 @@ export const listeners = {
                 steam3id,
                 apiname,
                 name: notify.name,
-                unlockmsg: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtextunlockmsg,notify)) || (type === "set" ? (gamename || await language.get("gametitle")) : notify.type === "plat" ? await language.get("congrats") : await language.get("achievementunlocked")),
-                title: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtexttitle,notify)) || (type === "set" ? setname : type === "plat" ? await language.get("gamecomplete") : notify.name),
-                desc: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtextdesc,notify)) || (type === "set" ? await language.get("setcomplete") : type === "plat" ? await language.get("gamecompletedesc") : notify.desc),
+                unlockmsg: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextunlockmsg,notify)) || (type === "set" ? (gamename || await language.get("gametitle")) : notify.type === "plat" ? await language.get("congrats") : await language.get("achievementunlocked")),
+                title: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtexttitle,notify)) || text.title,
+                desc: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextdesc,notify)) || text.desc,
                 icon,
                 percent: {
                     value: sanhelper.plattype(type) ? 0 : percent,
@@ -1120,7 +1158,9 @@ export const listeners = {
                     semirarity: config.get("semirarity"),
                     isplat: sanhelper.plattype(type)
                 },
-                hidden
+                hidden,
+                notifycardprogresslbl: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextnotifycardprogresslbl,notify)) || text.progresslbl,
+                notifycardprogressnum: sanhelper.gettotalpercent(notify)
             } as BuildNotifyInfo
         }
 
@@ -1137,10 +1177,16 @@ export const listeners = {
             const screenheight = monitor.bounds.height
             const notifywidth = dims.width * scale
             const ssheight = (type && wintype !== "sswin" && config.get("screenshots") === "overlay" && customisation && customisation.ssdisplay) ? 175 : 0
-            const notifyheight = (dims.height + ssheight) * scale
         
             const bordersize = 50
             const glowsize = type ? bordersize * scale : 0
+
+            const notifycard = !!type && wintype !== "sswin" && !!config.get("notifycard")
+            const cardwindowheight = 175 * scale
+            const cardpad = 25 * scale
+            const cardglowspace = 30 * scale
+
+            const notifyheight = notifycard ? Math.max(cardwindowheight, (dims.height + ssheight) * scale + cardpad) + cardglowspace + glowsize : (dims.height + ssheight) * scale
 
             // `!offset ? 0 : ...` fixes issue where presets containing HTML with a `meta` tag "offset" attribute value of 0 would still be assigned an offset, causing incorrect placement
             const top = !offset ? 0 : ((glowsize / 2) * -1) + (bordersize / 2)
@@ -1179,6 +1225,11 @@ export const listeners = {
 
         const notifywins = new Map<number,BrowserWindow | Notification | null>()
         const offscreenwins = new Map<number,BrowserWindow | null>()
+
+        const iscardclickable = () => {
+            const { notifycard, notifycardclick, notifymax } = sanconfig.get().store
+            return notifycard && notifycardclick && notifymax === 1
+        }
 
         const checkifrunning = (info: BuildNotifyInfo,monitorid?: number): any => {
             const i = queue.findIndex(obj => obj.notify.id === info.id)
@@ -1260,7 +1311,10 @@ export const listeners = {
 
                 notifywin.loadFile(basehtml)
                 config.get("screenshots") !== "off" && config.get("ssdelay") > 0 && notifywin.setContentProtection(true) // If `ssdelay` > 0, prevents on-screen notification from being captured to prevent duplicate notifications in screenshots
-                notifywin.setIgnoreMouseEvents(true)
+
+                const clickable = iscardclickable()
+                notifywin.setIgnoreMouseEvents(!clickable || process.platform !== "linux", { forward: clickable })
+                
                 notifywin.setAlwaysOnTop(true,"screen-saver",1000)
                 config.get("extwin") && !config.get("nohwa") && process.platform !== "linux" && notifywin.setOpacity(!config.get("extwinnotify") ? (sanhelper.devmode ? 0.5 : 0) : 1)
 
@@ -1294,7 +1348,9 @@ export const listeners = {
                         gameartlogo: logo,
                         notifylinemode,
                         notifyoverflow,
-                        ra: notify.ra
+                        ra: notify.ra,
+                        notifycard: !!config.get("notifycard"),
+                        notifycardclick: iscardclickable()
                     } as Info
                 }
 
@@ -1386,6 +1442,7 @@ export const listeners = {
                         }
 
                         shownotify(win,bounds,isextwin)
+                        !isextwin && win.setResizable(false)
                     }
                     
                     preparewin(notifywin as BrowserWindow)
@@ -1400,6 +1457,9 @@ export const listeners = {
             (config.get("audiosrc") === "app" || notifywin instanceof Notification && config.get("audiosrc") !== "off") && win.webContents.send("appaudio",notify.type)
 
             runningmap.set(notify.id,notifywin)
+            customisationmap.set(notify.id,customisation)
+            
+            syncpauseshortcut()
 
             ipcMain.emit(`${notify.id}`) // Sends event to `createsswin()` to build screenshot for `notify.id`
             
@@ -1424,6 +1484,8 @@ export const listeners = {
                     offscreenwin.webContents.send("notifyfinished",id)
                 }
             }
+
+            finishmap.set(notify.id,() => { try { notifyfinished(notify.id) } catch {} })
 
             // "animend" is received from `base.ts`, rather than controlled from here via Timeout
             // This allows notifications to dictate when to close, rather than being closed after `displaytime` with no context of animation progress
@@ -1460,6 +1522,7 @@ export const listeners = {
 
                 log.write("INFO",msg)
                 runningmap.delete(id)
+                clearpause(id)
 
                 // Reposition and re-offset remaining notifications
                 for (const [pos,stack] of posmap.entries()) {
@@ -1524,6 +1587,7 @@ export const listeners = {
                 ;["notifyfinished","animend"].forEach(event => ipcMain.emit(event,null,id))
                 
                 id && runningmap.delete(id)
+                clearpause(id)
     
                 win.webContents.send("notifyprogress",0,true) // Resets UI progress circle
             } catch (err) {
@@ -1532,6 +1596,35 @@ export const listeners = {
             }
 
             return log.write("ERROR",`Notification window failed${apiname ? ` for ${apiname}` : ""}${err ? `: ${err}` : ""}\n\n${success ? "✅" : "❌"} Cleanup ${success ? "performed successfully" : `failed: ${catcherr || ""}`}`)
+        })
+
+        ipcMain.on("notifyhover",(event,hover: boolean) => {
+            if (!iscardclickable() || process.platform === "linux") return
+            BrowserWindow.fromWebContents(event.sender)?.setIgnoreMouseEvents(!hover,{ forward: true })
+        })
+
+        // First press pauses the running notification, second press closes it
+        ipcMain.on("pausenotify",() => {
+            const { notifymax, notifycardshortcut } = sanconfig.get().store
+            const [id] = runningmap.keys()
+            if (id === undefined || notifymax !== 1 || !(runningmap.get(id) instanceof BrowserWindow)) return
+
+            const state = pausemap.get(id)
+            if (state === "closing") return
+
+            if (!state) {
+                pausemap.set(id,"paused")
+
+                const customisation = customisationmap.get(id)
+                setplayback(id,true,notifycardshortcut,customisation && !customisation.usecustompos ? customisation.pos : undefined)
+
+                return log.write("INFO",`Notification ${id} paused`)
+            }
+
+            pausemap.set(id,"closing")
+            ipcMain.removeAllListeners(`animend_${id}`)
+            log.write("INFO",`Notification ${id} closed early`)
+            finishmap.get(id)?.()
         })
 
         ipcMain.on("replaynotify",() => {
@@ -1673,11 +1766,11 @@ export const listeners = {
             try {
                 const VDF = await import("simple-vdf")
                 const localconfig = fs.readFileSync(path.join(sanhelper.steampath,"userdata",`${steam3id}`,"config","localconfig.vdf")).toString()
-                const { InGameOverlayScreenshotHotKey } = VDF.parse(localconfig).UserLocalConfigStore.system || "KEY_F12"
+                const sshotkey = VDF.parse(localconfig)?.UserLocalConfigStore?.system?.InGameOverlayScreenshotHotKey || "KEY_F12"
                 
                 const { steamkeycodes } = await import("./keycodes")
-                const hotkey = steamkeycodes.get(InGameOverlayScreenshotHotKey)?.[0]
-                if (!hotkey) return log.write("WARN",`"${InGameOverlayScreenshotHotKey}" not found in "steamkeycodes" Map`)
+                const hotkey = steamkeycodes.get(sshotkey)?.[process.platform === "win32" ? 0 : 1]
+                if (!hotkey) return log.write("WARN",`"${sshotkey}" not found in "steamkeycodes" Map`)
 
                 sanhelper.triggerkeypress([hotkey])
             } catch (err) {
@@ -1776,8 +1869,9 @@ export const listeners = {
         const decryptrakey = async (key: string): Promise<string | Error> => {
             try {
                 const { safeStorage } = await import("electron")
-                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : sanconfig.get().store.rakey                
+                return safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(key,"base64")) : key
             } catch (err) {
+                sanconfig.get().set("rakey","") // Reset "rakey" in config on decryption failure to prompt user to re-enter
                 return err as Error
             }
         }
@@ -1790,6 +1884,11 @@ export const listeners = {
         ipcMain.on("ragame",async (event,status: RAStatus,ragame?: RAGame) => win.webContents.send("ragame",status,ragame))
         ipcMain.on("emu",(event,_emu: string | null) => emu = _emu) // Updates global `emu` variable with name of current emulator (or `null` if nothing is running)
         ipcMain.on("getemu",event => ipcMain.emit("sendemu",null,emu)) // Sends emulator name to `screenshot.ts` if `notify.ra` is true
+        ipcMain.on("raconnection",(event,raconnection: RAConnection) => {
+            win.show()
+            win.focus()
+            win.webContents.send("raconnection",raconnection) // Forward RA connection events from `raworker.ts` to `renderer.ts`
+        })
 
         ipcMain.on("betaunsupported",() => {
             if (!sanhelper.beta) return

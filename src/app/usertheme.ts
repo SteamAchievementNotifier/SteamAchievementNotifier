@@ -316,7 +316,7 @@ export const usertheme = {
 
         const newid = labelmatch ? labelmatch.id as number : (ids.length ? Math.max(...ids) + 1 : 0)
 
-        const customisation: Customisation = customobj || config.get(`customisation.${type}`) as Customisation
+        const customisation: Customisation = structuredClone(customobj || config.get(`customisation.${type}`) as Customisation)
         delete (customisation as any).usertheme
 
         for (const key of settingslvlkeys) {

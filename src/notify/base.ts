@@ -1,6 +1,7 @@
 import { ipcRenderer } from "electron"
 import path from "path"
 import fs from "fs"
+import { pathToFileURL } from "url"
 
 window.addEventListener("unhandledrejection",event => ipcRenderer.send("notifyfailed",event.reason as Error))
 window.addEventListener("error",event => ipcRenderer.send("notifyfailed",event.error as Error))
@@ -14,6 +15,8 @@ const hiddenelems = [
 ]
 
 let notifyid: number = -1
+let carddata: { title: string, desc: string, icon: string, gameicon: string, notifycardprogresslbl: string, notifycardprogressnum: string, keyimgs: string[] | null } | null = null
+const paused = new Set<CSSAnimation>()
 
 const notifyhelper = {
     appendcss: (preset: string) => {
@@ -26,6 +29,7 @@ const notifyhelper = {
     
         return link
     },
+    cssurl: (url: string) => `url("${url.replace(/\\/g,"/").replace(/"/g,"%22")}")`,
     get audioextensions(): string[] {
         return [
             ".wav",
@@ -96,7 +100,7 @@ const notifyhelper = {
             if (customisation.customfont) {   
                 const style = document.createElement("style")
                 style.id = "fontloader"
-                style.textContent = `@font-face {\n\tfont-family: "customfont";\n\tsrc: url("${customisation.customfont}");\n\t}\n\n.wrapper#achcont > .wrapper#achcontent {\n\tfont-family: "customfont" !important;\n\t}`
+                style.textContent = `@font-face {\n\tfont-family: "customfont";\n\tsrc: url("${customisation.customfont}");\n\t}\n\n.wrapper#achcont > .wrapper#achcontent,\n.wrapper#notifycard {\n\tfont-family: "customfont" !important;\n\t}`
                 document.head.appendChild(style)
             }
 
@@ -177,7 +181,6 @@ const notifyhelper = {
                 ["--bgimgbrightness",`${customisation.bgimgbrightness}%`],
                 ["--brightness",`${customisation.brightness}%`],
                 ["--roundness",`${(customisation.roundness / 4) * (customisation.scale / 100)}px`],
-                // ["--fontsize", `${(customisation.usecustomfontsizes ? 1 : customisation.fontsize / 100) * fontsizescalefactor}`],
                 ["--fontsize", `${customisation.usecustomfontsizes ? 1 : customisation.fontsize / 100}`],
                 ["--opacity", `${customisation.opacity / 100}`],
                 ["--iconroundness",customisation.iconroundness === 100 ? "50%" : `${(customisation.iconroundness / 6) * (customisation.scale / 100)}px`],
@@ -185,6 +188,7 @@ const notifyhelper = {
                 ["--fontshadow",customisation.fontshadow ? `drop-shadow(${customisation.fontshadowx}px ${customisation.fontshadowy}px ${(customisation.scale / 100) * customisation.fontshadowscale}px ${customisation.fontshadowcolor}) `.repeat(3) : "none"],
                 ["--logo",getcustomicon("logo")],
                 ["--decoration",getcustomicon("decoration")],
+                ["--notifycarddecoration",getcustomicon("decoration") || getcustomicon("logo")],
                 ["--decorationdisplaytype","block"],
                 ["--gs",customisation.usepercent ? (percent.isplat ? "100" : percent.value.toFixed(1)) : `${getpercent()}`],
                 ["--unit",customisation.usepercent ? "%" : (customisation.preset === "epicgames" ? " XP" : (customisation.preset === "xbox360" || customisation.preset === "gfwl" ? "G" : ""))],
@@ -212,15 +216,14 @@ const notifyhelper = {
                 ["--iconanimcolor",`${customisation.iconanimcolor}`],
                 ["--logoscale",`${customisation.logoscale / 100}`],
                 ["--decorationscale",`${customisation.decorationscale / 100}`],
-                // ["--unlockmsgfontsize",`${((customisation.usecustomfontsizes ? customisation.unlockmsgfontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
-                // ["--titlefontsize",`${((customisation.usecustomfontsizes ? customisation.titlefontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
-                // ["--descfontsize",`${((customisation.usecustomfontsizes ? customisation.descfontsize : customisation.fontsize) / 100) * fontsizescalefactor}`],
                 ["--unlockmsgfontsize",`${(customisation.usecustomfontsizes ? customisation.unlockmsgfontsize : customisation.fontsize) / 100}`],
                 ["--titlefontsize",`${(customisation.usecustomfontsizes ? customisation.titlefontsize : customisation.fontsize) / 100}`],
                 ["--descfontsize",`${(customisation.usecustomfontsizes ? customisation.descfontsize : customisation.fontsize) / 100}`],
                 ["--unlockmsgfontcolor",`${customisation.usecustomfontcolors ? customisation.unlockmsgfontcolor : customisation.fontcolor}`],
                 ["--titlefontcolor",`${customisation.usecustomfontcolors ? customisation.titlefontcolor : customisation.fontcolor}`],
                 ["--descfontcolor",`${customisation.usecustomfontcolors ? customisation.descfontcolor : customisation.fontcolor}`],
+                ["--notifycardprogresslblfontcolor",`${customisation.usecustomfontcolors ? customisation.notifycardprogresslblfontcolor : customisation.fontcolor}`],
+                ["--notifycardprogressnumfontcolor",`${customisation.usecustomfontcolors ? customisation.notifycardprogressnumfontcolor : customisation.fontcolor}`],
                 ["--iconborder",customisation.showiconborder ? `url('${(!customisation.iconborderrarity ? customisation.iconborderimg : (percent.value > percent.semirarity ? customisation.iconborderimgbronze : (percent.value <= percent.semirarity && percent.value > percent.rarity ? customisation.iconborderimgsilver : customisation.iconborderimg)))}')` : ""],
                 ["--iconborderpos",`${customisation.iconborderpos === "back" ? -1 : 99}`],
                 ["--iconborderscale",`${customisation.iconborderscale / 100}`],
@@ -375,6 +378,50 @@ const notifyhelper = {
         for (const anim of anims) {
             anim.startTime = origin
         }
+    },
+    setplaybackstate: (pause: boolean) => {
+        if (!pause) {
+            paused.forEach(anim => anim.play())
+            return paused.clear()
+        }
+
+        for (const anim of document.getAnimations()) {
+            if (!(anim instanceof CSSAnimation) || anim.playState !== "running") continue
+            anim.pause()
+            paused.add(anim)
+        }
+    },
+    setnotifycard: (data: NonNullable<typeof carddata>,shortcut: string) => {
+        const notifycard = document.getElementById("notifycard")!
+        notifycard.innerHTML = fs.readFileSync(path.join(__dirname,"card.html"),"utf-8")
+
+        // `textContent` (not `innerHTML`) so achievement text can never be parsed as markup
+        notifycard.querySelector("#notifycard_title")!.textContent = data.title
+        notifycard.querySelector("#notifycard_desc")!.textContent = data.desc
+        notifycard.querySelector("#notifycard_progresslbl")!.textContent = data.notifycardprogresslbl
+        notifycard.querySelector("#notifycard_progressnum")!.textContent = data.notifycardprogressnum
+
+        ;(notifycard.querySelector("#notifycard_achicon") as HTMLElement).style.setProperty("--icon",notifyhelper.cssurl(data.icon))
+        ;(notifycard.querySelector("#notifycard_gameicon") as HTMLElement).style.setProperty("--icon",notifyhelper.cssurl(data.gameicon))
+
+        const shortcutbtn = notifycard.querySelector("#notifycard_shortcutbtn")!
+
+        if (data.keyimgs) {
+            data.keyimgs.filter(img => !!img).forEach((src,i) => {
+                i && shortcutbtn.append(document.createTextNode(" + "))
+
+                const img = document.createElement("img")
+                img.className = "notifycard_shortcutimg"
+                // img.onerror = () => img.remove()
+                img.src = pathToFileURL(src).href
+                shortcutbtn.append(img)
+            })
+
+            return
+        }
+        
+        const shortcutkeys = shortcut.split("+").map(key => `<span class="notifycard_shortcutkey">${key}</span>`).join(" + ")
+        shortcutbtn.insertAdjacentHTML("beforeend",shortcutkeys)
     }
 }
 
@@ -382,13 +429,44 @@ try {
     document.body.addEventListener("animationend",({ animationName }) => animationName === "animend" && ipcRenderer.send(`animend_${notifyid}`,notifyid))
     
     ipcRenderer.on("notify",async (event,obj: Info,id: number) => {
-        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra } = obj
+        const { info: { type, appid, steam3id, apiname, unlockmsg, title, desc, icon, percent, hidden, notifycardprogresslbl, notifycardprogressnum }, customisation, iswebview, steampath, hqicon, temp, ssalldetails, screenshots, gamearticon, gameartlibhero, gameartlogo, notifylinemode, notifyoverflow, ra, notifycard, notifycardclick } = obj
         notifyid = id // Store globally to access in "notifyfinished" IPC event
     
         try {
             document.body.setAttribute(type,"")
             type === "set" && document.body.setAttribute("plat","")
             document.body.toggleAttribute("noiconanim",!!!customisation.iconanim)
+
+            let hovering = false
+
+            if (notifycard && !iswebview) {
+                carddata = {
+                    title,
+                    desc,
+                    notifycardprogresslbl,
+                    notifycardprogressnum,
+                    icon,
+                    gameicon: (!ra && !appid) ? "../img/gameicon.png" : ((await notifyhelper.convertICO(gamearticon,temp)) || gamearticon),
+                    keyimgs: customisation.notifycardcustomkeys ? [1,2,3].slice(0,parseInt(customisation.notifycardcombolen)).map(num => customisation[`notifycardkeyimg${num}`] as string) : null,
+                }
+
+                const pos = !customisation.usecustompos ? customisation.pos : undefined
+                document.body.setAttribute("animdir",pos?.startsWith("bottom") ? "up" : "down")
+                
+                if (notifycardclick) {
+                    // Prevent the entire notification card area from swallowing game clicks
+                    document.onmousemove = ({ target }) => {
+                        const hover = !!(target as Element).closest("#outerwrapper,#notifycard")
+                        if (hover !== hovering) ipcRenderer.send("notifyhover",hovering = hover)
+                    }
+    
+                    // Click the notification to open the card, then click the button to close it
+                    document.body.onclick = ({ target }) => {
+                        const selector = document.body.hasAttribute("paused") ? "#notifycard_shortcutbtn" : "#outerwrapper"
+                        ;(target as Element).closest(selector) && ipcRenderer.send("pausenotify")
+                    }
+                }
+            }
     
             const ssdisplay = screenshots === "overlay" && customisation.ssdisplay
             document.body.toggleAttribute("ssdisplay",ssdisplay)
@@ -445,7 +523,7 @@ try {
                 const achicons = document.querySelectorAll("#achicon")!
                 achicons.forEach(achicon => (achicon as HTMLImageElement)!.src = icon)
     
-                const ss = iswebview && !customisation.elemsmatch && iswebview.startsWith("ss") ? "ss" : ""
+                const ss = !!iswebview?.startsWith("ss") && !customisation.elemsmatch && iswebview.startsWith("ss") ? "ss" : ""
 
                 const percentvalue = percent.isplat ? 0 : Math.max(parseFloat(percent.value.toFixed(1)),0.1)
                 const percentimg = percentvalue <= percent.rarity ? "gold" : ((percentvalue <= percent.semirarity && percentvalue > percent.rarity) ? "silver" : "bronze")
@@ -557,7 +635,32 @@ try {
     })
     
     ipcRenderer.once("ss",() => document.body.setAttribute("ss",""))
-    ipcRenderer.on("playback",(event,shouldpause: boolean) => document.body.toggleAttribute("paused",shouldpause))
+
+    // ipcRenderer.on("playback",(event,pause: boolean,shortcut: string) => {
+    //     notifyhelper.setplaybackstate(pause)
+
+    //     for (const attr of ["paused","notifycard"] as const) {
+    //         document.body.toggleAttribute(attr,pause)
+    //     }
+
+    //     const html = fs.readFileSync(path.join(__dirname,"card.html"),"utf-8")
+    //     document.getElementById("notifycard")!.insertAdjacentHTML("beforeend",html)
+        
+    //     const shortcutkeys = shortcut.split("+").map(key => `<span class="notifycard_shortcutkey">${key}</span>`).join(" + ")
+
+    //     const shortcutbtn = document.getElementById("notifycard_shortcutbtn") as HTMLButtonElement
+    //     shortcutbtn.insertAdjacentHTML("beforeend",shortcutkeys)
+    // })
+
+    ipcRenderer.on("playback",(event,pause: boolean,shortcut?: string) => {
+        notifyhelper.setplaybackstate(pause)
+        const showcard = pause && !!shortcut && !!carddata
+
+        document.body.toggleAttribute("paused",pause)
+        document.body.toggleAttribute("notifycard",showcard)
+
+        showcard && notifyhelper.setnotifycard(carddata!,shortcut!)
+    })
     
     ipcRenderer.on("notifyfinished",(event,id: number,isextwin?: boolean,preset?: string) => {
         try {

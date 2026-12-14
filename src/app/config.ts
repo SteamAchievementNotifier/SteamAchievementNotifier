@@ -4,6 +4,34 @@ import path from "path"
 import Store from "electron-store"
 import { __root, sanhelper } from "./sanhelper"
 
+// Caches parsed `config.json` contents, so `config.get()` does not re-read the entire file on disk for every element when opening menus
+// Cache is cleared on write (i.e. `config.set()`), and when the current block ends or reaches an `await`
+class SANStore<T extends Record<string,any>> extends Store<T> {
+    private cache?: T
+
+    get store(): T {
+        if (!this.cache) {
+            this.cache = super.store
+            queueMicrotask(() => this.cache = undefined)
+        }
+        
+        return this.cache
+    }
+
+    set store(value: T) {
+        this.cache = undefined
+        super.store = value
+    }
+
+    get<Key extends keyof T>(key: Key): T[Key]
+    get<Key extends keyof T>(key: Key,defaultvalue: Required<T>[Key]): Required<T>[Key]
+    get<Key extends string,Value = unknown>(key: Exclude<Key,keyof T>,defaultvalue?: Value): Value
+    get(key: string,defaultvalue?: unknown): unknown {
+        const value = super.get(key as any,defaultvalue as any)
+        return typeof value === "object" && value !== null ? structuredClone(value) : value
+    }
+}
+
 // Contains keys whose values are filepaths in "config"
 const configfilekeys = [
     "ovpath",
@@ -30,10 +58,12 @@ export const customfilekeys = [
     "sounddir",
     "soundfile",
     "percentbadgeimg",
-    "iconborderimg"
+    "iconborderimg",
+    "notifycardkeyimg"
 ].flatMap(id => {
     if (id === "percentbadgeimg") return ["bronze","silver","gold"].flatMap(type => [`${id}${type}`,`ss${id}${type}`])
     if (id === "iconborderimg") return ["bronze","silver"].map(type => `${id}${type}`).concat(id)
+    if (id === "notifycardkeyimg") return [1,2,3].map(n => `${id}${n}`)
     
     return [id]
 })
@@ -44,6 +74,7 @@ export const shortcutkeys = new Map<string,boolean>([
     ["statwin",false],
     ["gametimerwin",false],
     ["replaynotify",false],
+    ["notifycard",false],
     ["customtrigger",true]
 ])
 
@@ -330,6 +361,7 @@ export const sanconfig = {
                 pcsx2path: "",
                 duckstationpath: "",
                 ppsspppath: "",
+                flycastpath: "",
                 rauser: "",
                 rakey: "",
                 rauseemudir: false,
@@ -367,6 +399,9 @@ export const sanconfig = {
                 uimode: "advanced",
                 setplat: true,
                 plugins: false,
+                notifycard: false,
+                notifycardshortcut: "CTRL+SHIFT+P",
+                notifycardclick: false,
                 customisation: {
                     main: {} as Customisation,
                     semi: {} as Customisation,
@@ -521,7 +556,18 @@ export const sanconfig = {
                 customtextunlockmsg: "",
                 customtexttitle: "",
                 customtextdesc: "",
+                customtextnotifycardprogresslbl: "",
                 scrollrepeat: 1,
+                notifycardprogresslblfontcolor: "#ffffff",
+                notifycardprogressnumfontcolor: "#ffffff",
+                notifycardshortcutbtncolor: "#bbbbbb",
+                notifycardshortcutbtnkeycolor: "#dddddd",
+                notifycardshortcutbtnfontcolor: "#161616",
+                notifycardcustomkeys: false,
+                notifycardcombolen: "3",
+                notifycardkeyimg1: sanhelper.setfilepath("img","keys/_ctrl.svg"),
+                notifycardkeyimg2: sanhelper.setfilepath("img","keys/_shift.svg"),
+                notifycardkeyimg3: sanhelper.setfilepath("img","keys/p.svg"),
                 usertheme: [] as UserTheme[]
             }
 
@@ -591,7 +637,7 @@ export const sanconfig = {
 
         return obj
     },
-    get: (watch?: boolean): Store<Config> => new Store<Config>({
+    get: (watch?: boolean): Store<Config> => new SANStore<Config>({
         cwd: sanhelper.appdata,
         watch: watch || false
     }),
@@ -701,10 +747,24 @@ export const sanconfig = {
         const { customisation } = sanconfig.create()
         const defaultkeys = Object.keys(customisation[type]).filter(key => key !== "usertheme" && !settingslvlkeys.includes(key as keyof Customisation))
 
+        // Prevents re-validating missing filepaths in "set" userthemes on every launch
+        if (type === "plat") {
+            const defaultset = customisation.set.usertheme[0].customisation as Customisation
+            const defaultsetkeys = Object.keys(defaultset).filter(key => key !== "usertheme" && !settingslvlkeys.includes(key as keyof Customisation))
+            const userthemes = (config.get("customisation.plat.usertheme") ?? []) as UserTheme[]
+
+            for (const [i,theme] of userthemes.entries()) {
+                if (!theme.set) continue
+                await sanconfig.validateconfigkeys(Object.keys(theme.set),defaultsetkeys,defaultset,`plat.usertheme.${i}.set`)
+            }
+        }
+
         // Link the default "set" customisation to any "plat" Theme saved before "set" `NotifyType` existed
         sanhelper.plattype(type) && await sanconfig.linkset(config,customisation.set.usertheme[0].customisation as Customisation)
 
         userthemes.forEach((theme,i) => {
+            if (type === "set") return // "set" validation already handled by `sanconfig.linkset()` above
+
             const userthemecustomicons = theme.customisation!.customicons
             const userthemeiconkeys = Object.keys(userthemecustomicons)
 

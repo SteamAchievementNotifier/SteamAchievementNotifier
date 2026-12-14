@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026. nov. 23.) vagy újabb verzió szükséges
+                    <br>
+                    <br>
+                    A <span class="hl">Flycast > Settings > Advanced > Log to File</span> opciónak engedélyezve kell lennie, a RetroAchievements funkciónak bekapcsolva kell lennie, és be kell jelentkezni
+                    <br>
+                    <br>
+                    Az alapértelmezett telepítési beállítások mellett a <span class="hl">"flycast.log"</span> fájl itt található:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">A Flycast telepítési könyvtára</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Nem támogatott Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Feloldott/összes százalék"
         },
         customtextvarsset: "Achievement készlet neve",
-        customtextvarsplat: `"$gamecomplete" üzenet`
+        customtextvarsplat: `"$gamecomplete" üzenet`,
+        customtextnotifycardprogresslbl: "Teljes eredményhaladás"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Túlcsordulási mód",
                 ellipsis: "Három pont",
                 scroll: "Görgetés",
-                setplat: "100%-os értesítések"
+                setplat: "100%-os értesítések",
+                notifycard: "Értesítési kártyák",
+                notifycardshortcut: "Kártya gyorsbillentyű",
+                notifycardclick: "Egérkattintások elfogadása"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Média",
             content: {
-                steamss: "Steam képernyőkép készítése",
-                screenshots: "További média",
+                steamss: "Steam-képernyőkép",
+                screenshots: "Médiatípus",
                 off: "Ki",
                 ssonly: "Csak képernyőkép",
                 overlay: "Képernyőkép értesítési átfedéssel",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Billentyűparancsok Letiltása"
             }
         },
+        plugins: {
+            title: "Bővítmények",
+            content: {
+                plugins: "Bővítmények használata",
+                loadplugin: "Bővítmény betöltése"
+            }
+        },
         advanced: {
             title: "Haladó",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Naplófájl elérési út",
                 rapercenttype: "Százalék típus",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Feloldási üzenet",
                 customtexttitle: "Teljesítmény címe",
                 customtextdesc: "Teljesítmény leírása",
+                customtextnotifycardprogresslbl: "Kártya előrehaladásának címkéje",
                 scrollrepeat: "Görgetés ismétlése"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Betűárnyék mérete",
                 fontshadowx: "Vízszintes eltolás",
                 fontshadowy: "Függőleges eltolás",
-                decorationshadow: "Dekoráció árnyéka"
+                decorationshadow: "Dekoráció árnyéka",
+                notifycardprogresslblfontcolor: "Kártya előrehaladási címkéje",
+                notifycardprogressnumfontcolor: "Kártya előrehaladási százaléka",
+                notifycardshortcutbtncolor: "Kártyagomb színe",
+                notifycardshortcutbtnkeycolor: "Kártya billentyűszíne",
+                notifycardshortcutbtnfontcolor: "Kártya betűszíne"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Ritkaság",
                 showhiddenicon: "Rejtett ikon megjelenítése",
                 hiddenicon: "Rejtett ikon",
-                replacelogo: "Logó cseréje"
+                replacelogo: "Logó cseréje",
+                notifycardcustomkeys: "Egyéni kártyagombok",
+                notifycardcombolen: "Kombináció hossza",
+                notifycardkeyimg1: "1. kombináció képe",
+                notifycardkeyimg2: "2. kombináció képe",
+                notifycardkeyimg3: "3. kombináció képe",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Teljesítmények értesítéseinek megjelenítése PCSX2-ban emulált játékokhoz<br><br><span class="ttdesc"><span class="hl">PCSX2 > Eszközök > Fájl naplózás engedélyezése</span> engedélyezve kell, hogy legyen</span>`,
         duckstation: `RetroAchievements értesítések megjelenítése Duckstation segítségével emulált játékokhoz<br><br><span class="ttdesc">❗ A <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> fájlt le kell tölteni és áthelyezni a <span class="hl">Duckstation telepítési könyvtárába</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Beállítások > Eredmények > RAIntegration (Csak fejlesztőknek)</span> engedélyezve kell lennie</span>`,
         ppsspp: `RetroAchievements értesítések megjelenítése a PPSSPP-n keresztül emulált játékokhoz<br><br><span class="ttdesc"><span class="hl">Beállítások > Eszközök > Fejlesztői eszközök > Általános > Naplózás fájlba</span> engedélyezve kell legyen, és a következő beállításokkal kell konfigurálni:<br><br><ul><li><span class="hllb">Teljesítmények</span>: <span class="hlgreen">Információ</span></span>`,
+        flycast: `RetroAchievements értesítések megjelenítése a Flycast segítségével emulált játékokhoz<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026. nov. 23.) vagy újabb verzió szükséges</span><br><br><span class="ttdesc">A <span class="hl">Flycast > Settings > Advanced > Log to File</span> opciónak engedélyezve kell lennie, a RetroAchievements funkciónak bekapcsolva kell lennie, és be kell jelentkezni</span>`,
         retroarchpath: `Állítsd be a RetroArch <span class="hl">"retroarch.log"</span> napló fájl elérési útját<br><br><span class="ttdesc">Alapértelmezett telepítési beállításokkal a <span class="hl">"retroarch.log"</span> itt található: <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Állítsd be a Dolphin <span class="hl">"dolphin.log"</span> napló fájl elérési útját<br><br><span class="ttdesc">Alapértelmezett telepítési beállításokkal a <span class="hl">"dolphin.log"</span> az alábbi helyek egyikén található:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Állítsd be a PCSX2 <span class="hl">"emulog.txt"</span> napló fájl elérési útját<br><br><span class="ttdesc">Alapértelmezett telepítési beállításokkal a <span class="hl">"emulog.txt"</span> itt található: <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Állítsa be a <span class="hl">"RALog.txt"</span> fájl elérési útját a Duckstationhoz<br><br><span class="ttdesc">Alapértelmezett telepítési beállításokkal a <span class="hl">"RALog.txt"</span> fájl a következő helyen található: <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Adja meg a PPSSPP <span class="hl">"log.txt"</span> naplófájl elérési útját<br><br><span class="ttdesc">Alapértelmezett telepítési beállítások esetén a <span class="hl">"log.txt"</span> fájl itt található: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `A Flycast <span class="hl">"flycast.log"</span> naplófájljának elérési útjának megadása<br><br><span class="ttdesc">Az alapértelmezett telepítési beállítások mellett a <span class="hl">"flycast.log"</span> fájl a <span class="hllb">Flycast telepítési könyvtárában</span> található</span>`,
         usecustomfontcolors: "Állítsa be a szövegelemek színét az értesítésen belül egyedileg",
         unlockmsgfontcolor: "Állítsa be az első szövegelem színét",
         titlefontcolor: "Állítsa be a második szövegelem színét",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Az Feloldási üzenet elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Feloldási üzenet le van tiltva</span>`,
         customtexttitle: `A Teljesítmény címe elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Teljesítmény címe le van tiltva</span>`,
         customtextdesc: `A Teljesítmény leírása elemben megjelenítendő egyéni üzenet beállítása<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Testreszabó > Előbeállítás > Értesítési elemek > Teljesítmény leírása le van tiltva</span>`,
+        customtextnotifycardprogresslbl: `Egyéni üzenet beállítása, amely a teljes achievement előrehaladás címkéjeként jelenik meg az értesítési kártyán<br><br><span class="ttdesc">Ez a beállítás rejtve lesz, ha a Beállítások > Értesítések > Értesítési kártyák opció le van tiltva</span>`,
         notifylinemode: "Az értesítésekben megjelenítendő szövegsorok maximális számának beállítása",
         notifyoverflow: "Az értesítésekben túlcsorduló szöveg viselkedésének beállítása",
         scrollrepeat: `Annak beállítása, hogy a túlcsorduló szöveg hányszor görgessen, amíg az értesítés a képernyőn látható<br><br><span class="ttdesc">A görgetési sebesség a megjelenítési időtől függ, de a magasabb ismétlési értékek nem feltétlenül megfelelőek minden előbeállításhoz</span>`,
         setplat: "Értesítések megjelenítése minden achievement készlet teljesítéséről a kompatibilis játékokban",
-        platsubtype: `Válaszd ki a testreszabni kívánt <span class="hl">100%-os</span> értesítés altípusát<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Játék</span>: Az értesítés akkor jelenik meg, amikor a játék összes achievementje feloldásra került</li><li><span class="hl">Készlet</span>: Az értesítés akkor jelenik meg, amikor egy adott achievement készlet összes achievementje feloldásra került</li></ul></span>`
+        platsubtype: `Válaszd ki a testreszabni kívánt <span class="hl">100%-os</span> értesítés altípusát<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Játék</span>: Az értesítés akkor jelenik meg, amikor a játék összes achievementje feloldásra került</li><li><span class="hl">Készlet</span>: Az értesítés akkor jelenik meg, amikor egy adott achievement készlet összes achievementje feloldásra került</li></ul></span>`,
+        plugins: `A beépülő modulok alkalmazáson belüli betöltésének engedélyezése<br><br><span class="ttdesc">A bővítmények kiterjesztik az alkalmazás funkcionalitását, lehetővé téve más platformok és játékok esetében az eredmények követését és az értesítések megjelenítését</span>`,
+        loadplugin: "Bővítmény betöltése a lemezről és kibontása az alkalmazás bővítménykönyvtárába",
+        ratestconnection: "Kapcsolat tesztelése a RetroAchievements API-val a megadott hitelesítő adatokkal",
+        notifycard: `Az aktuális értesítés kibontása "kártya" nézetbe egy billentyűparancs segítségével<br><br><span class="ttdesc">Az aktuális értesítés a képernyőn marad szüneteltetve, amíg a megadott billentyűparancsot újra meg nem nyomják</span><br><br><span class="ttdesc">Ez a beállítás csak akkor lesz elérhető, ha a <span class="hl">Maximális értesítések</span> értéke 1</span>`,
+        notifycardshortcut: `A billentyűparancs megadása, amellyel az aktuális értesítés "kártya" nézetbe bontható ki, vagy egy aktív értesítési kártya bezárható`,
+        notifycardclick: `Értesítések kattintással történő kibontásának engedélyezése "kártya" nézetbe, vagy egy aktív értesítési kártya bezárása a gyorsbillentyű gombjára kattintva<br><br><span class="ttdesc">Ha engedélyezed az egérkattintások fogadását az értesítéseknél, miközben azok egy aktív játék fölött jelennek meg, előfordulhat, hogy a játékablak nem érzékeli a kattintásokat</span>`,
+        notifycardprogresslblfontcolor: "A teljes achievement előrehaladás címkéjének színének beállítása az értesítési kártyán",
+        notifycardprogressnumfontcolor: "A teljes achievement előrehaladás százalékának színének beállítása az értesítési kártyán",
+        notifycardshortcutbtncolor: "Az értesítési kártyán található gyorsbillentyűgomb háttérszínének beállítása",
+        notifycardshortcutbtnkeycolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk háttérszínének beállítása",
+        notifycardshortcutbtnfontcolor: "Az értesítési kártyán található gyorsbillentyűgombon belül megjelenő billentyűk betűszínének beállítása",
+        notifycardcustomkeys: "Az értesítési kártyán megjelenített billentyűk lecserélése egyéni képekre",
+        notifycardcombolen: "Az értesítési kártyán az alapértelmezett billentyűk helyett megjelenített képek számának beállítása",
+        notifycardkeyimg1: "Képfájl betöltése az értesítési kártya első billentyűjeként való megjelenítéshez",
+        notifycardkeyimg2: "Képfájl betöltése az értesítési kártya második billentyűjeként való megjelenítéshez",
+        notifycardkeyimg3: "Képfájl betöltése az értesítési kártya harmadik billentyűjeként való megjelenítéshez"
     },
     update: {
         updateavailable: "Frissítés elérhető",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `A RetroAchievements webhely <span class="hl">játékoldalának</span> <span class="hl">URL-címében</span> – ez a <span class="hl">game/</span> után szereplő szám: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Beállítás alapértelmezettként a RetroAchievements számára"
+        }
+    },
+    raconnection: {
+        title: "Kapcsolat tesztelése",
+        success: {
+            title: "Csatlakoztatva",
+            sub: "Sikeres kapcsolat a RetroAchievements szolgáltatással."
+        },
+        failure: {
+            title: "Nincs kapcsolat",
+            sub: "Nem sikerült csatlakozni a RetroAchievements API-hoz.",
+            reason: {
+                credentials: {
+                    title: "Hitelesítési adatok hibája",
+                    sub: "Meg kell adni egy RetroAchievements felhasználónevet és egy API-kulcsot is."
+                },
+                decrypt: {
+                    title: "Visszafejtési hiba",
+                    sub: "Nem sikerült visszafejteni a lemezen tárolt RetroAchievements API-kulcsot. Kérjük, adja meg újra a RetroAchievements API-kulcsát."
+                },
+                auth: {
+                    title: "Hitelesítési hiba",
+                    sub: "A megadott hitelesítő adatokkal nem sikerült elérni a RetroAchievements szolgáltatást. Kérjük, ellenőrizze a RetroAchievements felhasználónevét és API-kulcsát."
+                },
+                user: {
+                    title: "A felhasználó nem található",
+                    sub: `Nem található RetroAchievements-felhasználó a(z) "$rauser" névvel. Kérjük, ellenőrizze a RetroAchievements felhasználónevét.`
+                },
+                network: {
+                    title: "Hálózati hiba",
+                    sub: "Nem sikerült elérni a RetroAchievements szolgáltatást. Kérjük, ellenőrizze az internetkapcsolatát, majd próbálja újra."
+                },
+                server: {
+                    title: "Szerverhiba",
+                    sub: "Szerverhiba miatt nem sikerült csatlakozni a RetroAchievements szolgáltatáshoz. Kérjük, próbálja újra később."
+                }
+            }
         }
     }
 }

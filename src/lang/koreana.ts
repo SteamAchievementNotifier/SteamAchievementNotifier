@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026년 11월 23일) 이상 버전이 필요합니다
+                    <br>
+                    <br>
+                    RetroAchievements를 활성화하고 로그인한 상태에서 <span class="hl">Flycast > Settings > Advanced > Log to File</span> 옵션을 활성화해야 합니다
+                    <br>
+                    <br>
+                    기본 설치 설정에서는 <span class="hl">"flycast.log"</span> 파일이 다음 위치에 저장됩니다:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast 설치 디렉터리</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "지원되지 않는 Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "잠금 해제/전체 비율"
         },
         customtextvarsset: "업적 세트 이름",
-        customtextvarsplat: `"$gamecomplete" 메시지`
+        customtextvarsplat: `"$gamecomplete" 메시지`,
+        customtextnotifycardprogresslbl: "전체 도전 과제 진행률"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "오버플로 모드",
                 ellipsis: "줄임표",
                 scroll: "스크롤",
-                setplat: "100% 달성 알림"
+                setplat: "100% 달성 알림",
+                notifycard: "알림 카드",
+                notifycardshortcut: "카드 단축키",
+                notifycardclick: "마우스 클릭 허용"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "미디어",
             content: {
-                steamss: "Steam 스크린 샷 찍기",
-                screenshots: "추가 미디어",
+                steamss: "Steam 스크린샷",
+                screenshots: "미디어 유형",
                 off: "끔",
                 ssonly: "스크린샷만",
                 overlay: "알림 오버레이가있는 스크린 샷",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "키보드 단축키 비활성화"
             }
         },
+        plugins: {
+            title: "플러그인",
+            content: {
+                plugins: "플러그인 사용",
+                loadplugin: "플러그인 불러오기"
+            }
+        },
         advanced: {
             title: "고급 설정",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "로그 파일 경로",
                 rapercenttype: "퍼센트 유형",
                 hard: "하드코어",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "잠금 해제 메시지",
                 customtexttitle: "업적 제목",
                 customtextdesc: "업적 설명",
+                customtextnotifycardprogresslbl: "카드 진행률 레이블",
                 scrollrepeat: "스크롤 반복"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "폰트 그림자 크기",
                 fontshadowx: "수평 오프셋",
                 fontshadowy: "수직 오프셋",
-                decorationshadow: "장식 그림자"
+                decorationshadow: "장식 그림자",
+                notifycardprogresslblfontcolor: "카드 진행률 레이블",
+                notifycardprogressnumfontcolor: "카드 진행률 백분율",
+                notifycardshortcutbtncolor: "카드 버튼 색상",
+                notifycardshortcutbtnkeycolor: "카드 키 색상",
+                notifycardshortcutbtnfontcolor: "카드 글꼴 색상"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "희귀도",
                 showhiddenicon: "숨은 아이콘 표시",
                 hiddenicon: "숨은 아이콘",
-                replacelogo: "로고 바꾸기"
+                replacelogo: "로고 바꾸기",
+                notifycardcustomkeys: "사용자 지정 카드 키",
+                notifycardcombolen: "콤보 길이",
+                notifycardkeyimg1: "콤보 이미지 1",
+                notifycardkeyimg2: "콤보 이미지 2",
+                notifycardkeyimg3: "콤보 이미지 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `PCSX2로 에뮬레이션된 게임의 RetroAchievements 알림을 표시합니다<br><br><span class="ttdesc"><span class="hl">PCSX2 > 도구 > 파일 로깅 활성화</span>가 활성화되어야 합니다</span>`,
         duckstation: `Duckstation을 통해 에뮬레이션된 게임의 RetroAchievements 알림을 표시<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> 파일을 다운로드하여 <span class="hl">Duckstation의 설치 디렉토리</span>로 이동해야 합니다</span><br><br><span class="ttdesc"><span class="hl">Duckstation > 설정 > 업적 > RAIntegration (개발자 전용)</span>을 활성화해야 합니다</span>`,
         ppsspp: `PPSSPP를 통해 에뮬레이트된 게임의 RetroAchievements 알림 표시<br><br><span class="ttdesc"><span class="hl">설정 > 도구 > 개발자 도구 > 일반 > 파일에 로그 기록</span> 옵션이 활성화되어 있으며, 다음 설정으로 구성되어야 합니다:<br><br><ul><li><span class="hllb">도전 과제</span>: <span class="hlgreen">정보</span></span>`,
+        flycast: `Flycast를 통해 에뮬레이션된 게임의 RetroAchievements 알림 표시<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (2026년 11월 23일) 이상 버전이 필요합니다</span><br><br><span class="ttdesc">RetroAchievements를 활성화하고 로그인한 상태에서 <span class="hl">Flycast > Settings > Advanced > Log to File</span> 옵션을 활성화해야 합니다</span>`,
         retroarchpath: `RetroArch의 <span class="hl">"retroarch.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정을 사용할 경우, <span class="hl">"retroarch.log"</span>는 <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span>에 저장됩니다.</span>`,
         dolphinpath: `Dolphin의 <span class="hl">"dolphin.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정을 사용할 경우, <span class="hl">"dolphin.log"</span>는 다음 위치 중 하나에 저장됩니다:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `PCSX2의 <span class="hl">"emulog.txt"</span> 로그 파일 경로를 설정합니다<br><br><span class="ttdesc">기본 설치 설정에서는 <span class="hl">"emulog.txt"</span>가 <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span>에 저장됩니다</span>`,
         duckstationpath: `Duckstation의 <span class="hl">"RALog.txt"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정에서 <span class="hl">"RALog.txt"</span>는 <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span>에 저장됩니다</span>`,
         ppsspppath: `PPSSPP의 <span class="hl">"log.txt"</span> 로그 파일 경로를 설정<br><br><span class="ttdesc">기본 설치 설정을 사용하는 경우, <span class="hl">"log.txt"</span> 파일은 다음 위치에 저장됩니다: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Flycast의 <span class="hl">"flycast.log"</span> 로그 파일 경로 설정<br><br><span class="ttdesc">기본 설치 설정에서는 <span class="hl">"flycast.log"</span> 파일이 <span class="hllb">Flycast 설치 디렉터리</span>에 저장됩니다</span>`,
         usecustomfontcolors: "알림 내 텍스트 요소의 색상을 개별적으로 설정",
         unlockmsgfontcolor: "첫 번째 텍스트 요소의 색상 설정",
         titlefontcolor: "두 번째 텍스트 요소의 색상 설정",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `잠금 해제 메시지 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 잠금 해제 메시지가 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         customtexttitle: `업적 제목 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 업적 제목이 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         customtextdesc: `업적 설명 요소에 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">사용자 지정 > 프리셋 > 알림 요소 > 업적 설명이 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
+        customtextnotifycardprogresslbl: `알림 카드 내 전체 도전 과제 진행률의 레이블로 표시할 사용자 지정 메시지를 설정합니다<br><br><span class="ttdesc">설정 > 알림 > 알림 카드가 비활성화된 경우 이 옵션은 숨겨집니다</span>`,
         notifylinemode: "알림에 표시할 텍스트의 최대 줄 수를 설정합니다",
         notifyoverflow: "알림에서 텍스트가 넘칠 경우의 동작을 설정합니다",
         scrollrepeat: `알림이 화면에 표시되는 동안 넘치는 텍스트를 스크롤할 횟수를 설정합니다<br><br><span class="ttdesc">스크롤 속도는 표시 시간에 따라 달라지며, 반복 횟수가 너무 높으면 일부 프리셋에 적합하지 않을 수 있습니다</span>`,
         setplat: "호환되는 게임에서 각 도전 과제 세트를 완료할 때 알림을 표시합니다",
-        platsubtype: `사용자 지정할 <span class="hl">100%</span> 알림 하위 유형을 선택하세요<br><br><span class="ttdesc" nostar><ul><li><span class="hl">게임</span>: 게임 내 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li><li><span class="hl">세트</span>: 하나의 도전 과제 세트에 포함된 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li></ul></span>`
+        platsubtype: `사용자 지정할 <span class="hl">100%</span> 알림 하위 유형을 선택하세요<br><br><span class="ttdesc" nostar><ul><li><span class="hl">게임</span>: 게임 내 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li><li><span class="hl">세트</span>: 하나의 도전 과제 세트에 포함된 모든 도전 과제를 잠금 해제했을 때 표시되는 알림</li></ul></span>`,
+        plugins: `앱 내 플러그인 로드 기능 활성화<br><br><span class="ttdesc">플러그인을 사용하면 다른 플랫폼 및 게임의 업적을 추적하고 앱 내에 알림을 표시할 수 있습니다</span>`,
+        loadplugin: "디스크에서 플러그인을 불러와 앱의 플러그인 디렉터리에 압축 해제",
+        ratestconnection: "제공된 인증 정보로 RetroAchievements API 연결 테스트",
+        notifycard: `키보드 단축키를 사용하여 현재 알림을 "카드" 보기로 확장합니다<br><br><span class="ttdesc">지정한 키보드 단축키를 다시 누를 때까지 현재 알림이 화면에 일시 정지된 상태로 표시됩니다</span><br><br><span class="ttdesc"><span class="hl">최대 알림 수</span>가 1로 설정된 경우에만 이 옵션을 사용할 수 있습니다</span>`,
+        notifycardshortcut: `현재 알림을 "카드" 보기로 확장하거나 활성 알림 카드를 닫는 데 사용할 키보드 단축키를 지정합니다`,
+        notifycardclick: `알림을 클릭하여 "카드" 보기로 확장하거나 단축키 버튼을 클릭하여 활성 알림 카드를 닫을 수 있도록 허용합니다<br><br><span class="ttdesc">활성 게임 위에 표시된 알림이 마우스 클릭을 허용하도록 설정하면 게임 창 내부에서 클릭이 인식되지 않을 수 있습니다</span>`,
+        notifycardprogresslblfontcolor: "알림 카드 내 전체 도전 과제 진행률 텍스트 레이블의 색상을 설정합니다",
+        notifycardprogressnumfontcolor: "알림 카드 내 전체 도전 과제 진행률 백분율의 색상을 설정합니다",
+        notifycardshortcutbtncolor: "알림 카드 내 단축키 버튼의 배경색을 설정합니다",
+        notifycardshortcutbtnkeycolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 배경색을 설정합니다",
+        notifycardshortcutbtnfontcolor: "알림 카드 내 단축키 버튼에 표시되는 키보드 키의 글꼴 색상을 설정합니다",
+        notifycardcustomkeys: "알림 카드에 표시되는 키보드 키를 사용자 지정 이미지로 대체합니다",
+        notifycardcombolen: "알림 카드에서 기본 키보드 키 대신 표시할 이미지의 개수를 설정합니다",
+        notifycardkeyimg1: "알림 카드의 첫 번째 키로 표시할 이미지 파일을 불러옵니다",
+        notifycardkeyimg2: "알림 카드의 두 번째 키로 표시할 이미지 파일을 불러옵니다",
+        notifycardkeyimg3: "알림 카드의 세 번째 키로 표시할 이미지 파일을 불러옵니다"
     },
     update: {
         updateavailable: "업데이트 가능",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `RetroAchievements 사이트의 <span class="hl">게임 페이지</span> <span class="hl">URL</span>을 확인하세요. <span class="hl">game/</span> 뒤에 있는 숫자가 GameID입니다: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "RetroAchievements의 기본값으로 설정"
+        }
+    },
+    raconnection: {
+        title: "연결 테스트",
+        success: {
+            title: "연결됨",
+            sub: "RetroAchievements에 성공적으로 연결되었습니다."
+        },
+        failure: {
+            title: "연결되지 않음",
+            sub: "RetroAchievements API에 연결할 수 없습니다.",
+            reason: {
+                credentials: {
+                    title: "인증 정보 오류",
+                    sub: "RetroAchievements 사용자 이름과 API 키를 모두 입력해야 합니다."
+                },
+                decrypt: {
+                    title: "복호화 실패",
+                    sub: "디스크에 저장된 RetroAchievements API 키를 복호화할 수 없습니다. RetroAchievements API 키를 다시 입력해 주세요."
+                },
+                auth: {
+                    title: "인증 오류",
+                    sub: "제공된 인증 정보로 RetroAchievements에 연결할 수 없습니다. RetroAchievements 사용자 이름과 API 키를 확인해 주세요."
+                },
+                user: {
+                    title: "사용자를 찾을 수 없음",
+                    sub: `"$rauser"와 일치하는 RetroAchievements 사용자를 찾을 수 없습니다. RetroAchievements 사용자 이름을 확인해 주세요.`
+                },
+                network: {
+                    title: "네트워크 오류",
+                    sub: "RetroAchievements에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요."
+                },
+                server: {
+                    title: "서버 오류",
+                    sub: "서버 오류로 인해 RetroAchievements에 연결할 수 없습니다. 나중에 다시 시도해 주세요."
+                }
+            }
         }
     }
 }

@@ -16,6 +16,7 @@ The below table outlines current compatibility for emulators supporting **Retro 
 | DuckStation | ✔ | [Requires `RA_Integration-x64.dll` + log file](#duckstation): `RALog.txt`  |
 | PCSX2 | ✔ | [Requires log file](#pcsx2): `emulog.txt` |
 | PPSSPP | ✔ | [Requires log file](#ppsspp): `log.txt` |
+| Flycast | ✔ | [Requires log file](#flycast): `flycast.log` |
 | RALibRetro | ❔ | Not tested |
 | RANes | ❔ | Not tested |
 | RALibRetro | ❔ | Not tested |
@@ -131,6 +132,15 @@ To enable *log-to-file* functionality:
     - **Achievements**: *Info*
 </details>
 
+<details>
+    <summary>
+    <h4 id="flycast">Flycast</h4>
+    </summary>
+
+- ❗ Requires Flycast `v2.7-308-g40e9377fa` (Nov 23, 2026) or newer
+- **Flycast > Settings > Advanced > Log to File** must be enabled, with RetroAchievements enabled and signed in
+</details>
+
 Once complete, this **log file** can then be selected in **Steam Achievement Notifier** for the associated emulator.
 
 <h2 align="center" id="setup">IN-APP SETUP</h2>
@@ -229,6 +239,16 @@ Once an emulator is enabled, a **Log File Path** option will appear. Click the �
 - Using default installation settings, `log.txt` is stored in:
 
     - `%PROGRAMFILES%\PPSSPP\PSP\memstick\PSP\SYSTEM\DUMP`
+</details>
+
+<details>
+    <summary>
+    <h4>Flycast</h4>
+    </summary>
+
+- Using default installation settings, `flycast.log` is stored in:
+
+    - Flycast's installation directory
 </details>
 
 <br>

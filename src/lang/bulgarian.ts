@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Изисква Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 ноември 2026 г.) или по-нова версия
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> трябва да бъде активирано, както и RetroAchievements, и трябва да сте влезли в профила си
+                    <br>
+                    <br>
+                    При използване на настройките за инсталиране по подразбиране <span class="hl">"flycast.log"</span> се съхранява в:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Инсталационната директория на Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Неподдържана Бета версия",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Отключен/общ процент"
         },
         customtextvarsset: "Име на комплекта с постижения",
-        customtextvarsplat: `Съобщение "$gamecomplete"`
+        customtextvarsplat: `Съобщение "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Общ напредък на постиженията"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Режим на препълване",
                 ellipsis: "Многоточие",
                 scroll: "Превъртане",
-                setplat: "Известия за 100% завършване"
+                setplat: "Известия за 100% завършване",
+                notifycard: "Карти с известия",
+                notifycardshortcut: "Пряк път за карта",
+                notifycardclick: "Приемане на кликове с мишката"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Медия",
             content: {
-                steamss: "Вземи скрийншот на Steam",
-                screenshots: "Допълнителни медии",
+                steamss: "Екранна снимка от Steam",
+                screenshots: "Тип медия",
                 off: "Изключено",
                 ssonly: "Само екранна снимка",
                 overlay: "Снимка на екрана с известия",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Деактивиране на клавишните комбинации"
             }
         },
+        plugins: {
+            title: "Плъгини",
+            content: {
+                plugins: "Използване на плъгини",
+                loadplugin: "Зареждане на плъгин"
+            }
+        },
         advanced: {
             title: "Напреднали",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Път до лог файл",
                 rapercenttype: "Тип на процента",
                 hard: "Хардкор",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Съобщение за отключване",
                 customtexttitle: "Заглавие на постижението",
                 customtextdesc: "Описание на постижението",
+                customtextnotifycardprogresslbl: "Етикет за напредъка на картата",
                 scrollrepeat: "Повторение на превъртането"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Мащаб на сянката на шрифта",
                 fontshadowx: "Хоризонтално изместване",
                 fontshadowy: "Вертикално изместване",
-                decorationshadow: "Сянка на декорацията"
+                decorationshadow: "Сянка на декорацията",
+                notifycardprogresslblfontcolor: "Етикет за напредъка на картата",
+                notifycardprogressnumfontcolor: "Процент на напредъка на картата",
+                notifycardshortcutbtncolor: "Цвят на бутона на картата",
+                notifycardshortcutbtnkeycolor: "Цвят на клавишите на картата",
+                notifycardshortcutbtnfontcolor: "Цвят на шрифта на картата"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Рядкост",
                 showhiddenicon: "Показване на скрита икона",
                 hiddenicon: "Скрита икона",
-                replacelogo: "Заменете логото"
+                replacelogo: "Заменете логото",
+                notifycardcustomkeys: "Персонализирани клавиши на картата",
+                notifycardcombolen: "Дължина на комбинацията",
+                notifycardkeyimg1: "Изображение на комбинацията 1",
+                notifycardkeyimg2: "Изображение на комбинацията 2",
+                notifycardkeyimg3: "Изображение на комбинацията 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Показване на известия за RetroAchievements за игри, емулирани чрез PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Инструменти > Активиране на регистриране във файл</span> трябва да бъде активирано</span>`,
         duckstation: `Показване на известия от RetroAchievements за игри, емулирани чрез Duckstation<br><br><span class="ttdesc">❗ Файлът <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> трябва да бъде изтеглен и преместен в <span class="hl">директорията за инсталация на Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Настройки > Постижения > RAIntegration (Само за разработчици)</span> трябва да бъде активирано</span>`,
         ppsspp: `Показвай известия от RetroAchievements за игри, емулирани чрез PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> трябва да бъде активирано и конфигурирано със следните настройки:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Показване на известия от RetroAchievements за игри, емулирани чрез Flycast<br><br><span class="ttdesc">❗ Изисква Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 ноември 2026 г.) или по-нова версия</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> трябва да бъде активирано, както и RetroAchievements, и трябва да сте влезли в профила си</span>`,
         retroarchpath: `Задайте пътя до лог файла на RetroArch <span class="hl">"retroarch.log"</span> <br><br><span class="ttdesc">При стандартни настройки на инсталацията <span class="hl">"retroarch.log"</span> се съхранява в <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Задайте пътя до лог файла на Dolphin <span class="hl">"dolphin.log"</span><br><br><span class="ttdesc">При стандартни настройки на инсталацията <span class="hl">"dolphin.log"</span> се съхранява на едно от следните места:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Задайте пътя до лог файла на PCSX2 <span class="hl">"emulog.txt"</span><br><br><span class="ttdesc">При използване на стандартни настройки за инсталация, <span class="hl">"emulog.txt"</span> се съхранява в <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Задайте пътя до лог файла <span class="hl">"RALog.txt"</span> на Duckstation<br><br><span class="ttdesc">При стандартни настройки на инсталацията, <span class="hl">"RALog.txt"</span> се съхранява в <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Задайте пътя до лог файла <span class="hl">"log.txt"</span> на PPSSPP<br><br><span class="ttdesc">При използване на стандартните настройки за инсталация, <span class="hl">"log.txt"</span> се съхранява в <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Задаване на пътя до лог файла <span class="hl">"flycast.log"</span> на Flycast<br><br><span class="ttdesc">При използване на настройките за инсталиране по подразбиране <span class="hl">"flycast.log"</span> се съхранява в <span class="hllb">инсталационната директория на Flycast</span></span>`,
         usecustomfontcolors: "Задаване на индивидуални цветове за текстовите елементи в известието",
         unlockmsgfontcolor: "Задаване на цвят за първия текстов елемент",
         titlefontcolor: "Задаване на цвят за втория текстов елемент",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Задаване на персонализирано съобщение, което да се показва в елемента Съобщение за отключване<br><br><span class="ttdesc">Тази опция ще бъде скрита, когато Персонализатор > Предварителна настройка > Елементи на известията > Съобщение за отключване е деактивирано</span>`,
         customtexttitle: `Задаване на персонализирано съобщение, което да се показва в елемента Заглавие на постижението<br><br><span class="ttdesc">Тази опция ще бъде скрита, когато Персонализатор > Предварителна настройка > Елементи на известията > Заглавие на постижението е деактивирано</span>`,
         customtextdesc: `Задаване на персонализирано съобщение, което да се показва в елемента Описание на постижението<br><br><span class="ttdesc">Тази опция ще бъде скрита, когато Персонализатор > Предварителна настройка > Елементи на известията > Описание на постижението е деактивирано</span>`,
+        customtextnotifycardprogresslbl: `Задайте персонализирано съобщение, което да се показва като етикет за общия напредък на постиженията в картата с известие<br><br><span class="ttdesc">Тази опция ще бъде скрита, когато Настройки > Известия > Карти с известия е деактивирано</span>`,
         notifylinemode: "Задава максималния брой редове текст, които да се показват в известията",
         notifyoverflow: "Задава поведението на текста, който надвишава наличното място в известията",
         scrollrepeat: `Задава колко пъти да се превърта излишният текст, докато известието е на екрана<br><br><span class="ttdesc">Скоростта на превъртане зависи от времето на показване, но по-високите стойности на повторение може да не са подходящи за всички предварително зададени настройки</span>`,
         setplat: "Показване на известия при завършване на всеки набор от постижения в съвместимите игри",
-        platsubtype: `Изберете подтипа на известието за <span class="hl">100%</span>, който да персонализирате<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Игра</span>: Известието, което се показва при отключване на всички постижения в играта</li><li><span class="hl">Набор</span>: Известието, което се показва при отключване на всички постижения в един набор от постижения</li></ul></span>`
+        platsubtype: `Изберете подтипа на известието за <span class="hl">100%</span>, който да персонализирате<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Игра</span>: Известието, което се показва при отключване на всички постижения в играта</li><li><span class="hl">Набор</span>: Известието, което се показва при отключване на всички постижения в един набор от постижения</li></ul></span>`,
+        plugins: `Активиране на поддръжката за зареждане на плъгини в приложението<br><br><span class="ttdesc">Плъгините разширяват функционалността за други платформи/игри, като позволяват проследяване на постижения и показване на известия в приложението</span>`,
+        loadplugin: "Зареждане на плъгин от диска и извличането му в директорията за плъгини на приложението",
+        ratestconnection: "Тестване на връзката с API на RetroAchievements с предоставените идентификационни данни",
+        notifycard: `Разгънете текущото известие в изглед тип "карта" с помощта на клавишна комбинация<br><br><span class="ttdesc">Текущото известие ще остане на екрана на пауза, докато зададената клавишна комбинация не бъде натисната отново</span><br><br><span class="ttdesc">Тази опция ще бъде налична само когато <span class="hl">Максимален брой известия</span> е зададен на 1</span>`,
+        notifycardshortcut: `Задайте клавишната комбинация, използвана за разгъване на текущото известие в изглед тип "карта" или за затваряне на активна карта с известие`,
+        notifycardclick: `Позволява щракване върху известието, за да се разгъне в изглед тип "карта", или затваряне на активна карта с известие чрез щракване върху бутона за бърз достъп<br><br><span class="ttdesc">Разрешаването на известията да приемат кликове с мишката, докато се намират над активна игра, може да попречи на регистрирането на кликовете в прозореца на играта</span>`,
+        notifycardprogresslblfontcolor: "Задайте цвета на текста на етикета за общия напредък на постиженията в картата с известие",
+        notifycardprogressnumfontcolor: "Задайте цвета на процента за общия напредък на постиженията в картата с известие",
+        notifycardshortcutbtncolor: "Задайте цвета на фона на бутона за бърз достъп в картата с известие",
+        notifycardshortcutbtnkeycolor: "Задайте цвета на фона на клавишите, показани в бутона за бърз достъп в картата с известие",
+        notifycardshortcutbtnfontcolor: "Задайте цвета на шрифта на клавишите, показани в бутона за бърз достъп в картата с известие",
+        notifycardcustomkeys: "Замяна на клавишите, показвани в картата с известие, с персонализирани изображения",
+        notifycardcombolen: "Задаване на броя изображения, които да се показват вместо стандартните клавиши в картата с известие",
+        notifycardkeyimg1: "Зареждане на файл с изображение, което да се показва като първи клавиш в картата с известие",
+        notifycardkeyimg2: "Зареждане на файл с изображение, което да се показва като втори клавиш в картата с известие",
+        notifycardkeyimg3: "Зареждане на файл с изображение, което да се показва като трети клавиш в картата с известие"
     },
     update: {
         updateavailable: "Налична е актуализация",
@@ -1021,6 +1082,43 @@ export const translations = {
                 ` <span class="hl">URL адреса</span> на <span class="hl">страницата на играта</span> в сайта на RetroAchievements – това е числото след <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Задай като стандартно за RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Тестване на връзката",
+        success: {
+            title: "Свързан",
+            sub: "Успешно свързване с RetroAchievements."
+        },
+        failure: {
+            title: "Няма връзка",
+            sub: "Неуспешно свързване с API на RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Грешка в идентификационните данни",
+                    sub: "Трябва да бъдат предоставени както потребителско име за RetroAchievements, така и API ключ."
+                },
+                decrypt: {
+                    title: "Грешка при декриптиране",
+                    sub: "Неуспешно декриптиране на API ключа за RetroAchievements, съхранен на диска. Моля, въведете отново своя API ключ за RetroAchievements."
+                },
+                auth: {
+                    title: "Грешка при удостоверяване",
+                    sub: "Неуспешен достъп до RetroAchievements с предоставените идентификационни данни. Моля, проверете потребителското си име и API ключа за RetroAchievements."
+                },
+                user: {
+                    title: "Потребителят не е намерен",
+                    sub: `Не е намерен потребител в RetroAchievements, съответстващ на "$rauser". Моля, проверете потребителското си име за RetroAchievements.`
+                },
+                network: {
+                    title: "Мрежова грешка",
+                    sub: "Неуспешен достъп до RetroAchievements. Моля, проверете интернет връзката си и опитайте отново."
+                },
+                server: {
+                    title: "Грешка в сървъра",
+                    sub: "Неуспешно свързване с RetroAchievements поради грешка в сървъра. Моля, опитайте отново по-късно."
+                }
+            }
         }
     }
 }

@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Kasım 2026) veya daha yeni bir sürüm gerektirir
+                    <br>
+                    <br>
+                    RetroAchievements etkinleştirilmiş ve oturum açılmış olarak <span class="hl">Flycast > Settings > Advanced > Log to File</span> seçeneği etkinleştirilmelidir
+                    <br>
+                    <br>
+                    Varsayılan kurulum ayarları kullanıldığında <span class="hl">"flycast.log"</span> şu konumda saklanır:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast kurulum dizini</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Desteklenmeyen Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Kilidi açılan/toplam yüzde"
         },
         customtextvarsset: "Başarım setinin adı",
-        customtextvarsplat: `"$gamecomplete" mesajı`
+        customtextvarsplat: `"$gamecomplete" mesajı`,
+        customtextnotifycardprogresslbl: "Toplam başarı ilerlemesi"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Taşma Modu",
                 ellipsis: "Üç Nokta",
                 scroll: "Kaydırma",
-                setplat: "%100 Tamamlanma Bildirimleri"
+                setplat: "%100 Tamamlanma Bildirimleri",
+                notifycard: "Bildirim Kartları",
+                notifycardshortcut: "Kart Kısayolu",
+                notifycardclick: "Fare Tıklamalarını Etkinleştir"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Medya",
             content: {
-                steamss: "Steam Ekran Görüntüsü Al",
-                screenshots: "Ek Medya",
+                steamss: "Steam Ekran Görüntüsü",
+                screenshots: "Medya Türü",
                 off: "Kapalı",
                 ssonly: "Yalnızca Ekran Görüntüsü",
                 overlay: "Bildirim Üzerine Ekran Görüntüsü",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Klavye Kısayollarını Devre Dışı Bırak"
             }
         },
+        plugins: {
+            title: "Eklentiler",
+            content: {
+                plugins: "Eklentileri Kullan",
+                loadplugin: "Eklenti Yükle"
+            }
+        },
         advanced: {
             title: "Gelişmiş",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Log Dosyası Yolu",
                 rapercenttype: "Yüzde Türü",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Kilidi Açma Mesajı",
                 customtexttitle: "Başarım Başlığı",
                 customtextdesc: "Başarım Açıklaması",
+                customtextnotifycardprogresslbl: "Kart İlerleme Etiketi",
                 scrollrepeat: "Kaydırma Tekrarı"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Yazı Tipi Gölgesi Ölçeği",
                 fontshadowx: "Yatay Ofset",
                 fontshadowy: "Dikey Ofset",
-                decorationshadow: "Dekorasyon Gölgesi"
+                decorationshadow: "Dekorasyon Gölgesi",
+                notifycardprogresslblfontcolor: "Kart İlerleme Etiketi",
+                notifycardprogressnumfontcolor: "Kart İlerleme Yüzdesi",
+                notifycardshortcutbtncolor: "Kart Düğmesi Rengi",
+                notifycardshortcutbtnkeycolor: "Kart Tuş Rengi",
+                notifycardshortcutbtnfontcolor: "Kart Yazı Tipi Rengi"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Nadirlik",
                 showhiddenicon: "Gizli Simgeleri Göster",
                 hiddenicon: "Gizli Simge",
-                replacelogo: "Logoyu Değiştir"
+                replacelogo: "Logoyu Değiştir",
+                notifycardcustomkeys: "Özel Kart Tuşları",
+                notifycardcombolen: "Kombinasyon Uzunluğu",
+                notifycardkeyimg1: "Kombinasyon Görseli 1",
+                notifycardkeyimg2: "Kombinasyon Görseli 2",
+                notifycardkeyimg3: "Kombinasyon Görseli 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `RetroAchievements bildirimlerini PCSX2 ile simüle edilen oyunlar için göster<br><br><span class="ttdesc"><span class="hl">PCSX2 > Araçlar > Dosya Kaydı Etkinleştir</span> etkinleştirilmelidir</span>`,
         duckstation: `Duckstation üzerinden emüle edilen oyunlar için RetroAchievements bildirimlerini göster<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> dosyasının indirilip <span class="hl">Duckstation'ın kurulum dizinine</span> taşınması gerekir</span><br><br><span class="ttdesc"><span class="hl">Duckstation > Ayarlar > Başarılar > RAIntegration (Sadece geliştiriciler için)</span> etkinleştirilmiş olmalıdır</span>`,
         ppsspp: `PPSSPP aracılığıyla emüle edilen oyunlar için RetroAchievements bildirimlerini göster<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> etkinleştirilmeli ve aşağıdaki ayarlarla yapılandırılmalıdır:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Flycast aracılığıyla emüle edilen oyunlar için RetroAchievements bildirimlerini görüntüle<br><br><span class="ttdesc">❗ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 Kasım 2026) veya daha yeni bir sürüm gerektirir</span><br><br><span class="ttdesc">RetroAchievements etkinleştirilmiş ve oturum açılmış olarak <span class="hl">Flycast > Settings > Advanced > Log to File</span> seçeneği etkinleştirilmelidir</span>`,
         retroarchpath: `RetroArch'ın <span class="hl">"retroarch.log"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"retroarch.log"</span> şu konumda saklanır: <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Dolphin'in <span class="hl">"dolphin.log"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"dolphin.log"</span> şu konumlarda saklanır:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `PCSX2'in <span class="hl">"emulog.txt"</span> günlük dosyasının yolunu ayarlayın<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"emulog.txt"</span> şu konumda saklanır: <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Duckstation'ın <span class="hl">"RALog.txt"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarlarıyla, <span class="hl">"RALog.txt"</span> <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span> içinde saklanır</span>`,
         ppsspppath: `PPSSPP'nin <span class="hl">"log.txt"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarları kullanıldığında, <span class="hl">"log.txt"</span> şu konumda saklanır: <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Flycast <span class="hl">"flycast.log"</span> günlük dosyasının yolunu ayarla<br><br><span class="ttdesc">Varsayılan kurulum ayarları kullanıldığında <span class="hl">"flycast.log"</span>, <span class="hllb">Flycast kurulum dizininde</span> saklanır</span>`,
         usecustomfontcolors: "Bildirim içindeki metin öğelerinin rengini ayrı ayrı ayarlayın",
         unlockmsgfontcolor: "İlk metin öğesinin rengini ayarlayın",
         titlefontcolor: "İkinci metin öğesinin rengini ayarlayın",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Kilidi Açma Mesajı öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Kilidi Açma Mesajı devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         customtexttitle: `Başarım Başlığı öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Başarım Başlığı devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         customtextdesc: `Başarım Açıklaması öğesinde görüntülenecek özel bir mesaj ayarla<br><br><span class="ttdesc">Özelleştirici > Ön Ayar > Bildirim Öğeleri > Başarım Açıklaması devre dışı bırakıldığında bu seçenek gizlenir</span>`,
+        customtextnotifycardprogresslbl: `Bildirim kartında toplam başarı ilerlemesinin etiketi olarak görüntülenecek özel bir mesaj belirleyin<br><br><span class="ttdesc">Ayarlar > Bildirimler > Bildirim Kartları devre dışı bırakıldığında bu seçenek gizlenir</span>`,
         notifylinemode: "Bildirimlerde görüntülenecek maksimum metin satırı sayısını ayarla",
         notifyoverflow: "Bildirimlerde taşan metnin nasıl davranacağını ayarla",
         scrollrepeat: `Bildirim ekrandayken taşan metnin kaç kez kaydırılacağını ayarla<br><br><span class="ttdesc">Kaydırma hızı Görüntüleme Süresine bağlıdır, ancak yüksek tekrar değerleri tüm ön ayarlar için uygun olmayabilir</span>`,
         setplat: "Uyumlu oyunlarda her başarı seti tamamlandığında bildirimleri göster",
-        platsubtype: `Özelleştirilecek <span class="hl">100%</span> bildirim alt türünü seç<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Oyun</span>: Oyundaki tüm başarımlar açıldığında gösterilen bildirim</li><li><span class="hl">Set</span>: Tek bir başarı setindeki tüm başarımlar açıldığında gösterilen bildirim</li></ul></span>`
+        platsubtype: `Özelleştirilecek <span class="hl">100%</span> bildirim alt türünü seç<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Oyun</span>: Oyundaki tüm başarımlar açıldığında gösterilen bildirim</li><li><span class="hl">Set</span>: Tek bir başarı setindeki tüm başarımlar açıldığında gösterilen bildirim</li></ul></span>`,
+        plugins: `Uygulama içi eklentilerin yüklenmesi için desteği etkinleştir<br><br><span class="ttdesc">Eklentiler, diğer platformların/oyunların işlevselliğini genişleterek başarımların takip edilmesini ve uygulama içinde bildirimlerin görüntülenmesini sağlar</span>`,
+        loadplugin: "Diskten bir eklenti yükle ve uygulamanın eklenti dizinine çıkart",
+        ratestconnection: "Sağlanan kimlik bilgileriyle RetroAchievements API bağlantısını test et",
+        notifycard: `Bir klavye kısayolu kullanarak mevcut bildirimi "kart" görünümüne genişletin<br><br><span class="ttdesc">Belirtilen klavye kısayoluna tekrar basılana kadar mevcut bildirim ekranda duraklatılır</span><br><br><span class="ttdesc">Bu seçenek yalnızca <span class="hl">Maksimum Bildirim Sayısı</span> 1 olarak ayarlandığında kullanılabilir</span>`,
+        notifycardshortcut: `Mevcut bildirimi "kart" görünümüne genişletmek veya etkin bir bildirim kartını kapatmak için kullanılacak klavye kısayolunu belirleyin`,
+        notifycardclick: `Bildirime tıklayarak "kart" görünümüne genişletilmesine veya kısayol düğmesine tıklayarak etkin bildirim kartının kapatılmasına izin ver<br><br><span class="ttdesc">Bildirimlerin etkin bir oyunun üzerinde görüntülenirken fare tıklamalarını kabul etmesine izin vermek, oyun penceresindeki tıklamaların algılanmasını engelleyebilir</span>`,
+        notifycardprogresslblfontcolor: "Bildirim kartında toplam başarı ilerlemesinin metin etiketinin rengini belirleyin",
+        notifycardprogressnumfontcolor: "Bildirim kartında toplam başarı ilerlemesinin yüzdesinin rengini belirleyin",
+        notifycardshortcutbtncolor: "Bildirim kartındaki kısayol düğmesinin arka plan rengini belirleyin",
+        notifycardshortcutbtnkeycolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının arka plan rengini belirleyin",
+        notifycardshortcutbtnfontcolor: "Bildirim kartındaki kısayol düğmesinin içinde görüntülenen klavye tuşlarının yazı tipi rengini belirleyin",
+        notifycardcustomkeys: "Bildirim kartında görüntülenen klavye tuşlarını özel görsellerle değiştir",
+        notifycardcombolen: "Bildirim kartında varsayılan klavye tuşları yerine görüntülenecek görsel sayısını ayarla",
+        notifycardkeyimg1: "Bildirim kartındaki ilk tuş olarak görüntülenecek bir görsel dosyası yükle",
+        notifycardkeyimg2: "Bildirim kartındaki ikinci tuş olarak görüntülenecek bir görsel dosyası yükle",
+        notifycardkeyimg3: "Bildirim kartındaki üçüncü tuş olarak görüntülenecek bir görsel dosyası yükle"
     },
     update: {
         updateavailable: "Güncelleme mevcut",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `RetroAchievements sitesindeki <span class="hl">oyun sayfasının</span> URL'sine bakın — <span class="hl">game/</span> ifadesinden sonra gelen sayı GameID'dir: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "RetroAchievements için varsayılan olarak ayarla"
+        }
+    },
+    raconnection: {
+        title: "Bağlantıyı Test Et",
+        success: {
+            title: "Bağlandı",
+            sub: "RetroAchievements bağlantısı başarıyla kuruldu."
+        },
+        failure: {
+            title: "Bağlanılamadı",
+            sub: "RetroAchievements API bağlantısı kurulamadı.",
+            reason: {
+                credentials: {
+                    title: "Kimlik bilgileri hatası",
+                    sub: "Hem bir RetroAchievements kullanıcı adı hem de API Anahtarı girilmelidir."
+                },
+                decrypt: {
+                    title: "Şifre çözme hatası",
+                    sub: "Diskte saklanan RetroAchievements API Anahtarının şifresi çözülemedi. Lütfen RetroAchievements API Anahtarınızı yeniden girin."
+                },
+                auth: {
+                    title: "Yetkilendirme hatası",
+                    sub: "Sağlanan kimlik bilgileriyle RetroAchievements sunucusuna erişilemedi. Lütfen RetroAchievements kullanıcı adınızı/API Anahtarınızı kontrol edin."
+                },
+                user: {
+                    title: "Kullanıcı bulunamadı",
+                    sub: `"$rauser" ile eşleşen bir RetroAchievements kullanıcısı bulunamadı. Lütfen RetroAchievements kullanıcı adınızı kontrol edin.`
+                },
+                network: {
+                    title: "Ağ hatası",
+                    sub: "RetroAchievements sunucusuna erişilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin."
+                },
+                server: {
+                    title: "Sunucu hatası",
+                    sub: "Bir sunucu hatası nedeniyle RetroAchievements bağlantısı kurulamadı. Lütfen daha sonra tekrar deneyin."
+                }
+            }
         }
     }
 }

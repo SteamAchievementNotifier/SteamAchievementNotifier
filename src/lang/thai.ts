@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ ต้องใช้ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 พ.ย. 2026) หรือใหม่กว่า
+                    <br>
+                    <br>
+                    ต้องเปิดใช้งาน <span class="hl">Flycast > Settings > Advanced > Log to File</span> พร้อมเปิดใช้งาน RetroAchievements และเข้าสู่ระบบแล้ว
+                    <br>
+                    <br>
+                    หากใช้การตั้งค่าการติดตั้งเริ่มต้น ไฟล์ <span class="hl">"flycast.log"</span> จะถูกจัดเก็บไว้ที่:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">ไดเรกทอรีติดตั้งของ Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "เบต้าไม่รองรับ",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "เปอร์เซ็นต์ที่ปลดล็อก/ทั้งหมด"
         },
         customtextvarsset: "ชื่อชุดความสำเร็จ",
-        customtextvarsplat: `ข้อความ "$gamecomplete"`
+        customtextvarsplat: `ข้อความ "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "ความคืบหน้าความสำเร็จทั้งหมด"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "โหมดข้อความล้น",
                 ellipsis: "จุดไข่ปลา",
                 scroll: "เลื่อน",
-                setplat: "การแจ้งเตือนเมื่อเล่นเกมครบ 100%"
+                setplat: "การแจ้งเตือนเมื่อเล่นเกมครบ 100%",
+                notifycard: "การ์ดการแจ้งเตือน",
+                notifycardshortcut: "ปุ่มลัดการ์ด",
+                notifycardclick: "อนุญาตให้คลิกด้วยเมาส์"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "สื่อ",
             content: {
-                steamss: "ถ่ายภาพหน้าจอ Steam",
-                screenshots: "สื่อเพิ่มเติม",
+                steamss: "ภาพหน้าจอ Steam",
+                screenshots: "ประเภทสื่อ",
                 off: "ปิด",
                 ssonly: "เฉพาะภาพหน้าจอ",
                 overlay: "การถ่ายภาพหน้าจอพร้อมภาพนิ่ง",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "ปิดใช้งานปุ่มลัดแป้นพิมพ์"
             }
         },
+        plugins: {
+            title: "ปลั๊กอิน",
+            content: {
+                plugins: "ใช้ปลั๊กอิน",
+                loadplugin: "โหลดปลั๊กอิน"
+            }
+        },
         advanced: {
             title: "ขั้นสูง",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "เส้นทางไฟล์ล็อก",
                 rapercenttype: "ประเภทเปอร์เซ็นต์",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "ข้อความปลดล็อก",
                 customtexttitle: "ชื่อความสำเร็จ",
                 customtextdesc: "คำอธิบายความสำเร็จ",
+                customtextnotifycardprogresslbl: "ป้ายกำกับความคืบหน้าการ์ด",
                 scrollrepeat: "จำนวนครั้งในการเลื่อนซ้ำ"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "ขนาดเงาของฟอนต์",
                 fontshadowx: "การเลื่อนแนวนอน",
                 fontshadowy: "การเลื่อนแนวตั้ง",
-                decorationshadow: "เงาตกแต่ง"
+                decorationshadow: "เงาตกแต่ง",
+                notifycardprogresslblfontcolor: "สีป้ายกำกับความคืบหน้าการ์ด",
+                notifycardprogressnumfontcolor: "สีเปอร์เซ็นต์ความคืบหน้าการ์ด",
+                notifycardshortcutbtncolor: "สีปุ่มการ์ด",
+                notifycardshortcutbtnkeycolor: "สีปุ่มคีย์การ์ด",
+                notifycardshortcutbtnfontcolor: "สีตัวอักษรการ์ด"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "ความหายาก",
                 showhiddenicon: "แสดงไอคอนที่ซ่อนอยู่",
                 hiddenicon: "ไอคอนที่ซ่อนอยู่",
-                replacelogo: "แทนที่โลโก้"
+                replacelogo: "แทนที่โลโก้",
+                notifycardcustomkeys: "ปุ่มการ์ดแบบกำหนดเอง",
+                notifycardcombolen: "จำนวนปุ่มคอมโบ",
+                notifycardkeyimg1: "รูปภาพปุ่มคอมโบ 1",
+                notifycardkeyimg2: "รูปภาพปุ่มคอมโบ 2",
+                notifycardkeyimg3: "รูปภาพปุ่มคอมโบ 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `แสดงการแจ้งเตือน RetroAchievements สำหรับเกมที่จำลองโดย PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > เครื่องมือ > เปิดใช้งานการบันทึกไฟล์</span> ต้องเปิดใช้งาน</span>`,
         duckstation: `แสดงการแจ้งเตือน RetroAchievements สำหรับเกมที่จำลองผ่าน Duckstation<br><br><span class="ttdesc">❗ ไฟล์ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> จะต้องดาวน์โหลดและย้ายไปยัง <span class="hl">ไดเรกทอรีการติดตั้งของ Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > การตั้งค่า > ความสำเร็จ > RAIntegration (สำหรับนักพัฒนาเท่านั้น)</span> ต้องเปิดใช้งาน</span>`,
         ppsspp: `แสดงการแจ้งเตือน RetroAchievements สำหรับเกมที่จำลองผ่าน PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> ต้องเปิดใช้งานและกำหนดค่าด้วยการตั้งค่าดังต่อไปนี้:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `แสดงการแจ้งเตือน RetroAchievements สำหรับเกมที่จำลองผ่าน Flycast<br><br><span class="ttdesc">❗ ต้องใช้ Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 พ.ย. 2026) หรือใหม่กว่า</span><br><br><span class="ttdesc">ต้องเปิดใช้งาน <span class="hl">Flycast > Settings > Advanced > Log to File</span> พร้อมเปิดใช้งาน RetroAchievements และเข้าสู่ระบบแล้ว</span>`,
         retroarchpath: `ตั้งค่าเส้นทางของไฟล์บันทึก <span class="hl">"retroarch.log"</span> ของ RetroArch<br><br><span class="ttdesc">เมื่อใช้การตั้งค่าการติดตั้งเริ่มต้น, <span class="hl">"retroarch.log"</span> จะถูกเก็บไว้ที่ <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `ตั้งค่าเส้นทางของไฟล์บันทึก <span class="hl">"dolphin.log"</span> ของ Dolphin<br><br><span class="ttdesc">เมื่อใช้การตั้งค่าการติดตั้งเริ่มต้น, <span class="hl">"dolphin.log"</span> จะถูกเก็บไว้ที่ตำแหน่งใดตำแหน่งหนึ่งดังนี้：<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `ตั้งค่าพาธไปยังไฟล์บันทึก <span class="hl">"emulog.txt"</span> ของ PCSX2<br><br><span class="ttdesc">ด้วยการตั้งค่าการติดตั้งเริ่มต้น, <span class="hl">"emulog.txt"</span> จะถูกเก็บไว้ที่ <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `ตั้งค่าพาธไปยังไฟล์บันทึก <span class="hl">"RALog.txt"</span> ของ Duckstation<br><br><span class="ttdesc">ในการตั้งค่าการติดตั้งเริ่มต้น, <span class="hl">"RALog.txt"</span> จะถูกบันทึกใน <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `ตั้งค่าเส้นทางไปยังไฟล์บันทึก <span class="hl">"log.txt"</span> ของ PPSSPP<br><br><span class="ttdesc">เมื่อใช้การตั้งค่าการติดตั้งเริ่มต้น <span class="hl">"log.txt"</span> จะถูกจัดเก็บไว้ที่ <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `กำหนดเส้นทางไปยังไฟล์บันทึก <span class="hl">"flycast.log"</span> ของ Flycast<br><br><span class="ttdesc">หากใช้การตั้งค่าการติดตั้งเริ่มต้น ไฟล์ <span class="hl">"flycast.log"</span> จะถูกจัดเก็บไว้ใน <span class="hllb">ไดเรกทอรีติดตั้งของ Flycast</span></span>`,
         usecustomfontcolors: "ตั้งค่าสีขององค์ประกอบข้อความแต่ละส่วนในแจ้งเตือน",
         unlockmsgfontcolor: "ตั้งค่าสีขององค์ประกอบข้อความแรก",
         titlefontcolor: "ตั้งค่าสีขององค์ประกอบข้อความที่สอง",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบข้อความปลดล็อก<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > ข้อความปลดล็อก ถูกปิดใช้งาน</span>`,
         customtexttitle: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบชื่อความสำเร็จ<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > ชื่อความสำเร็จ ถูกปิดใช้งาน</span>`,
         customtextdesc: `กำหนดข้อความที่กำหนดเองให้แสดงภายในองค์ประกอบคำอธิบายความสำเร็จ<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อ การปรับแต่ง > ค่าที่ตั้งไว้ > องค์ประกอบการแจ้งเตือน > คำอธิบายความสำเร็จ ถูกปิดใช้งาน</span>`,
+        customtextnotifycardprogresslbl: `กำหนดข้อความที่กำหนดเองเพื่อแสดงเป็นป้ายกำกับความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน<br><br><span class="ttdesc">ตัวเลือกนี้จะถูกซ่อนเมื่อปิดใช้งาน การตั้งค่า > การแจ้งเตือน > การ์ดการแจ้งเตือน</span>`,
         notifylinemode: "กำหนดจำนวนบรรทัดข้อความสูงสุดที่จะแสดงในการแจ้งเตือน",
         notifyoverflow: "กำหนดวิธีจัดการข้อความที่ยาวเกินพื้นที่ในการแจ้งเตือน",
         scrollrepeat: `กำหนดจำนวนครั้งที่ข้อความส่วนเกินจะเลื่อนขณะที่การแจ้งเตือนแสดงอยู่บนหน้าจอ<br><br><span class="ttdesc">ความเร็วในการเลื่อนขึ้นอยู่กับระยะเวลาแสดงผล แต่ค่าการเลื่อนซ้ำที่สูงอาจไม่เหมาะกับค่าที่ตั้งไว้ล่วงหน้าบางรูปแบบ</span>`,
         setplat: "แสดงการแจ้งเตือนเมื่อทำชุดความสำเร็จแต่ละชุดเสร็จสมบูรณ์ในเกมที่รองรับ",
-        platsubtype: `เลือกประเภทย่อยของการแจ้งเตือน <span class="hl">100%</span> ที่ต้องการปรับแต่ง<br><br><span class="ttdesc" nostar><ul><li><span class="hl">เกม</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในเกมแล้ว</li><li><span class="hl">ชุด</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในชุดความสำเร็จชุดเดียวแล้ว</li></ul></span>`
+        platsubtype: `เลือกประเภทย่อยของการแจ้งเตือน <span class="hl">100%</span> ที่ต้องการปรับแต่ง<br><br><span class="ttdesc" nostar><ul><li><span class="hl">เกม</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในเกมแล้ว</li><li><span class="hl">ชุด</span>: การแจ้งเตือนที่แสดงเมื่อปลดล็อกความสำเร็จทั้งหมดในชุดความสำเร็จชุดเดียวแล้ว</li></ul></span>`,
+        plugins: `เปิดใช้งานการรองรับการโหลดปลั๊กอินภายในแอป<br><br><span class="ttdesc">ปลั๊กอินช่วยเพิ่มความสามารถให้กับแพลตฟอร์ม/เกมอื่น ๆ เพื่อให้สามารถติดตามความสำเร็จและแสดงการแจ้งเตือนภายในแอปได้</span>`,
+        loadplugin: "โหลดปลั๊กอินจากดิสก์และแตกไฟล์ไปยังไดเรกทอรีปลั๊กอินของแอป",
+        ratestconnection: "ทดสอบการเชื่อมต่อกับ RetroAchievements API โดยใช้ข้อมูลรับรองที่ระบุ",
+        notifycard: `ขยายการแจ้งเตือนปัจจุบันเป็นมุมมอง "การ์ด" โดยใช้แป้นพิมพ์ลัด<br><br><span class="ttdesc">การแจ้งเตือนปัจจุบันจะหยุดแสดงบนหน้าจอชั่วคราวจนกว่าจะกดแป้นพิมพ์ลัดที่กำหนดอีกครั้ง</span><br><br><span class="ttdesc">ตัวเลือกนี้จะใช้งานได้เมื่อกำหนด <span class="hl">จำนวนการแจ้งเตือนสูงสุด</span> เป็น 1 เท่านั้น</span>`,
+        notifycardshortcut: `กำหนดแป้นพิมพ์ลัดที่ใช้ขยายการแจ้งเตือนปัจจุบันเป็นมุมมอง "การ์ด" หรือปิดการ์ดการแจ้งเตือนที่กำลังแสดงอยู่`,
+        notifycardclick: `อนุญาตให้คลิกที่การแจ้งเตือนเพื่อขยายเป็นมุมมอง "การ์ด" หรือคลิกปุ่มทางลัดเพื่อปิดการ์ดการแจ้งเตือนที่กำลังแสดงอยู่<br><br><span class="ttdesc">การอนุญาตให้การแจ้งเตือนรับการคลิกเมาส์ขณะที่แสดงอยู่เหนือเกมที่กำลังเล่น อาจทำให้การคลิกภายในหน้าต่างเกมไม่ถูกตรวจจับ</span>`,
+        notifycardprogresslblfontcolor: "กำหนดสีของป้ายกำกับข้อความสำหรับความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน",
+        notifycardprogressnumfontcolor: "กำหนดสีของเปอร์เซ็นต์ความคืบหน้าความสำเร็จทั้งหมดภายในการ์ดการแจ้งเตือน",
+        notifycardshortcutbtncolor: "กำหนดสีพื้นหลังของปุ่มทางลัดภายในการ์ดการแจ้งเตือน",
+        notifycardshortcutbtnkeycolor: "กำหนดสีพื้นหลังของปุ่มบนแป้นพิมพ์ที่แสดงอยู่ภายในปุ่มทางลัดของการ์ดการแจ้งเตือน",
+        notifycardshortcutbtnfontcolor: "กำหนดสีตัวอักษรของปุ่มบนแป้นพิมพ์ที่แสดงอยู่ภายในปุ่มทางลัดของการ์ดการแจ้งเตือน",
+        notifycardcustomkeys: "แทนที่ปุ่มคีย์บอร์ดที่แสดงในการ์ดการแจ้งเตือนด้วยรูปภาพที่กำหนดเอง",
+        notifycardcombolen: "กำหนดจำนวนรูปภาพที่จะแสดงแทนปุ่มคีย์บอร์ดเริ่มต้นในการ์ดการแจ้งเตือน",
+        notifycardkeyimg1: "โหลดไฟล์รูปภาพเพื่อแสดงเป็นปุ่มแรกในการ์ดการแจ้งเตือน",
+        notifycardkeyimg2: "โหลดไฟล์รูปภาพเพื่อแสดงเป็นปุ่มที่สองในการ์ดการแจ้งเตือน",
+        notifycardkeyimg3: "โหลดไฟล์รูปภาพเพื่อแสดงเป็นปุ่มที่สามในการ์ดการแจ้งเตือน"
     },
     update: {
         updateavailable: "มีการอัปเดตใหม่",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `URL ของหน้า <span class="hl">เกม</span> บนเว็บไซต์ RetroAchievements — คือหมายเลขที่อยู่หลัง <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "ตั้งเป็นค่าเริ่มต้นสำหรับ RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "ทดสอบการเชื่อมต่อ",
+        success: {
+            title: "เชื่อมต่อแล้ว",
+            sub: "เชื่อมต่อกับ RetroAchievements สำเร็จแล้ว"
+        },
+        failure: {
+            title: "ไม่ได้เชื่อมต่อ",
+            sub: "ไม่สามารถเชื่อมต่อกับ RetroAchievements API ได้",
+            reason: {
+                credentials: {
+                    title: "ข้อผิดพลาดของข้อมูลรับรอง",
+                    sub: "จำเป็นต้องระบุทั้งชื่อผู้ใช้ RetroAchievements และ API Key"
+                },
+                decrypt: {
+                    title: "ถอดรหัสไม่สำเร็จ",
+                    sub: "ไม่สามารถถอดรหัส RetroAchievements API Key ที่จัดเก็บไว้ในดิสก์ได้ โปรดป้อน RetroAchievements API Key ของคุณอีกครั้ง"
+                },
+                auth: {
+                    title: "ข้อผิดพลาดในการยืนยันตัวตน",
+                    sub: "ไม่สามารถเข้าถึง RetroAchievements ด้วยข้อมูลรับรองที่ระบุได้ โปรดตรวจสอบชื่อผู้ใช้/API Key ของ RetroAchievements"
+                },
+                user: {
+                    title: "ไม่พบผู้ใช้",
+                    sub: `ไม่พบผู้ใช้ RetroAchievements ที่ตรงกับ "$rauser" โปรดตรวจสอบชื่อผู้ใช้ RetroAchievements ของคุณ`
+                },
+                network: {
+                    title: "ข้อผิดพลาดของเครือข่าย",
+                    sub: "ไม่สามารถเข้าถึง RetroAchievements ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"
+                },
+                server: {
+                    title: "ข้อผิดพลาดของเซิร์ฟเวอร์",
+                    sub: "ไม่สามารถเชื่อมต่อกับ RetroAchievements ได้เนื่องจากเกิดข้อผิดพลาดของเซิร์ฟเวอร์ โปรดลองอีกครั้งในภายหลัง"
+                }
+            }
         }
     }
 }

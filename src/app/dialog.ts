@@ -5,7 +5,7 @@ import { sanhelper } from "./sanhelper"
 import { sanconfig, shortcutkeys } from "./config"
 import { usertheme } from "./usertheme"
 import { language } from "./language"
-import { getgamenamefromgameid } from "./ra"
+import { getgamenamefromgameid, checkraconnection } from "./ra"
 
 const rathemeswitchvalue = "-100"
 
@@ -13,6 +13,7 @@ export const dialog = {
     init: (error?: "ERROR") => {
         error && document.body.setAttribute("error","")
         window.addEventListener("click",({ target }) => (target === document.querySelector("dialog") || target === document.getElementById("backbtn") || target === document.getElementById("settingsclose")) && document.querySelector("dialog:not(:has(.btnwrapper > #betaexitbtn))") && dialog.close())
+        ipcRenderer.on("raconnection",(event,raconnection: RAConnection) => dialog.showraconnectiondialog(raconnection))
     },
     open: (obj: Dialog,errwin?: boolean) => {
         !errwin && (async () => {
@@ -703,12 +704,36 @@ export const dialog = {
                     }
                 }]
             })
+
+            const ratestbtn = document.getElementById("ratestconnection") as HTMLButtonElement
+            
+            ratestbtn.onclick = async () => {
+                if (ratestbtn.disabled) return
+                ratestbtn.disabled = true // Prevents triggering multiple dialogs from repeated clicks
+
+                let raconnection: RAConnection
+
+                try {
+                    const { rauser, rakey } = sanconfig.get().store
+                    raconnection = await checkraconnection(rauser,rakey)
+                    
+                    if (!raconnection.ok) {
+                        const { log } = await import("./log")
+                        log.write("WARN",`[RA] Connection test failed: "${raconnection.reason}" | ${raconnection.msg}`)                  
+                    }
+                } catch (err) {
+                    raconnection = { ok: false, reason: "unknown", msg: (err as Error).message } as RAConnection
+                } finally {
+                    ratestbtn.disabled = false
+                }
+
+                await dialog.showraconnectiondialog(raconnection)
+            }
             
             sanhelper.sethelpdialog(document.querySelector("button#raloghelp")!,"raenablelog")
 
             ;[
                 "resetwindow",
-                "suspendresume",
                 "restartapp"
             ].forEach(id => document.getElementById(id)!.onclick = () => ipcRenderer.send(id.replace(/window$/,"win")))
 
@@ -820,5 +845,18 @@ export const dialog = {
         !noanim && settransitionlistener()
     
         !noanim ? dialog.addEventListener("animationend",({ animationName }: AnimationEvent) => animationName === "dialogout" && resetdialog(),{ once: true }) : resetdialog()
+    },
+    showraconnectiondialog: async (raconnection: RAConnection) => {
+        const status = raconnection.ok ? "success" : "failure"
+        const reason = raconnection.ok ? null : ["raconnection","failure","reason",raconnection.reason]
+        const rauser = sanconfig.get().get("rauser") as string
+
+        dialog.open({
+            title: await language.get("title",["raconnection",status]),
+            type: "default",
+            icon: sanhelper.setfilepath("icon","wifi.svg"),
+            sub: await language.get("sub",["raconnection",status]),
+            ...(reason ? { addHTML: `<div class="wrapper" id="raconnection" ${status}><span>${await language.get("title",reason)}</span><span>${(await language.get("sub",reason) as string).replace(/\$rauser/,rauser)}</span></div>` } : undefined)
+        })
     }
 }

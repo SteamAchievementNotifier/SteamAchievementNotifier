@@ -43,7 +43,7 @@
                     <span></span>
                     <input type="checkbox" id="steamlang">
                 </div>
-                <div class="wrapper opt" star adv>
+                <div class="wrapper opt" star adv subopt>
                     <span></span>
                     <input type="range" min="5" max="50" step="5" id="maxsteamlangretries">
                 </div>
@@ -83,13 +83,25 @@
                 </div>
                 <div class="wrapper opt">
                     <span></span>
+                    <input type="checkbox" id="notifycard">
+                </div>
+                <div class="wrapper opt" subopt star>
+                    <span></span>
+                    <input type="checkbox" id="notifycardclick">
+                </div>
+                <div class="wrapper opt" subopt>
+                    <span class="lbl"></span>
+                    <button class="shortcutbtn" id="notifycardshortcut"></button>
+                </div>
+                <div class="wrapper opt">
+                    <span></span>
                     <input type="checkbox" id="setplat">
                 </div>
                 <div class="wrapper opt" star adv>
                     <span></span>
                     <input type="range" min="1" max="5" step="1" id="notifymax">
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <input unit="px" type="range" min="-50" max="50" step="1" id="notifyspace">
                 </div>
@@ -109,11 +121,11 @@
                     <span></span>
                     <input type="checkbox" id="nowtracking">
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <input type="range" min="50" max="150" step="10" id="nowtrackingscale">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span></span>
                     <select name="nowtrackingpos" id="nowtrackingpos">
                         <option value="topleft"></option>
@@ -135,7 +147,7 @@
                         <option value="max"></option>
                     </select>
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <select name="notifyoverflow" id="notifyoverflow">
                         <option value="ellipsis"></option>
@@ -161,15 +173,15 @@
                     <span></span>
                     <input type="checkbox" id="customtrigger">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span class="lbl"></span>
                     <button class="shortcutbtn" id="customtriggershortcut"></button>
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <input type="range" min="0" max="30" step="1" id="customtriggerdelay">
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <input type="checkbox" id="customtriggerusedisplaytime">
                 </div>
@@ -260,7 +272,7 @@
                         <option value="bottomright"></option>
                     </select>
                 </div>
-                <div class="wrapper opt" overlay customisation adv>
+                <div class="wrapper opt" overlay customisation adv subopt>
                     <span></span>
                     <input type="checkbox" id="ovmatch">
                 </div>
@@ -316,15 +328,15 @@
                     <span></span>
                     <input type="checkbox" id="extwin">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span></span>
                     <input type="checkbox" id="extwinshow">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span></span>
                     <input type="checkbox" id="extwinnotify">
                 </div>
-                <div class="wrapper opt" adv>
+                <div class="wrapper opt" adv subopt>
                     <span></span>
                     <input type="range" id="extwinframerate" min="5" max="240" step="1" value="60">
                 </div>
@@ -333,26 +345,26 @@
                     <input type="checkbox" id="statwin">
                     <button class="iconbtn" id="statwinaot"></button>
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span></span>
                     <select name="statwintype" id="statwintype">
                         <option value="default"></option>
                         <option value="progressbar"></option>
                     </select>
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt="2">
                     <span></span>
                     <input type="checkbox" id="statwinunlockonly">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt="2">
                     <span></span>
                     <input type="range" id="statwinunlockonlydisplaytime" min="2" max="25" step="1" value="10">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt="2">
                     <span></span>
                     <input type="checkbox" id="statwinunlockonlysync">
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span class="lbl"></span>
                     <button class="shortcutbtn" id="statwinshortcut"></button>
                 </div>
@@ -361,7 +373,7 @@
                     <input type="checkbox" id="gametimerwin">
                     <button class="iconbtn" id="gametimerwinaot"></button>
                 </div>
-                <div class="wrapper opt">
+                <div class="wrapper opt" subopt>
                     <span class="lbl"></span>
                     <button class="shortcutbtn" id="gametimerwinshortcut"></button>
                 </div>
@@ -457,13 +469,10 @@
                     <span class="lbl"></span>
                     <input type="password" id="rakey" spellcheck="false">
                 </div>
+                <button class="wrapper" id="ratestconnection"></button>
                 <div class="wrapper opt">
                     <span class="lbl" id="raemus"></span>
                     <div class="wrapper opt multiselect" id="raemuswrapper"></div>
-                </div>
-                <div class="wrapper opt" adv>
-                    <span></span>
-                    <input type="checkbox" id="raui">
                 </div>
                 <div class="wrapper" id="rastatuswrapper">
                     <div class="wrapper" id="rastatus">
@@ -479,6 +488,10 @@
                         <span></span>
                         <button></button>
                     </div>
+                </div>
+                <div class="wrapper opt" adv subopt>
+                    <span></span>
+                    <input type="checkbox" id="raui">
                 </div>
                 <button class="wrapper" id="raloghelp"></button>
             </div>
@@ -508,7 +521,6 @@
                     </select>
                 </div>
                 <button class="wrapper" id="resetwindow" systray></button>
-                <button class="wrapper" id="suspendresume" systray></button>
                 <button class="wrapper" id="restartapp" systray></button>
                 <button class="wrapper" id="checkforupdates"></button>
                 <!-- <button class="wrapper" id="joinbetachannel"></button> -->

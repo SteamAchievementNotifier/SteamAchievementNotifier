@@ -76,21 +76,18 @@ export const sanhelper = {
         const iconfile = `sanlogo.${process.platform === "win32" ? "ico" : "png"}`
         const localicon = path.join(sanhelper.appdata,iconfile)
 
-        const copyicon = async () => {
-            const { log } = await import("./log")
-            if (!fs.existsSync(localicon)) {
-                try {
-                    fs.copyFileSync(path.join(sanhelper.devmode ? __root : process.resourcesPath,"img",iconfile).replace(/\\/g,"/"),localicon)
-                    return log.write("INFO",`"${iconfile}" copied to "${localicon}" successfully`)
-                } catch (err) {
-                    return log.write("ERROR",`Error copying "${iconfile}" to "${localicon}": ${err as Error}`)
-                }
-            } else {
-                return log.write("WARN",`"${iconfile}" already exists in "${localicon}"`)
+        if (!fs.existsSync(localicon)) {
+            const log = { write: async (level: "INFO" | "ERROR",msg: string) => (await import("./log")).log.write(level,msg) }
+
+            try {
+                fs.mkdirSync(sanhelper.appdata,{ recursive: true })
+                fs.copyFileSync(path.join(sanhelper.devmode ? __root : process.resourcesPath,"img",iconfile).replace(/\\/g,"/"),localicon)
+                log.write("INFO",`"${iconfile}" copied to "${localicon}" successfully`)
+            } catch (err) {
+                log.write("ERROR",`Error copying "${iconfile}" to "${localicon}": ${err as Error}`)
             }
         }
 
-        (async () => await copyicon())()
         return localicon
     },
     get steampath(): string { return sanhelper_rs.getSteamPath() },
@@ -345,14 +342,48 @@ export const sanhelper = {
                 return fs.writeFileSync(shortcutpath,sanhelper.linuxshortcut)
             }
 
-            return shell.writeShortcutLink(shortcutpath,{
+            return shell.writeShortcutLink(shortcutpath,"create",{
                 target: process.execPath,
                 icon: sanhelper.icon,
+                iconIndex: 0,
                 cwd: path.join(process.execPath,"..")
             })
         }
 
         return fs.rmSync(shortcutpath)
+    },
+    repairshortcut: (): { repaired: boolean, err?: string } => {
+        if (sanhelper.devmode || (process.platform === "linux" && !process.env.APPIMAGE)) return { repaired: false, err: "Unable to repair desktop shortcut in devmode" }
+
+        const shortcutdir = sanhelper.desktopshortcutpath(process.platform)
+        if (!shortcutdir) return { repaired: false }
+
+        const shortcutpath = path.join(shortcutdir,`Steam Achievement Notifier (V${sanhelper.version}).${process.platform === "linux" ? "desktop" : "lnk"}`)
+        if (!fs.existsSync(shortcutpath)) return { repaired: false }
+
+        try {
+            if (process.platform === "linux") {
+                if (fs.readFileSync(shortcutpath).toString() === sanhelper.linuxshortcut) return { repaired: false }
+                
+                fs.writeFileSync(shortcutpath,sanhelper.linuxshortcut)
+                return { repaired: true }
+            }
+
+            const shortcut = shell.readShortcutLink(shortcutpath)
+            const { icon } = sanhelper
+            const cwd = path.join(process.execPath,"..")
+
+            if (shortcut.icon === icon && shortcut.iconIndex === 0 && shortcut.target === process.execPath && shortcut.cwd === cwd) return { repaired: false }
+
+            return { repaired: shell.writeShortcutLink(shortcutpath,"update",{
+                target: process.execPath,
+                cwd,
+                icon,
+                iconIndex: 0
+            }) }
+        } catch (err) {
+            return { repaired: false, err: (err as Error).message }
+        }
     },
     desktopshortcutpath: (platform: string) => {
         if (platform !== "win32" && platform !== "linux") return ""
@@ -623,7 +654,7 @@ export const sanhelper = {
         elem.removeAttribute("novalue")
 
         const { type } = sanhelper
-        const key = config.get((keypath ? `${keypath}.` : "") + elem.id.replace(/\d/,""))
+        const key = config.get((keypath ? `${keypath}.` : "") + (elem.id.startsWith("notifycardkeyimg") ? elem.id : elem.id.replace(/\d/,"")))
         
         elem.onclick = () => {
             const attr = ["img","audio","dir","font","sanbak"].find(attr => elem.hasAttribute(attr))
@@ -674,7 +705,16 @@ export const sanhelper = {
                         ["plat",2]
                     ])
 
-                    if ((i - 1) !== typemap.get(type)!) return elem.setAttribute("novalue","")
+                    const basetype = sanhelper.basetype(type)
+                    const rarityindex = typemap.get(basetype)
+
+                    if (rarityindex === undefined) {
+                        const { log } = await import("./log")
+                        log.write("WARN",`No Trophy Mode rarity found for type "${type}" (basetype: "${basetype}" | elem: "${elem.id}")`)
+                        return elem.setAttribute("novalue","")
+                    }
+
+                    if ((i - 1) !== rarityindex) return elem.setAttribute("novalue","")
                 }
 
                 if (((type === "main" || type === "semi") && (i - 1) > 1) || ((type !== "main" && type !== "semi") && (i - 1) < 2)) return elem.setAttribute("novalue","")
@@ -801,7 +841,7 @@ export const sanhelper = {
                 #settingscontent .rect:not([plugin]),
                 #settingscontent > .cont:has(button${settingsbtns.map(id => `#${id}`).join(",")}) > .optcont > button
             `)!.forEach(elem => {
-                if (!elem) return
+                if (!elem || elem.closest("#raemuswrapper")) return // Prevents duplicate tooltips for `#raemuswrapper`, which are set in `loadadditionaltooltips()`
 
                 requestAnimationFrame(async () => {
                     const tt = tippy(settingsbtns.includes(elem.id) ? `#${elem.id}` : `
@@ -1177,7 +1217,9 @@ export const sanhelper = {
     presskeys: (keys: (string | number)[]) => setTimeout(() => process.platform === "win32" ? sanhelper_rs.pressKeysWin32(keys as number[]) : sanhelper_rs.pressKeysLinux(keys as string[]),100),
     triggerkeypress: async (hotkeys: (string | number)[]) => {
         const { log } = await import("./log")
-        if (process.platform === "linux" && sanhelper.depsinstalled("keypressrs","media")) return log.write("WARN",`Unable to trigger keypress: "xdotool" dependency not installed`) // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        const missinglib = process.platform === "linux" && sanhelper_rs.depsInstalled("keypressrs") // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        
+        if (missinglib) return log.write("WARN",`Unable to trigger keypress: "${missinglib}" dependency not installed`)
         if (!hotkeys?.length) return log.write("WARN",`No valid keys provided to trigger keypress/combo`)
 
         sanhelper.presskeys(hotkeys)
@@ -1415,7 +1457,7 @@ export const sanhelper = {
             }
         }
         
-        if (id !== "themeswitch") return log.write("INFO",`"${id}" key in localStorage verified successfully`)
+        if (id !== "themeswitch") return
     
         const types = ["main","semi","rare","plat"] as NotifyType[]
         let json: Record<string,ThemeSwitch>
@@ -1438,15 +1480,15 @@ export const sanhelper = {
             }
         }
     
-        let err: Error | null = null
+        let error: Error | null = null
     
         try {
             localStorage.setItem(id,JSON.stringify(json))
-        } catch (e) {
-            err = e as Error
+        } catch (err) {
+            error = err as Error
         }
     
-        log.write(!err ? "INFO" : "WARN",!err ? `"${id}" key in localStorage verified successfully` : `Unable to verify "${id}" key in localStorage: ${err}`)
+        error && log.write("WARN",`Unable to verify "${id}" key in localStorage: ${error.message}`)
     },
     settabindex: (btn: HTMLButtonElement,values: (string | null | undefined)[]) => btn.tabIndex = values.every(value => !!value) ? 0 : -1,
     restorefrombackup: (sanbak: string,log: any) => {
@@ -1508,17 +1550,30 @@ export const sanhelper = {
 
         return sanhelper_rs.removeAutostartRegKeys(version)
     },
-    resolvevars: (text: string,notify: Notify) => {
+    // "set"/"plat" notifications have no achievement title/description, so their `title`/`desc` are the translated strings
+    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string, progresslbl: string }> => {
+        const progresslbl = (notify.customisation.usecustomtext && notify.customisation.customtextnotifycardprogresslbl) || await language.get("customtextnotifycardprogresslbl") as string
+        
+        switch (notify.type) {
+            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string, progresslbl }
+            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string, progresslbl }
+            default: return { title: notify.name, desc: notify.desc, progresslbl }
+        }
+    },
+    gettotalpercent: (notify: Notify) => `${notify.achnum?.totalpercent ?? (sanhelper.plattype(notify.type) ? 100 : 10)}%`,
+    resolvevars: async (text: string,notify: Notify) => {
         const isplat = sanhelper.plattype(notify.type)
+        const { title, desc, progresslbl } = await sanhelper.getnotifytext(notify)
 
         const vars: Record<string,string> = {
             game: notify.gamename ?? "Game Title",
-            title: notify.name,
-            desc: notify.desc,
+            title,
+            desc,
+            progresslbl,
             percent: `${isplat ? "100" : Math.max(parseFloat(notify.percent.toFixed(1)),0.1)}%`,
             emulator: notify.emu ?? "Emulator",
             total: `${notify.achnum?.unlocked ?? (isplat ? 10 : 1)}/${notify.achnum?.total ?? 10}`,
-            totalpercent: `${notify.achnum?.totalpercent ?? (isplat ? 100 : 10)}%`
+            totalpercent: sanhelper.gettotalpercent(notify)
         }
         
         return text.replace(/\{(\w+)\}/g,(match,key) => key in vars ? vars[key] : match)

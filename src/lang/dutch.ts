@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Vereist Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 november 2026) of nieuwer
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> moet ingeschakeld zijn, evenals RetroAchievements, en je moet ingelogd zijn
+                    <br>
+                    <br>
+                    Bij gebruik van de standaardinstallatie-instellingen wordt <span class="hl">"flycast.log"</span> opgeslagen in:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">De installatiemap van Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Niet-ondersteunde Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Ontgrendeld/totaal percentage"
         },
         customtextvarsset: "Naam van de achievementset",
-        customtextvarsplat: `"$gamecomplete"-bericht`
+        customtextvarsplat: `"$gamecomplete"-bericht`,
+        customtextnotifycardprogresslbl: "Totale voortgang van prestaties"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Overloopmodus",
                 ellipsis: "Beletselteken",
                 scroll: "Scrollen",
-                setplat: "100%-voltooiingsmeldingen"
+                setplat: "100%-voltooiingsmeldingen",
+                notifycard: "Meldingskaarten",
+                notifycardshortcut: "Kaartsnelkoppeling",
+                notifycardclick: "Muisklikken accepteren"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Stoom screenshot nemen",
-                screenshots: "Extra media",
+                steamss: "Steam-screenshot",
+                screenshots: "Mediatype",
                 off: "Uit",
                 ssonly: "Alleen screenshot",
                 overlay: "Screenshot met meldingen-overlay",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Sneltoetsen uitschakelen"
             }
         },
+        plugins: {
+            title: "Plugins",
+            content: {
+                plugins: "Plugins gebruiken",
+                loadplugin: "Plugin laden"
+            }
+        },
         advanced: {
             title: "Geavanceerd",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Pad naar logbestand",
                 rapercenttype: "Percentage Type",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Ontgrendelingsbericht",
                 customtexttitle: "Prestatietitel",
                 customtextdesc: "Prestatiebeschrijving",
+                customtextnotifycardprogresslbl: "Voortgangslabel van kaart",
                 scrollrepeat: "Scrollherhaling"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Schaal van letterschaduw",
                 fontshadowx: "Horizontale Offset",
                 fontshadowy: "Verticale Offset",
-                decorationshadow: "Decoratieschaduw"
+                decorationshadow: "Decoratieschaduw",
+                notifycardprogresslblfontcolor: "Voortgangslabel van kaart",
+                notifycardprogressnumfontcolor: "Voortgangspercentage van kaart",
+                notifycardshortcutbtncolor: "Knopkleur van kaart",
+                notifycardshortcutbtnkeycolor: "Toetskleur van kaart",
+                notifycardshortcutbtnfontcolor: "Tekstkleur van kaart"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Zeldzaamheid",
                 showhiddenicon: "Toon Verborgen Pictogram",
                 hiddenicon: "Verborgen Pictogram",
-                replacelogo: "Vervang Logo"
+                replacelogo: "Vervang Logo",
+                notifycardcustomkeys: "Aangepaste kaarttoetsen",
+                notifycardcombolen: "Combinatielengte",
+                notifycardkeyimg1: "Combinatieafbeelding 1",
+                notifycardkeyimg2: "Combinatieafbeelding 2",
+                notifycardkeyimg3: "Combinatieafbeelding 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Toon RetroAchievements-meldingen voor games die worden geëmuleerd via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Hulpmiddelen > Bestandslogboek inschakelen</span> moet ingeschakeld zijn</span>`,
         duckstation: `Toon RetroAchievements-meldingen voor games die worden geëmuleerd via Duckstation<br><br><span class="ttdesc">❗ Het bestand <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> moet worden gedownload en verplaatst naar de <span class="hl">installatiemap van Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Instellingen > Achievements > RAIntegration (Alleen voor ontwikkelaars)</span> moet ingeschakeld zijn</span>`,
         ppsspp: `Toon RetroAchievements-meldingen voor games die via PPSSPP worden geëmuleerd<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> moet zijn ingeschakeld en geconfigureerd met de volgende instellingen:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `RetroAchievements-meldingen weergeven voor games die via Flycast worden geëmuleerd<br><br><span class="ttdesc">❗ Vereist Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 november 2026) of nieuwer</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> moet ingeschakeld zijn, evenals RetroAchievements, en je moet ingelogd zijn</span>`,
         retroarchpath: `Stel het pad in naar het <span class="hl">"retroarch.log"</span> logbestand van RetroArch<br><br><span class="ttdesc">Bij standaardinstallatie wordt <span class="hl">"retroarch.log"</span> opgeslagen in <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Stel het pad in naar het <span class="hl">"dolphin.log"</span> logbestand van Dolphin<br><br><span class="ttdesc">Bij standaardinstallatie wordt <span class="hl">"dolphin.log"</span> opgeslagen op een van de volgende locaties:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Stel het pad in naar het <span class="hl">"emulog.txt"</span> logbestand van PCSX2<br><br><span class="ttdesc">Bij standaardinstallatie wordt <span class="hl">"emulog.txt"</span> opgeslagen in <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Stel het pad in naar het logbestand <span class="hl">"RALog.txt"</span> van Duckstation<br><br><span class="ttdesc">Met de standaardinstallatie-instellingen wordt <span class="hl">"RALog.txt"</span> opgeslagen in <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Stel het pad in naar het logbestand van PPSSPP <span class="hl">"log.txt"</span><br><br><span class="ttdesc">Met de standaardinstallatie-instellingen wordt <span class="hl">"log.txt"</span> opgeslagen in <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Stel het pad in naar het Flycast-logbestand <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">Bij gebruik van de standaardinstallatie-instellingen wordt <span class="hl">"flycast.log"</span> opgeslagen in de <span class="hllb">installatiemap van Flycast</span></span>`,
         usecustomfontcolors: "Stel de kleur van tekstelementen in de melding individueel in",
         unlockmsgfontcolor: "Stel de kleur in van het eerste tekstelement",
         titlefontcolor: "Stel de kleur in van het tweede tekstelement",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Een aangepast bericht instellen dat wordt weergegeven in het element Ontgrendelingsbericht<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Ontgrendelingsbericht is uitgeschakeld</span>`,
         customtexttitle: `Een aangepast bericht instellen dat wordt weergegeven in het element Prestatietitel<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Prestatietitel is uitgeschakeld</span>`,
         customtextdesc: `Een aangepast bericht instellen dat wordt weergegeven in het element Prestatiebeschrijving<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Aanpassen > Voorinstelling > Meldingselementen > Prestatiebeschrijving is uitgeschakeld</span>`,
+        customtextnotifycardprogresslbl: `Stel een aangepast bericht in dat wordt weergegeven als label voor de totale voortgang van prestaties in de meldingskaart<br><br><span class="ttdesc">Deze optie wordt verborgen wanneer Instellingen > Meldingen > Meldingskaarten is uitgeschakeld</span>`,
         notifylinemode: "Stel het maximale aantal tekstregels in dat in meldingen wordt weergegeven",
         notifyoverflow: "Stel in hoe overlopende tekst in meldingen wordt weergegeven",
         scrollrepeat: `Stel in hoe vaak overlopende tekst scrolt terwijl de melding op het scherm staat<br><br><span class="ttdesc">De scrollsnelheid is afhankelijk van de weergaveduur, maar hogere herhalingswaarden zijn mogelijk niet geschikt voor alle presets</span>`,
         setplat: "Meldingen weergeven wanneer elke achievementset in compatibele games is voltooid",
-        platsubtype: `Selecteer het <span class="hl">100%</span>-meldingssubtype dat je wilt aanpassen<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: De melding die wordt weergegeven wanneer alle achievements in de game zijn ontgrendeld</li><li><span class="hl">Set</span>: De melding die wordt weergegeven wanneer alle achievements in één achievementset zijn ontgrendeld</li></ul></span>`
+        platsubtype: `Selecteer het <span class="hl">100%</span>-meldingssubtype dat je wilt aanpassen<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: De melding die wordt weergegeven wanneer alle achievements in de game zijn ontgrendeld</li><li><span class="hl">Set</span>: De melding die wordt weergegeven wanneer alle achievements in één achievementset zijn ontgrendeld</li></ul></span>`,
+        plugins: `Ondersteuning voor het laden van plugins in de app inschakelen<br><br><span class="ttdesc">Plugins breiden de functionaliteit uit voor andere platforms/games, zodat prestaties kunnen worden bijgehouden en meldingen binnen de app kunnen worden weergegeven</span>`,
+        loadplugin: "Een plugin vanaf schijf laden en uitpakken naar de pluginmap van de app",
+        ratestconnection: "De verbinding met de RetroAchievements API testen met de opgegeven inloggegevens",
+        notifycard: `Vouw de huidige melding uit naar een "kaartweergave" met behulp van een sneltoets<br><br><span class="ttdesc">De huidige melding blijft op het scherm gepauzeerd totdat de opgegeven sneltoets opnieuw wordt ingedrukt</span><br><br><span class="ttdesc">Deze optie is alleen beschikbaar wanneer <span class="hl">Maximum aantal meldingen</span> is ingesteld op 1</span>`,
+        notifycardshortcut: `Geef de sneltoets op die wordt gebruikt om de huidige melding uit te vouwen naar een "kaartweergave" of om een actieve meldingskaart te sluiten`,
+        notifycardclick: `Sta toe dat er op de melding wordt geklikt om deze uit te vouwen tot een "kaartweergave", of om een actieve meldingskaart te sluiten door op de sneltoetsknop te klikken<br><br><span class="ttdesc">Als meldingen muisklikken accepteren terwijl ze boven een actieve game worden weergegeven, worden muisklikken mogelijk niet geregistreerd in het gamevenster</span>`,
+        notifycardprogresslblfontcolor: "Stel de tekstkleur in van het label voor de totale voortgang van prestaties in de meldingskaart",
+        notifycardprogressnumfontcolor: "Stel de kleur in van het percentage voor de totale voortgang van prestaties in de meldingskaart",
+        notifycardshortcutbtncolor: "Stel de achtergrondkleur in van de sneltoetsknop in de meldingskaart",
+        notifycardshortcutbtnkeycolor: "Stel de achtergrondkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven",
+        notifycardshortcutbtnfontcolor: "Stel de tekstkleur in van de toetsen die in de sneltoetsknop in de meldingskaart worden weergegeven",
+        notifycardcustomkeys: "Vervang de toetsen op het toetsenbord die op de meldingskaart worden weergegeven door aangepaste afbeeldingen",
+        notifycardcombolen: "Stel het aantal afbeeldingen in dat wordt weergegeven in plaats van de standaardtoetsen op de meldingskaart",
+        notifycardkeyimg1: "Laad een afbeeldingsbestand om weer te geven als de eerste toets op de meldingskaart",
+        notifycardkeyimg2: "Laad een afbeeldingsbestand om weer te geven als de tweede toets op de meldingskaart",
+        notifycardkeyimg3: "Laad een afbeeldingsbestand om weer te geven als de derde toets op de meldingskaart"
     },
     update: {
         updateavailable: "Update beschikbaar",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `De <span class="hl">URL</span> van de <span class="hl">spelpagina</span> op de RetroAchievements-website. Dit is het nummer dat volgt op <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Instellen als standaard voor RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Verbinding testen",
+        success: {
+            title: "Verbonden",
+            sub: "Succesvol verbonden met RetroAchievements."
+        },
+        failure: {
+            title: "Niet verbonden",
+            sub: "Kan geen verbinding maken met de RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "Fout in inloggegevens",
+                    sub: "Zowel een RetroAchievements-gebruikersnaam als een API-sleutel moeten worden opgegeven."
+                },
+                decrypt: {
+                    title: "Fout bij ontsleutelen",
+                    sub: "Kan de op schijf opgeslagen RetroAchievements API-sleutel niet ontsleutelen. Voer je RetroAchievements API-sleutel opnieuw in."
+                },
+                auth: {
+                    title: "Authenticatiefout",
+                    sub: "Kan RetroAchievements niet bereiken met de opgegeven inloggegevens. Controleer je RetroAchievements-gebruikersnaam en API-sleutel."
+                },
+                user: {
+                    title: "Gebruiker niet gevonden",
+                    sub: `Er is geen RetroAchievements-gebruiker gevonden die overeenkomt met "$rauser". Controleer je RetroAchievements-gebruikersnaam.`
+                },
+                network: {
+                    title: "Netwerkfout",
+                    sub: "Kan RetroAchievements niet bereiken. Controleer je internetverbinding en probeer het opnieuw."
+                },
+                server: {
+                    title: "Serverfout",
+                    sub: "Kan geen verbinding maken met RetroAchievements vanwege een serverfout. Probeer het later opnieuw."
+                }
+            }
         }
     }
 }

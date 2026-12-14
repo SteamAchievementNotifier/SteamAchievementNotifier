@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Vyžaduje Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23. listopadu 2026) nebo novější
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> musí být povoleno, stejně jako RetroAchievements, a musíte být přihlášeni
+                    <br>
+                    <br>
+                    Při použití výchozího nastavení instalace je soubor <span class="hl">"flycast.log"</span> uložen v:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Instalační adresář Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Nepodporovaná Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Odemčeno/celkové procento"
         },
         customtextvarsset: "Název sady achievementů",
-        customtextvarsplat: `Zpráva "$gamecomplete"`
+        customtextvarsplat: `Zpráva "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Celkový postup achievementů"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Režim přetečení",
                 ellipsis: "Trojtečka",
                 scroll: "Posouvání",
-                setplat: "Oznámení o 100% dokončení"
+                setplat: "Oznámení o 100% dokončení",
+                notifycard: "Karty oznámení",
+                notifycardshortcut: "Klávesová zkratka karty",
+                notifycardclick: "Povolit kliknutí myší"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Média",
             content: {
-                steamss: "Pořídit screenshot z Steamu",
-                screenshots: "Další média",
+                steamss: "Snímek obrazovky ze Steamu",
+                screenshots: "Typ média",
                 off: "Vypnuto",
                 ssonly: "Pouze Snímek Obrazovky",
                 overlay: "Screenshot s překryvem upozornění",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Zakázat klávesové zkratky"
             }
         },
+        plugins: {
+            title: "Pluginy",
+            content: {
+                plugins: "Používat pluginy",
+                loadplugin: "Načíst plugin"
+            }
+        },
         advanced: {
             title: "Pokročilé",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Cesta k souboru protokolu",
                 rapercenttype: "Typ procentuálního zobrazení",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Zpráva o odemčení",
                 customtexttitle: "Název achievementu",
                 customtextdesc: "Popis achievementu",
+                customtextnotifycardprogresslbl: "Popisek postupu karty",
                 scrollrepeat: "Opakování posouvání"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Měřítko stínu písma",
                 fontshadowx: "Horizontální posunutí",
                 fontshadowy: "Vertikální posunutí",
-                decorationshadow: "Stín dekorace"
+                decorationshadow: "Stín dekorace",
+                notifycardprogresslblfontcolor: "Popisek postupu karty",
+                notifycardprogressnumfontcolor: "Procentuální postup karty",
+                notifycardshortcutbtncolor: "Barva tlačítka karty",
+                notifycardshortcutbtnkeycolor: "Barva kláves karty",
+                notifycardshortcutbtnfontcolor: "Barva písma karty"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Vzácnost",
                 showhiddenicon: "Zobrazit skrytou ikonu",
                 hiddenicon: "Skrytá ikona",
-                replacelogo: "Nahradit logo"
+                replacelogo: "Nahradit logo",
+                notifycardcustomkeys: "Vlastní klávesy karty",
+                notifycardcombolen: "Délka kombinace",
+                notifycardkeyimg1: "Obrázek kombinace 1",
+                notifycardkeyimg2: "Obrázek kombinace 2",
+                notifycardkeyimg3: "Obrázek kombinace 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Zobrazovat oznámení o RetroAchievements pro hry emulované v PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Nástroje > Povolit protokolování do souboru</span> musí být povoleno</span>`,
         duckstation: `Zobrazit oznámení RetroAchievements pro hry emulované pomocí Duckstation<br><br><span class="ttdesc">❗ Soubor <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> musí být stažen a přesunut do <span class="hl">instalační složky Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Nastavení > Úspěchy > RAIntegration (Pouze pro vývojáře)</span> musí být povoleno</span>`,
         ppsspp: `Zobrazovat oznámení RetroAchievements pro hry emulované pomocí PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> musí být povoleno a nakonfigurováno s následujícím nastavením:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Zobrazovat oznámení RetroAchievements pro hry emulované prostřednictvím Flycast<br><br><span class="ttdesc">❗ Vyžaduje Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23. listopadu 2026) nebo novější</span><br><br><span class="ttdesc">Možnost <span class="hl">Flycast > Settings > Advanced > Log to File</span> musí být povolena, stejně jako RetroAchievements, a musíte být přihlášeni</span>`,
         retroarchpath: `Nastavte cestu k log souboru <span class="hl">"retroarch.log"</span> pro RetroArch<br><br><span class="ttdesc">Při výchozím nastavení instalace je <span class="hl">"retroarch.log"</span> uložen v <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Nastavte cestu k log souboru <span class="hl">"dolphin.log"</span> pro Dolphin<br><br><span class="ttdesc">Při výchozím nastavení instalace je <span class="hl">"dolphin.log"</span> uložen na jednom z následujících míst:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Nastavte cestu k log souboru <span class="hl">"emulog.txt"</span> pro PCSX2<br><br><span class="ttdesc">Při výchozím nastavení instalace je <span class="hl">"emulog.txt"</span> uložen v <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Nastavte cestu k log souboru <span class="hl">"RALog.txt"</span> Duckstation<br><br><span class="ttdesc">Při výchozím nastavení instalace je <span class="hl">"RALog.txt"</span> uložen v <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Nastavte cestu k log souboru PPSSPP <span class="hl">"log.txt"</span><br><br><span class="ttdesc">Při použití výchozího nastavení instalace je soubor <span class="hl">"log.txt"</span> uložen v <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Nastavit cestu k souboru protokolu Flycast <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">Při použití výchozího nastavení instalace je soubor <span class="hl">"flycast.log"</span> uložen v <span class="hllb">instalačním adresáři Flycast</span></span>`,
         usecustomfontcolors: "Individuálně nastavit barvu textových prvků v oznámení",
         unlockmsgfontcolor: "Nastavit barvu prvního textového prvku",
         titlefontcolor: "Nastavit barvu druhého textového prvku",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Zpráva o odemčení<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Zpráva o odemčení zakázána</span>`,
         customtexttitle: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Název achievementu<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Název achievementu zakázána</span>`,
         customtextdesc: `Nastavit vlastní zprávu, která se má zobrazovat v prvku Popis achievementu<br><br><span class="ttdesc">Tato možnost bude skryta, pokud je Přizpůsobení > Předvolba > Prvky oznámení > Popis achievementu zakázána</span>`,
+        customtextnotifycardprogresslbl: `Nastavte vlastní zprávu, která se zobrazí jako popisek celkového postupu achievementů v kartě oznámení<br><br><span class="ttdesc">Tato možnost bude skrytá, pokud je v Nastavení > Oznámení > Karty oznámení vypnuta</span>`,
         notifylinemode: "Nastaví maximální počet řádků textu zobrazovaných v oznámeních",
         notifyoverflow: "Nastaví chování přetékajícího textu v oznámeních",
         scrollrepeat: `Nastaví, kolikrát se bude přetékající text posouvat, dokud je oznámení na obrazovce<br><br><span class="ttdesc">Rychlost posouvání závisí na době zobrazení, ale vyšší hodnoty opakování nemusí být vhodné pro všechna přednastavení</span>`,
         setplat: "Zobrazovat oznámení při dokončení každé sady achievementů v kompatibilních hrách",
-        platsubtype: `Vyberte podtyp oznámení <span class="hl">100%</span>, který chcete přizpůsobit<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Hra</span>: Oznámení zobrazené po odemknutí všech achievementů ve hře</li><li><span class="hl">Sada</span>: Oznámení zobrazené po odemknutí všech achievementů v jedné sadě</li></ul></span>`
+        platsubtype: `Vyberte podtyp oznámení <span class="hl">100%</span>, který chcete přizpůsobit<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Hra</span>: Oznámení zobrazené po odemknutí všech achievementů ve hře</li><li><span class="hl">Sada</span>: Oznámení zobrazené po odemknutí všech achievementů v jedné sadě</li></ul></span>`,
+        plugins: `Povolit podporu načítání pluginů v aplikaci<br><br><span class="ttdesc">Pluginy rozšiřují funkčnost aplikace pro další platformy/hry a umožňují sledovat achievementy a zobrazovat oznámení přímo v aplikaci</span>`,
+        loadplugin: "Načíst plugin z disku a rozbalit jej do adresáře pluginů aplikace",
+        ratestconnection: "Otestovat připojení k API RetroAchievements pomocí zadaných přihlašovacích údajů",
+        notifycard: `Rozbalte aktuální oznámení do zobrazení ve formě "karty" pomocí klávesové zkratky<br><br><span class="ttdesc">Aktuální oznámení zůstane pozastavené na obrazovce, dokud znovu nestisknete zadanou klávesovou zkratku</span><br><br><span class="ttdesc">Tato možnost bude dostupná pouze tehdy, když je <span class="hl">Maximální počet oznámení</span> nastaven na 1</span>`,
+        notifycardshortcut: `Určete klávesovou zkratku pro rozbalení aktuálního oznámení do zobrazení ve formě "karty" nebo zavření aktivní karty oznámení`,
+        notifycardclick: `Povolit kliknutím na oznámení rozbalit zobrazení ve formě "karty" nebo zavřít aktivní kartu oznámení kliknutím na tlačítko zkratky<br><br><span class="ttdesc">Povolení klikání myší na oznámení, která se nacházejí nad aktivní hrou, může zabránit zaznamenávání kliknutí v okně hry</span>`,
+        notifycardprogresslblfontcolor: "Nastavte barvu textového popisku celkového postupu achievementů v kartě oznámení",
+        notifycardprogressnumfontcolor: "Nastavte barvu procentuálního vyjádření celkového postupu achievementů v kartě oznámení",
+        notifycardshortcutbtncolor: "Nastavte barvu pozadí tlačítka zkratky v kartě oznámení",
+        notifycardshortcutbtnkeycolor: "Nastavte barvu pozadí kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení",
+        notifycardshortcutbtnfontcolor: "Nastavte barvu písma kláves zobrazených uvnitř tlačítka zkratky v kartě oznámení",
+        notifycardcustomkeys: "Nahradit klávesy zobrazené na kartě oznámení vlastními obrázky",
+        notifycardcombolen: "Nastavit počet obrázků, které se zobrazí místo výchozích kláves na kartě oznámení",
+        notifycardkeyimg1: "Načíst soubor obrázku, který se zobrazí jako první klávesa na kartě oznámení",
+        notifycardkeyimg2: "Načíst soubor obrázku, který se zobrazí jako druhá klávesa na kartě oznámení",
+        notifycardkeyimg3: "Načíst soubor obrázku, který se zobrazí jako třetí klávesa na kartě oznámení"
     },
     update: {
         updateavailable: "Aktualizace je k dispozici",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `V <span class="hl">URL</span> <span class="hl">stránky hry</span> na webu RetroAchievements – jedná se o číslo uvedené za <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Nastavit jako výchozí pro RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Otestovat připojení",
+        success: {
+            title: "Připojeno",
+            sub: "Úspěšně připojeno k RetroAchievements."
+        },
+        failure: {
+            title: "Nepřipojeno",
+            sub: "Nepodařilo se připojit k API RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Chyba přihlašovacích údajů",
+                    sub: "Je nutné zadat uživatelské jméno RetroAchievements a API klíč."
+                },
+                decrypt: {
+                    title: "Chyba dešifrování",
+                    sub: "Nepodařilo se dešifrovat API klíč RetroAchievements uložený na disku. Zadejte prosím znovu svůj API klíč RetroAchievements."
+                },
+                auth: {
+                    title: "Chyba ověření",
+                    sub: "Pomocí zadaných přihlašovacích údajů se nepodařilo získat přístup k RetroAchievements. Zkontrolujte prosím své uživatelské jméno a API klíč RetroAchievements."
+                },
+                user: {
+                    title: "Uživatel nebyl nalezen",
+                    sub: `Nebyl nalezen žádný uživatel RetroAchievements odpovídající "$rauser". Zkontrolujte prosím své uživatelské jméno RetroAchievements.`
+                },
+                network: {
+                    title: "Chyba sítě",
+                    sub: "Nepodařilo se připojit k RetroAchievements. Zkontrolujte prosím své internetové připojení a zkuste to znovu."
+                },
+                server: {
+                    title: "Chyba serveru",
+                    sub: "Nepodařilo se připojit k RetroAchievements kvůli chybě serveru. Zkuste to prosím později."
+                }
+            }
         }
     }
 }

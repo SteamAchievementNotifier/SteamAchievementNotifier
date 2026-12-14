@@ -234,3 +234,13 @@ body:not([ss])[ssdisplay] .wrapper#bg {
         var(--ssbrin),
         var(--ssbrout);
 }
+
+#notifycard_title {
+    font-family: "customfont", "Source Sans Pro Light", "Roboto";
+}
+
+#notifycard_desc,
+#notifycard_progresslbl,
+#notifycard_progressnum {
+    font-family: "customfont", "Source Sans Pro ExtraLight", "Roboto";
+}

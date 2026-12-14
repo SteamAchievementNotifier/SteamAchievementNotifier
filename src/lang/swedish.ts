@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Kräver Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) eller senare
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> måste vara aktiverat, med RetroAchievements aktiverat och inloggat
+                    <br>
+                    <br>
+                    Med standardinställningarna för installationen sparas <span class="hl">"flycast.log"</span> i:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycasts installationskatalog</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Beta-version inte stöds",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Upplåst/total procentandel"
         },
         customtextvarsset: "Namn på prestationsuppsättning",
-        customtextvarsplat: `"$gamecomplete"-meddelande`
+        customtextvarsplat: `"$gamecomplete"-meddelande`,
+        customtextnotifycardprogresslbl: "Totala prestationer"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Överflödesläge",
                 ellipsis: "Ellips",
                 scroll: "Rullning",
-                setplat: "100 % slutförandemeddelanden"
+                setplat: "100 % slutförandemeddelanden",
+                notifycard: "Aviseringskort",
+                notifycardshortcut: "Kortkommando för kort",
+                notifycardclick: "Tillåt musklick"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Ta Steam-skärmdump",
-                screenshots: "Ytterligare media",
+                steamss: "Steam-skärmbild",
+                screenshots: "Medietyp",
                 off: "Av",
                 ssonly: "Endast skärmbild",
                 overlay: "Skärmdump med aviseringens överlagring",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Inaktivera tangentbordsgenvägar"
             }
         },
+        plugins: {
+            title: "Tillägg",
+            content: {
+                plugins: "Använd tillägg",
+                loadplugin: "Ladda tillägg"
+            }
+        },
         advanced: {
             title: "Avancerad",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Loggfilens sökväg",
                 rapercenttype: "Procenttyp",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Upplåsningsmeddelande",
                 customtexttitle: "Prestationstitel",
                 customtextdesc: "Prestationsbeskrivning",
+                customtextnotifycardprogresslbl: "Förloppsetikett för kort",
                 scrollrepeat: "Upprepad rullning"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Teckensnittets skuggsalning",
                 fontshadowx: "Horisontell förskjutning",
                 fontshadowy: "Vertikal förskjutning",
-                decorationshadow: "Dekorationsskugga"
+                decorationshadow: "Dekorationsskugga",
+                notifycardprogresslblfontcolor: "Färg på kortets förloppsetikett",
+                notifycardprogressnumfontcolor: "Färg på kortets förloppsprocent",
+                notifycardshortcutbtncolor: "Färg på kortets knapp",
+                notifycardshortcutbtnkeycolor: "Färg på kortets tangenter",
+                notifycardshortcutbtnfontcolor: "Teckenfärg på kortet"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Sällsynthet",
                 showhiddenicon: "Visa Dold ikon",
                 hiddenicon: "Dold ikon",
-                replacelogo: "Ersätt Logo"
+                replacelogo: "Ersätt Logo",
+                notifycardcustomkeys: "Anpassade korttangenter",
+                notifycardcombolen: "Kombinationslängd",
+                notifycardkeyimg1: "Kombinationsbild 1",
+                notifycardkeyimg2: "Kombinationsbild 2",
+                notifycardkeyimg3: "Kombinationsbild 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Visa RetroAchievements-notifikationer för spel som emuleras via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Verktyg > Aktivera filinspelning</span> måste vara aktiverat</span>`,
         duckstation: `Visa RetroAchievements-notifikationer för spel emulerade via Duckstation<br><br><span class="ttdesc">❗ Filen <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> måste laddas ner och flyttas till <span class="hl">Duckstations installationsmapp</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Inställningar > Prestationer > RAIntegration (Endast för utvecklare)</span> måste vara aktiverat</span>`,
         ppsspp: `Visa RetroAchievements-notiser för spel som emuleras via PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> måste vara aktiverat och konfigurerat med följande inställningar:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Visa RetroAchievements-aviseringar för spel som emuleras via Flycast<br><br><span class="ttdesc">❗ Kräver Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) eller senare</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> måste vara aktiverat, med RetroAchievements aktiverat och inloggat</span>`,
         retroarchpath: `Ange sökvägen till RetroArchs <span class="hl">"retroarch.log"</span> loggfil<br><br><span class="ttdesc">Med standardinstallationen lagras <span class="hl">"retroarch.log"</span> i <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Ange sökvägen till Dolphins <span class="hl">"dolphin.log"</span> loggfil<br><br><span class="ttdesc">Med standardinstallationen lagras <span class="hl">"dolphin.log"</span> i en av följande platser:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Ange sökvägen till PCSX2s <span class="hl">"emulog.txt"</span> loggfil<br><br><span class="ttdesc">Med standardinstallationen lagras <span class="hl">"emulog.txt"</span> i <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Ange sökvägen till Duckstations <span class="hl">"RALog.txt"</span> loggfil<br><br><span class="ttdesc">Med standardinstallationsinställningarna lagras <span class="hl">"RALog.txt"</span> i <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Ange sökvägen till PPSSPP:s loggfil <span class="hl">"log.txt"</span><br><br><span class="ttdesc">Med standardinstallationsinställningar sparas <span class="hl">"log.txt"</span> i <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Ange sökvägen till Flycasts loggfil <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">Med standardinställningarna för installationen sparas <span class="hl">"flycast.log"</span> i <span class="hllb">Flycasts installationskatalog</span></span>`,
         usecustomfontcolors: "Ange färg individuellt för textelement i aviseringen",
         unlockmsgfontcolor: "Ange färgen för det första textelementet",
         titlefontcolor: "Ange färgen för det andra textelementet",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Ange ett anpassat meddelande som ska visas i elementet Upplåsningsmeddelande<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Upplåsningsmeddelande är inaktiverat</span>`,
         customtexttitle: `Ange ett anpassat meddelande som ska visas i elementet Prestationstitel<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationstitel är inaktiverat</span>`,
         customtextdesc: `Ange ett anpassat meddelande som ska visas i elementet Prestationsbeskrivning<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationsbeskrivning är inaktiverat</span>`,
+        customtextnotifycardprogresslbl: `Ange ett anpassat meddelande som ska visas som etikett för de totala prestationernas förlopp i aviseringskortet<br><br><span class="ttdesc">Det här alternativet döljs när Inställningar > Aviseringar > Aviseringskort är inaktiverat</span>`,
         notifylinemode: "Ställ in det maximala antalet textrader som ska visas i aviseringar",
         notifyoverflow: "Ställ in hur överflödande text ska hanteras i aviseringar",
         scrollrepeat: `Ställ in hur många gånger överflödande text ska rulla medan aviseringen visas på skärmen<br><br><span class="ttdesc">Rullningshastigheten beror på visningstiden, men högre upprepningsvärden kanske inte passar alla förinställningar</span>`,
         setplat: "Visa aviseringar när varje prestationsset slutförs i kompatibla spel",
-        platsubtype: `Välj vilken <span class="hl">100%</span>-aviseringstyp som ska anpassas<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spel</span>: Aviseringen som visas när alla prestationer i spelet har låsts upp</li><li><span class="hl">Set</span>: Aviseringen som visas när alla prestationer i ett enskilt prestationsset har låsts upp</li></ul></span>`
+        platsubtype: `Välj vilken <span class="hl">100%</span>-aviseringstyp som ska anpassas<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spel</span>: Aviseringen som visas när alla prestationer i spelet har låsts upp</li><li><span class="hl">Set</span>: Aviseringen som visas när alla prestationer i ett enskilt prestationsset har låsts upp</li></ul></span>`,
+        plugins: `Aktivera stöd för att läsa in tillägg i appen<br><br><span class="ttdesc">Tillägg utökar funktionaliteten för andra plattformar/spel så att prestationer kan spåras och aviseringar visas i appen</span>`,
+        loadplugin: "Läs in ett tillägg från disken och extrahera det till appens tilläggskatalog",
+        ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna",
+        notifycard: `Expandera den aktuella aviseringen till en "kortvy" med hjälp av ett kortkommando<br><br><span class="ttdesc">Den aktuella aviseringen pausas på skärmen tills det angivna kortkommandot trycks ned igen</span><br><br><span class="ttdesc">Det här alternativet är endast tillgängligt när <span class="hl">Maximalt antal aviseringar</span> är inställt på 1</span>`,
+        notifycardshortcut: `Ange det kortkommando som används för att expandera den aktuella aviseringen till en "kortvy" eller stänga ett aktivt aviseringskort`,
+        notifycardclick: `Tillåt att ett klick på aviseringen expanderar den till en "kortvy", eller att ett aktivt aviseringskort stängs genom att klicka på genvägsknappen<br><br><span class="ttdesc">Om aviseringar tillåts ta emot musklick medan de visas ovanför ett aktivt spel kan det leda till att klick inte registreras i spelfönstret</span>`,
+        notifycardprogresslblfontcolor: "Ange textetikettens färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardprogressnumfontcolor: "Ange procenttalets färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardshortcutbtncolor: "Ange bakgrundsfärgen för genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnkeycolor: "Ange bakgrundsfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnfontcolor: "Ange teckenfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardcustomkeys: "Ersätt tangenterna som visas på aviseringskortet med anpassade bilder",
+        notifycardcombolen: "Ange antalet bilder som ska visas istället för standardtangenterna på aviseringskortet",
+        notifycardkeyimg1: "Ladda en bildfil som ska visas som den första tangenten på aviseringskortet",
+        notifycardkeyimg2: "Ladda en bildfil som ska visas som den andra tangenten på aviseringskortet",
+        notifycardkeyimg3: "Ladda en bildfil som ska visas som den tredje tangenten på aviseringskortet"
     },
     update: {
         updateavailable: "Uppdatering tillgänglig",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `URL:en till <span class="hl">spelens sida</span> på RetroAchievements-webbplatsen – det är numret efter <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Ange som standard för RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Testa anslutning",
+        success: {
+            title: "Ansluten",
+            sub: "Anslutningen till RetroAchievements lyckades."
+        },
+        failure: {
+            title: "Inte ansluten",
+            sub: "Det gick inte att ansluta till RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "Felaktiga inloggningsuppgifter",
+                    sub: "Både ett RetroAchievements-användarnamn och en API-nyckel måste anges."
+                },
+                decrypt: {
+                    title: "Dekrypteringsfel",
+                    sub: "Det gick inte att dekryptera RetroAchievements API-nyckeln som lagrats på disken. Ange din RetroAchievements API-nyckel igen."
+                },
+                auth: {
+                    title: "Auktoriseringsfel",
+                    sub: "Det gick inte att nå RetroAchievements med de angivna inloggningsuppgifterna. Kontrollera ditt RetroAchievements-användarnamn och din API-nyckel."
+                },
+                user: {
+                    title: "Användaren hittades inte",
+                    sub: `Ingen RetroAchievements-användare som matchar "$rauser" hittades. Kontrollera ditt RetroAchievements-användarnamn.`
+                },
+                network: {
+                    title: "Nätverksfel",
+                    sub: "Det gick inte att nå RetroAchievements. Kontrollera din internetanslutning och försök igen."
+                },
+                server: {
+                    title: "Serverfel",
+                    sub: "Det gick inte att ansluta till RetroAchievements på grund av ett serverfel. Försök igen senare."
+                }
+            }
         }
     }
 }

@@ -1,9 +1,12 @@
 body[customiser][soundonly] .wrapper#customiser > .wrapper#webview,
 body[customiser][soundonly] #customisercontent > #customiseropts > .cont:not(:has(.title#sound)),
 #customiser[customfiles] .opt:has(#copytheme,#importtheme,#exporttheme),
-.optcont:has(.opt > input[type="checkbox"]#glowrarity:checked) > .opt:has(#glow) > .opt:has(#glowcolor),
-.optcont:has(.opt > input[type="checkbox"]#iconborderrarity:checked) > .opt:has(#iconborderimg),
-.optcont:has(.sub > input[type="checkbox"]#bgachicon:checked) > .opt > .opt:has(.img#bgimg) {
+.optcont:has(.opt > input[type="checkbox"]#glowrarity:checked) > .opt:has(#glow) > .opt:has(#glowcolor) > *,
+.optcont:has(.opt > input[type="checkbox"]#iconborderrarity:checked) > .opt:has(#iconborderimg) > *,
+.optcont:has(.sub > input[type="checkbox"]#bgachicon:checked) > .opt > .opt:has(.img#bgimg) > *,
+.optcont > .opt[novalue][subopt] > *,
+.optcont > .opt[novalue][subopt]::before,
+body[notifycard] #customisercontent:has(input#notifycardcustomkeys:checked) .opt:has(#notifycardshortcutbtnkeycolor,#notifycardshortcutbtnfontcolor) {
     opacity: 0.5;
     pointer-events: none;
 }
@@ -46,8 +49,8 @@ body[main] .opt:has(#iconanimcolor),
 body[semi] .sub:has(#iconanim),
 body[semi] .opt:has(#iconshadowcolor),
 body[semi] .opt:has(#iconanimcolor),
-body:not([main],[semi]) .cont:has( #iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconshadowcolor),
-body:not([main],[semi]) .cont:has( #iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconanimcolor),
+body:not([main],[semi]) .cont:has(#iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconshadowcolor),
+body:not([main],[semi]) .cont:has(#iconanim:not(:checked)) ~ .cont:has(.title#colors) > .optcont > .opt:has(#iconanimcolor),
 .optcont:has(.opt > select#soundmode > option[value="file"]:not(:checked)) > .opt:has(#soundfile),
 .optcont:has(.opt > select#soundmode > option[value="folder"]:not(:checked)) > .opt:has(#sounddir),
 .optcont:has(.opt > select#bgstyle > option[value="gradient"]:not(:checked)) > .opt > .opt:has(#gradientangle),
@@ -94,6 +97,7 @@ body[plat] #customisercontent .wrapper:has(> .img#hiddenicon),
 .opt:has(.customcontrol > input:not(:checked)) > .customopt:has(input[id^="unlockmsg"]),
 .opt:has(.customcontrol > input:not(:checked)) > .customopt:has(input[id^="title"]),
 .opt:has(.customcontrol > input:not(:checked)) > .customopt:has(input[id^="desc"]),
+.opt:has(.customcontrol > input:not(:checked)) > .customopt:has(input[id^="notifycard"]),
 body:not([main],[semi]) .opt:has(input#iconborderrarity),
 body:not([main],[semi]) .opt:has(input#iconborderrarity) ~ .opt:has(.img[id^="iconborderimg"]),
 .opt:has(input#iconborderrarity:not(:checked)) ~ .opt:has(.img[id^="iconborderimg"]),
@@ -109,7 +113,12 @@ body:not([plat]) .opt:has(input#platcustomtext),
 .optcont:has(.sub > input[type="checkbox"][id^="usegametitle"]:checked) > .opt > .sub:has(input[type="checkbox"][id^="usegametitle"]:not(:checked)),
 #elemselector:has(select#unlockmsg > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextunlockmsg),
 #elemselector:has(select#title > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtexttitle),
-#elemselector:has(select#desc > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextdesc) {
+#elemselector:has(select#desc > option[value="off"]:checked) ~ .opt:has(input[type="text"]#customtextdesc),
+body:not([notifycard]) #customisercontent .opt:has(> [id^="notifycard"]),
+body:not([notifycard]) #customisercontent .opt:has(> [id^="customtextnotifycard"]),
+.opt:has(input#notifycardcustomkeys:not(:checked)) ~ .opt:has(#notifycardcombolen,[id^="notifycardkeyimg"]),
+.opt:has(select#notifycardcombolen > option[value="1"]:checked) ~ .opt:has(#notifycardkeyimg2,#notifycardkeyimg3),
+.opt:has(select#notifycardcombolen > option[value="2"]:checked) ~ .opt:has(#notifycardkeyimg3) {
     display: none;
 }
 
@@ -466,13 +475,27 @@ body[plat] .wrapper#customisertabs > #customisernextbtn,
     grid-column: 1 / -1;
 }
 
-body[customiser] .opt:has(> .lbl):not(:first-child) {
+body[customiser] .opt:has(> .lbl):not(:first-child,[subopt]) {
     margin-top: 0.5rem;
 }
 
+body[customiser]:not([adv]) [subopt]:not([adv],[soon]) ~ .opt:has(> .lbl)[subopt]:not([first]),
+body[customiser][adv] [subopt]:not([soon]) ~ .opt:has(> .lbl)[subopt]:not([first]) {
+    padding-top: 0.5rem;
+}
+
+/* Prevents gap between parent/child elements (usually occurring on `.optimg` buttons/`input[type="range"]` sliders) */
+.opt[first] {
+    padding-top: 0;
+}
+
 #customisercontent .opt:has(#usecustomtext),
-#customisercontent .opt:has(input[type="text"][id^="customtext"]) {
+#customisercontent .opt:has(#notifycardcustomkeys) {
     margin-top: 0.25rem;
+}
+
+#customisercontent .opt:has(input[type="text"][id^="customtext"]) {
+    margin-top: 0rem;
 }
 
 .img#logo,
@@ -685,7 +708,7 @@ dialog .contentwrapper:has(.addhtml > .rect[id^="copytheme"][selected]) > .btnwr
 }
 
 .addhtml:has(.rect[id^="copytheme"]) > .rect[selected] {
-    background: white;
+    background: white !important;
     color: black;
 }
 
@@ -828,8 +851,13 @@ button#customtextvars {
 #customisercontent input[type="checkbox"]:checked,
 #customisercontent .wrapper#elemselector > .wrapper > .wrapper > select,
 #customisercontent input[type="range"]::-webkit-slider-thumb,
-#customisercontent button.rect {
+#customisercontent button.rect,
+#customisercontent [subopt]::after {
     transition: background-color 0s;
+}
+
+.optbtn.img[id^="notifycardkeyimg"] {
+    background: var(--img) center / contain no-repeat var(--darkgrey);
 }
 
 @media (orientation: portrait) or (width < 400px) {

@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Este necesară versiunea Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) sau o versiune mai nouă
+                    <br>
+                    <br>
+                    Opțiunea <span class="hl">Flycast > Settings > Advanced > Log to File</span> trebuie activată, iar RetroAchievements trebuie să fie activat și să fiți autentificat
+                    <br>
+                    <br>
+                    Cu setările implicite de instalare, <span class="hl">"flycast.log"</span> este stocat în:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Directorul de instalare Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Beta neregăsită",
@@ -168,10 +184,12 @@ export const translations = {
             title: "Titlul realizării",
             desc: "Descrierea realizării",
             percent: "Procentajul de deblocare a realizării",
+            total: "Realizări deblocate/total realizări",
             totalpercent: "Procentaj deblocat/total"
         },
         customtextvarsset: "Numele setului de realizări",
-        customtextvarsplat: `Mesaj "$gamecomplete"`
+        customtextvarsplat: `Mesaj "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progresul total al realizărilor"
     },
     app: {
         content: {
@@ -231,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Modul de depășire",
                 ellipsis: "Puncte de suspensie",
                 scroll: "Derulare",
-                setplat: "Notificări de completare 100%"
+                setplat: "Notificări de completare 100%",
+                notifycard: "Carduri de notificare",
+                notifycardshortcut: "Scurtătură pentru card",
+                notifycardclick: "Permite clicurile mouse-ului"
             }
         },
         games: {
@@ -248,8 +269,8 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Fă Captură Steam",
-                screenshots: "Media Suplimentară",
+                steamss: "Captură de ecran Steam",
+                screenshots: "Tip de media",
                 off: "Oprit",
                 ssonly: "Doar Captură de Ecran",
                 overlay: "Captură cu Suprapunere Notificare",
@@ -327,6 +348,13 @@ export const translations = {
                 noshortcuts: "Dezactivează Scurtăturile de la Tastatură"
             }
         },
+        plugins: {
+            title: "Pluginuri",
+            content: {
+                plugins: "Folosește pluginuri",
+                loadplugin: "Încarcă plugin"
+            }
+        },
         advanced: {
             title: "Avansat",
             content: {
@@ -369,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Calea fișierului de log",
                 rapercenttype: "Tipul procentajului",
                 hard: "Hardcore",
@@ -411,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Mesaj de deblocare",
                 customtexttitle: "Titlul realizării",
                 customtextdesc: "Descrierea realizării",
+                customtextnotifycardprogresslbl: "Etichetă progres card",
                 scrollrepeat: "Repetarea derulării"
             }
         },
@@ -497,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Scara Umbră Font",
                 fontshadowx: "Deplasare orizontală",
                 fontshadowy: "Deplasare verticală",
-                decorationshadow: "Umbră decorativă"
+                decorationshadow: "Umbră decorativă",
+                notifycardprogresslblfontcolor: "Etichetă progres card",
+                notifycardprogressnumfontcolor: "Procent progres card",
+                notifycardshortcutbtncolor: "Culoare buton card",
+                notifycardshortcutbtnkeycolor: "Culoare taste card",
+                notifycardshortcutbtnfontcolor: "Culoare text card"
             }
         },
         icons: {
@@ -530,7 +565,15 @@ export const translations = {
                 rarity: "Raritate",
                 showhiddenicon: "Afișare Pictogramă Ascunsă",
                 hiddenicon: "Pictogramă Ascunsă",
-                replacelogo: "Înlocuiți Logo"
+                replacelogo: "Înlocuiți Logo",
+                notifycardcustomkeys: "Taste personalizate pentru card",
+                notifycardcombolen: "Lungimea combinației",
+                notifycardkeyimg1: "Imagine combinație 1",
+                notifycardkeyimg2: "Imagine combinație 2",
+                notifycardkeyimg3: "Imagine combinație 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -844,11 +887,13 @@ export const translations = {
         pcsx2: `Afișează notificările RetroAchievements pentru jocurile emulate prin PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Unelte > Activare jurnalizare fișiere</span> trebuie să fie activat</span>`,
         duckstation: `Afișează notificările RetroAchievements pentru jocurile emulate prin Duckstation<br><br><span class="ttdesc">❗ Fișierul <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> trebuie descărcat și mutat în <span class="hl">directorul de instalare al Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Setări > Realizări > RAIntegration (Doar pentru dezvoltatori)</span> trebuie să fie activat</span>`,
         ppsspp: `Afișează notificările RetroAchievements pentru jocurile emulate prin PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> trebuie să fie activat și configurat cu următoarele setări:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Afișează notificările RetroAchievements pentru jocurile emulate prin Flycast<br><br><span class="ttdesc">❗ Este necesară versiunea Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 nov. 2026) sau o versiune mai nouă</span><br><br><span class="ttdesc">Opțiunea <span class="hl">Flycast > Settings > Advanced > Log to File</span> trebuie activată, iar RetroAchievements trebuie să fie activat și să fiți autentificat</span>`,
         retroarchpath: `Setează calea către fișierul de log <span class="hl">"retroarch.log"</span> al RetroArch<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"retroarch.log"</span> este stocat în <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Setează calea către fișierul de log <span class="hl">"dolphin.log"</span> al Dolphin<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"dolphin.log"</span> este stocat în una dintre următoarele locații:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Setează calea către fișierul de log <span class="hl">"emulog.txt"</span> al PCSX2<br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"emulog.txt"</span> este stocat în <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Setează calea către fișierul jurnal <span class="hl">"RALog.txt"</span> al Duckstation<br><br><span class="ttdesc">Cu setările de instalare implicite, <span class="hl">"RALog.txt"</span> este salvat în <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Setează calea către fișierul jurnal <span class="hl">"log.txt"</span> al PPSSPP<br><br><span class="ttdesc">Folosind setările implicite de instalare, <span class="hl">"log.txt"</span> este stocat în <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Setează calea către fișierul jurnal Flycast <span class="hl">"flycast.log"</span><br><br><span class="ttdesc">Cu setările implicite de instalare, <span class="hl">"flycast.log"</span> este stocat în <span class="hllb">directorul de instalare Flycast</span></span>`,
         usecustomfontcolors: "Setează individual culoarea elementelor de text din notificare",
         unlockmsgfontcolor: "Setează culoarea primului element de text",
         titlefontcolor: "Setează culoarea celui de-al doilea element de text",
@@ -897,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Setează un mesaj personalizat care va fi afișat în elementul Mesaj de deblocare<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Mesaj de deblocare este dezactivat</span>`,
         customtexttitle: `Setează un mesaj personalizat care va fi afișat în elementul Titlul realizării<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Titlul realizării este dezactivat</span>`,
         customtextdesc: `Setează un mesaj personalizat care va fi afișat în elementul Descrierea realizării<br><br><span class="ttdesc">Această opțiune va fi ascunsă atunci când Personalizare > Presetare > Elemente de notificare > Descrierea realizării este dezactivat</span>`,
+        customtextnotifycardprogresslbl: `Setează un mesaj personalizat care va fi afișat ca etichetă pentru progresul total al realizărilor în cadrul cardului de notificare<br><br><span class="ttdesc">Această opțiune va fi ascunsă când Setări > Notificări > Carduri de notificare este dezactivată</span>`,
         notifylinemode: "Setează numărul maxim de linii de text afișate în notificări",
         notifyoverflow: "Setează comportamentul textului care depășește spațiul disponibil în notificări",
         scrollrepeat: `Setează de câte ori va derula textul care depășește spațiul disponibil cât timp notificarea este afișată pe ecran<br><br><span class="ttdesc">Viteza de derulare depinde de timpul de afișare, însă valorile mai mari ale repetării pot să nu fie potrivite pentru toate presetările</span>`,
         setplat: "Afișează notificări pentru completarea fiecărui set de realizări în jocurile compatibile",
-        platsubtype: `Selectează subtipul notificării de <span class="hl">100%</span> pentru personalizare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Joc</span>: Notificarea afișată atunci când toate realizările din joc sunt deblocate</li><li><span class="hl">Set</span>: Notificarea afișată atunci când toate realizările dintr-un singur set sunt deblocate</li></ul></span>`
+        platsubtype: `Selectează subtipul notificării de <span class="hl">100%</span> pentru personalizare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Joc</span>: Notificarea afișată atunci când toate realizările din joc sunt deblocate</li><li><span class="hl">Set</span>: Notificarea afișată atunci când toate realizările dintr-un singur set sunt deblocate</li></ul></span>`,
+        plugins: `Activează suportul pentru încărcarea pluginurilor în aplicație<br><br><span class="ttdesc">Pluginurile extind funcționalitatea aplicației, permițând urmărirea realizărilor și afișarea notificărilor pentru alte platforme și jocuri în cadrul aplicației</span>`,
+        loadplugin: "Încarcă un plugin de pe disc și extrage-l în directorul de pluginuri al aplicației",
+        ratestconnection: "Testează conexiunea la API-ul RetroAchievements folosind datele de autentificare furnizate",
+        notifycard: `Extinde notificarea curentă într-o vizualizare de tip „card” folosind o comandă rapidă de la tastatură<br><br><span class="ttdesc">Notificarea curentă va fi pusă în pauză pe ecran până când comanda rapidă specificată este apăsată din nou</span><br><br><span class="ttdesc">Această opțiune va fi disponibilă numai când <span class="hl">Numărul maxim de notificări</span> este setat la 1</span>`,
+        notifycardshortcut: `Specifică comanda rapidă de la tastatură utilizată pentru a extinde notificarea curentă într-o vizualizare de tip „card” sau pentru a închide un card de notificare activ`,
+        notifycardclick: `Permite clic pe notificare pentru a o extinde într-o vizualizare de tip „card” sau pentru a închide un card de notificare activ făcând clic pe butonul de comandă rapidă<br><br><span class="ttdesc">Permiterea notificărilor să accepte clicuri de mouse atunci când sunt afișate deasupra unui joc activ poate împiedica înregistrarea clicurilor în fereastra jocului</span>`,
+        notifycardprogresslblfontcolor: "Setează culoarea etichetei text pentru progresul total al realizărilor în cadrul cardului de notificare",
+        notifycardprogressnumfontcolor: "Setează culoarea procentului pentru progresul total al realizărilor în cadrul cardului de notificare",
+        notifycardshortcutbtncolor: "Setează culoarea de fundal a butonului de comandă rapidă din cardul de notificare",
+        notifycardshortcutbtnkeycolor: "Setează culoarea de fundal a tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare",
+        notifycardshortcutbtnfontcolor: "Setează culoarea textului tastelor afișate în interiorul butonului de comandă rapidă din cardul de notificare",
+        notifycardcustomkeys: "Înlocuiește tastele afișate pe cardul de notificare cu imagini personalizate",
+        notifycardcombolen: "Setează numărul de imagini care vor fi afișate în locul tastelor implicite de pe cardul de notificare",
+        notifycardkeyimg1: "Încarcă un fișier imagine care va fi afișat ca prima tastă pe cardul de notificare",
+        notifycardkeyimg2: "Încarcă un fișier imagine care va fi afișat ca a doua tastă pe cardul de notificare",
+        notifycardkeyimg3: "Încarcă un fișier imagine care va fi afișat ca a treia tastă pe cardul de notificare"
     },
     update: {
         updateavailable: "Actualizare disponibilă",
@@ -1020,6 +1082,43 @@ export const translations = {
                 `URL-ul <span class="hl">paginii jocului</span> de pe site-ul RetroAchievements — este numărul după <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Setează ca implicit pentru RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Testează conexiunea",
+        success: {
+            title: "Conectat",
+            sub: "Conectarea la RetroAchievements a fost realizată cu succes."
+        },
+        failure: {
+            title: "Neconectat",
+            sub: "Conectarea la API-ul RetroAchievements nu a reușit.",
+            reason: {
+                credentials: {
+                    title: "Eroare privind datele de autentificare",
+                    sub: "Trebuie furnizate atât un nume de utilizator RetroAchievements, cât și o cheie API."
+                },
+                decrypt: {
+                    title: "Eroare la decriptare",
+                    sub: "Nu s-a putut decripta cheia API RetroAchievements stocată pe disc. Vă rugăm să introduceți din nou cheia API RetroAchievements."
+                },
+                auth: {
+                    title: "Eroare de autorizare",
+                    sub: "Nu s-a putut accesa RetroAchievements folosind datele de autentificare furnizate. Verificați numele de utilizator și cheia API RetroAchievements."
+                },
+                user: {
+                    title: "Utilizator negăsit",
+                    sub: `Nu a fost găsit niciun utilizator RetroAchievements care să corespundă cu "$rauser". Verificați numele de utilizator RetroAchievements.`
+                },
+                network: {
+                    title: "Eroare de rețea",
+                    sub: "Nu s-a putut accesa RetroAchievements. Verificați conexiunea la internet și încercați din nou."
+                },
+                server: {
+                    title: "Eroare de server",
+                    sub: "Conectarea la RetroAchievements nu a fost posibilă din cauza unei erori de server. Încercați din nou mai târziu."
+                }
+            }
         }
     }
 }

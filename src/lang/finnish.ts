@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Vaatii Flycast-version <span class="hl">v2.7-308-g40e9377fa</span> (23. marraskuuta 2026) tai uudemman
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> on oltava käytössä, samoin RetroAchievements, ja sinun on oltava kirjautuneena sisään
+                    <br>
+                    <br>
+                    Oletusasennusasetuksilla <span class="hl">"flycast.log"</span> tallennetaan seuraavaan sijaintiin:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycastin asennushakemisto</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Beta-versio ei ole tuettu",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Avattu/kokonaisprosentti"
         },
         customtextvarsset: "Saavutuskokoelman nimi",
-        customtextvarsplat: `"$gamecomplete"-viesti`
+        customtextvarsplat: `"$gamecomplete"-viesti`,
+        customtextnotifycardprogresslbl: "Saavutusten kokonaist edistyminen"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Ylivuototila",
                 ellipsis: "Kolme pistettä",
                 scroll: "Vieritys",
-                setplat: "100 %:n suoritusilmoitukset"
+                setplat: "100 %:n suoritusilmoitukset",
+                notifycard: "Ilmoituskortit",
+                notifycardshortcut: "Kortin pikanäppäin",
+                notifycardclick: "Hyväksy hiiren napsautukset"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Ota Steam-ruutukaappaus",
-                screenshots: "Lisämedia",
+                steamss: "Steam-kuvakaappaus",
+                screenshots: "Mediatyyppi",
                 off: "Pois päältä",
                 ssonly: "Vain kuvakaappaus",
                 overlay: "Ruutukaappaus ilmoituksen päällekkäisyydellä",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Poista pikanäppäimet käytöstä"
             }
         },
+        plugins: {
+            title: "Liitännäiset",
+            content: {
+                plugins: "Käytä liitännäisiä",
+                loadplugin: "Lataa liitännäinen"
+            }
+        },
         advanced: {
             title: "Edistynyt",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Lokitiedoston polku",
                 rapercenttype: "Prosenttityyppi",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Avausviesti",
                 customtexttitle: "Saavutuksen otsikko",
                 customtextdesc: "Saavutuksen kuvaus",
+                customtextnotifycardprogresslbl: "Kortin edistymisen otsikko",
                 scrollrepeat: "Vierityksen toisto"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Fontin varjon skaala",
                 fontshadowx: "Vaakasuora Siirtymä",
                 fontshadowy: "Pystysuora Siirtymä",
-                decorationshadow: "Koristeen varjo"
+                decorationshadow: "Koristeen varjo",
+                notifycardprogresslblfontcolor: "Kortin edistymisen otsikko",
+                notifycardprogressnumfontcolor: "Kortin edistymisprosentti",
+                notifycardshortcutbtncolor: "Korttipainikkeen väri",
+                notifycardshortcutbtnkeycolor: "Kortin näppäinten väri",
+                notifycardshortcutbtnfontcolor: "Kortin tekstin väri"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Harvinaisuus",
                 showhiddenicon: "Näytä piilotettu kuvake",
                 hiddenicon: "Piilotettu kuvake",
-                replacelogo: "Korvaa logo"
+                replacelogo: "Korvaa logo",
+                notifycardcustomkeys: "Mukautetut kortin näppäimet",
+                notifycardcombolen: "Yhdistelmän pituus",
+                notifycardkeyimg1: "Yhdistelmän kuva 1",
+                notifycardkeyimg2: "Yhdistelmän kuva 2",
+                notifycardkeyimg3: "Yhdistelmän kuva 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Näytä RetroAchievements -ilmoitukset peleille, jotka emuloidaan PCSX2illa<br><br><span class="ttdesc"><span class="hl">PCSX2 > Työkalut > Ota tiedostolokitus käyttöön</span> täytyy olla käytössä</span>`,
         duckstation: `Näytä RetroAchievements -ilmoitukset Duckstationin kautta emuloiduista peleistä<br><br><span class="ttdesc">❗ Tiedosto <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> täytyy ladata ja siirtää <span class="hl">Duckstationin asennuskansioon</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Asetukset > Saavutukset > RAIntegration (Vain kehittäjille)</span> täytyy olla käytössä</span>`,
         ppsspp: `Näytä RetroAchievements -ilmoitukset peleille, joita emuloidaan PPSSPP:n kautta<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> täytyy olla otettuna käyttöön ja määritetty seuraavilla asetuksilla:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Näytä RetroAchievements-ilmoitukset Flycastilla emuloitaville peleille<br><br><span class="ttdesc">❗ Vaatii Flycast-version <span class="hl">v2.7-308-g40e9377fa</span> (23. marraskuuta 2026) tai uudemman</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> on oltava käytössä, samoin RetroAchievements, ja sinun on oltava kirjautuneena sisään</span>`,
         retroarchpath: `Aseta polku RetroArchin <span class="hl">"retroarch.log"</span> -lokitiedostoon<br><br><span class="ttdesc">Oletusasennuksen mukaan <span class="hl">"retroarch.log"</span> tallennetaan sijaintiin <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Aseta polku Dolphin <span class="hl">"dolphin.log"</span> -lokitiedostoon<br><br><span class="ttdesc">Oletusasennuksen mukaan <span class="hl">"dolphin.log"</span> tallennetaan johonkin seuraavista sijainneista:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Aseta polku PCSX2 <span class="hl">"emulog.txt"</span> -lokitiedostoon<br><br><span class="ttdesc">Oletusasennuksilla <span class="hl">"emulog.txt"</span> tallennetaan polkuun <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Aseta polku Duckstationin lokitiedostoon <span class="hl">"RALog.txt"</span><br><br><span class="ttdesc">Oletusasetuksilla <span class="hl">"RALog.txt"</span> tallennetaan sijaintiin <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Aseta PPSSPP:n lokitiedoston <span class="hl">"log.txt"</span> polku<br><br><span class="ttdesc">Oletusasennoilla asennettuna tiedosto <span class="hl">"log.txt"</span> tallennetaan sijaintiin <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Aseta Flycastin lokitiedoston <span class="hl">"flycast.log"</span> polku<br><br><span class="ttdesc">Oletusasennusasetuksilla <span class="hl">"flycast.log"</span> tallennetaan <span class="hllb">Flycastin asennushakemistoon</span></span>`,
         usecustomfontcolors: "Aseta ilmoituksen tekstielementtien värit erikseen",
         unlockmsgfontcolor: "Aseta ensimmäisen tekstielementin väri",
         titlefontcolor: "Aseta toisen tekstielementin väri",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Määritä mukautettu viesti, joka näytetään Avausviesti-elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Avausviesti on poistettu käytöstä</span>`,
         customtexttitle: `Määritä mukautettu viesti, joka näytetään Saavutuksen otsikko -elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Saavutuksen otsikko on poistettu käytöstä</span>`,
         customtextdesc: `Määritä mukautettu viesti, joka näytetään Saavutuksen kuvaus -elementissä<br><br><span class="ttdesc">Tämä vaihtoehto piilotetaan, kun Mukauttaminen > Esiasetus > Ilmoituselementit > Saavutuksen kuvaus on poistettu käytöstä</span>`,
+        customtextnotifycardprogresslbl: `Aseta mukautettu viesti, joka näytetään ilmoituskortissa saavutusten kokonaisedistymisen otsikkona<br><br><span class="ttdesc">Tämä asetus piilotetaan, kun Asetukset > Ilmoitukset > Ilmoituskortit on poistettu käytöstä</span>`,
         notifylinemode: "Määritä ilmoituksissa näytettävien tekstirivien enimmäismäärä",
         notifyoverflow: "Määritä, miten ilmoitusten ylivuotava teksti käsitellään",
         scrollrepeat: `Määritä, kuinka monta kertaa ylivuotavaa tekstiä vieritetään ilmoituksen ollessa näytöllä<br><br><span class="ttdesc">Vieritysnopeus riippuu näyttöajasta, mutta suuremmat toistoarvot eivät välttämättä sovi kaikkiin esiasetuksiin</span>`,
         setplat: "Näytä ilmoitukset jokaisen saavutusjoukon suorittamisesta yhteensopivissa peleissä",
-        platsubtype: `Valitse mukautettava <span class="hl">100%</span>-ilmoituksen alatyyppi<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Peli</span>: Ilmoitus, joka näytetään, kun kaikki pelin saavutukset on avattu</li><li><span class="hl">Sarja</span>: Ilmoitus, joka näytetään, kun kaikki yhden saavutusjoukon saavutukset on avattu</li></ul></span>`
+        platsubtype: `Valitse mukautettava <span class="hl">100%</span>-ilmoituksen alatyyppi<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Peli</span>: Ilmoitus, joka näytetään, kun kaikki pelin saavutukset on avattu</li><li><span class="hl">Sarja</span>: Ilmoitus, joka näytetään, kun kaikki yhden saavutusjoukon saavutukset on avattu</li></ul></span>`,
+        plugins: `Ota käyttöön sovelluksen sisäisten liitännäisten lataustuki<br><br><span class="ttdesc">Liitännäiset laajentavat toimintoja muille alustoille/peleille mahdollistaen saavutusten seurannan ja ilmoitusten näyttämisen sovelluksessa</span>`,
+        loadplugin: "Lataa liitännäinen levyltä ja pura se sovelluksen liitännäishakemistoon",
+        ratestconnection: "Testaa yhteys RetroAchievements-rajapintaan annetuilla kirjautumistiedoilla",
+        notifycard: `Laajenna nykyinen ilmoitus "korttinäkymäksi" pikanäppäimellä<br><br><span class="ttdesc">Nykyinen ilmoitus pysyy näytöllä keskeytettynä, kunnes määritettyä pikanäppäintä painetaan uudelleen</span><br><br><span class="ttdesc">Tämä asetus on käytettävissä vain, kun <span class="hl">Ilmoitusten enimmäismäärä</span> on asetettu arvoon 1</span>`,
+        notifycardshortcut: `Määritä pikanäppäin, jolla nykyinen ilmoitus laajennetaan "korttinäkymäksi" tai aktiivinen ilmoituskortti suljetaan`,
+        notifycardclick: `Salli ilmoituksen napsauttaminen, jolloin se laajenee "korttinäkymäksi", tai aktiivisen ilmoituskortin sulkeminen napsauttamalla pikavalintapainiketta<br><br><span class="ttdesc">Hiiren napsautusten salliminen ilmoituksissa, kun ne näkyvät aktiivisen pelin päällä, saattaa estää napsautusten rekisteröitymisen peli-ikkunassa</span>`,
+        notifycardprogresslblfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen tekstin väri",
+        notifycardprogressnumfontcolor: "Aseta ilmoituskortin saavutusten kokonaisedistymisen prosenttiluvun väri",
+        notifycardshortcutbtncolor: "Aseta ilmoituskortin pikanäppäinpainikkeen taustaväri",
+        notifycardshortcutbtnkeycolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten taustaväri",
+        notifycardshortcutbtnfontcolor: "Aseta ilmoituskortin pikanäppäinpainikkeessa näkyvien näppäinten tekstin väri",
+        notifycardcustomkeys: "Korvaa ilmoituskortissa näkyvät näppäimistön näppäimet mukautetuilla kuvilla",
+        notifycardcombolen: "Määritä ilmoituskortissa oletusnäppäinten sijasta näytettävien kuvien määrä",
+        notifycardkeyimg1: "Lataa kuvatiedosto, joka näytetään ilmoituskortin ensimmäisenä näppäimenä",
+        notifycardkeyimg2: "Lataa kuvatiedosto, joka näytetään ilmoituskortin toisena näppäimenä",
+        notifycardkeyimg3: "Lataa kuvatiedosto, joka näytetään ilmoituskortin kolmantena näppäimenä"
     },
     update: {
         updateavailable: "Päivitys saatavilla",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `RetroAchievements-sivuston <span class="hl">pelisivun</span> <span class="hl">URL-osoitteen</span> – numero löytyy kohdan <span class="hl">game/</span> jälkeen: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Aseta oletukseksi RetroAchievementsille"
+        }
+    },
+    raconnection: {
+        title: "Testaa yhteys",
+        success: {
+            title: "Yhdistetty",
+            sub: "Yhteyden muodostaminen RetroAchievements-palveluun onnistui."
+        },
+        failure: {
+            title: "Ei yhteyttä",
+            sub: "Yhteyden muodostaminen RetroAchievements-rajapintaan epäonnistui.",
+            reason: {
+                credentials: {
+                    title: "Virhe kirjautumistiedoissa",
+                    sub: "Sekä RetroAchievements-käyttäjänimi että API-avain on annettava."
+                },
+                decrypt: {
+                    title: "Salauksen purkaminen epäonnistui",
+                    sub: "Levylle tallennetun RetroAchievements-API-avaimen salauksen purkaminen epäonnistui. Anna RetroAchievements-API-avaimesi uudelleen."
+                },
+                auth: {
+                    title: "Todennusvirhe",
+                    sub: "RetroAchievements-palveluun ei saada yhteyttä annetuilla kirjautumistiedoilla. Tarkista RetroAchievements-käyttäjänimesi ja API-avaimesi."
+                },
+                user: {
+                    title: "Käyttäjää ei löytynyt",
+                    sub: `RetroAchievements-palvelusta ei löytynyt käyttäjää, joka vastaa tunnusta "$rauser". Tarkista RetroAchievements-käyttäjänimesi.`
+                },
+                network: {
+                    title: "Verkkovirhe",
+                    sub: "RetroAchievements-palveluun ei saada yhteyttä. Tarkista internet-yhteytesi ja yritä uudelleen."
+                },
+                server: {
+                    title: "Palvelinvirhe",
+                    sub: "Yhteyden muodostaminen RetroAchievements-palveluun epäonnistui palvelinvirheen vuoksi. Yritä myöhemmin uudelleen."
+                }
+            }
         }
     }
 }

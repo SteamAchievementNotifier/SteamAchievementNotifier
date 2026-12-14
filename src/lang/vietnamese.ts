@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Yêu cầu Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 tháng 11, 2026) trở lên
+                    <br>
+                    <br>
+                    Phải bật <span class="hl">Flycast > Settings > Advanced > Log to File</span>, đồng thời bật RetroAchievements và đăng nhập tài khoản
+                    <br>
+                    <br>
+                    Với cài đặt mặc định, tệp <span class="hl">"flycast.log"</span> được lưu tại:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Thư mục cài đặt Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Beta không được hỗ trợ",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Tỷ lệ phần trăm đã mở khóa/tổng cộng"
         },
         customtextvarsset: "Tên bộ thành tích",
-        customtextvarsplat: `Thông báo "$gamecomplete"`
+        customtextvarsplat: `Thông báo "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Tiến trình thành tích tổng thể"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Chế độ tràn",
                 ellipsis: "Dấu ba chấm",
                 scroll: "Cuộn",
-                setplat: "Thông báo hoàn thành 100%"
+                setplat: "Thông báo hoàn thành 100%",
+                notifycard: "Thẻ thông báo",
+                notifycardshortcut: "Phím tắt thẻ",
+                notifycardclick: "Cho phép nhấp chuột"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Đa phương tiện",
             content: {
-                steamss: "Chụp Ảnh Màn hình Steam",
-                screenshots: "Phương tiện Bổ sung",
+                steamss: "Ảnh chụp màn hình Steam",
+                screenshots: "Loại phương tiện",
                 off: "Tắt",
                 ssonly: "Chỉ Ảnh Chụp Màn hình",
                 overlay: "Chụp Ảnh Màn hình với Chồng Lên Thông báo",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Tắt phím tắt bàn phím"
             }
         },
+        plugins: {
+            title: "Tiện ích bổ sung",
+            content: {
+                plugins: "Sử dụng tiện ích bổ sung",
+                loadplugin: "Tải tiện ích bổ sung"
+            }
+        },
         advanced: {
             title: "Nâng cao",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Đường dẫn tệp nhật ký",
                 rapercenttype: "Loại phần trăm",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Thông báo mở khóa",
                 customtexttitle: "Tiêu đề thành tích",
                 customtextdesc: "Mô tả thành tích",
+                customtextnotifycardprogresslbl: "Nhãn tiến trình thẻ",
                 scrollrepeat: "Số lần cuộn lặp lại"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Tỷ lệ bóng chữ",
                 fontshadowx: "Độ dịch chuyển ngang",
                 fontshadowy: "Độ dịch chuyển dọc",
-                decorationshadow: "Bóng trang trí"
+                decorationshadow: "Bóng trang trí",
+                notifycardprogresslblfontcolor: "Màu nhãn tiến trình thẻ",
+                notifycardprogressnumfontcolor: "Màu phần trăm tiến trình thẻ",
+                notifycardshortcutbtncolor: "Màu nút thẻ",
+                notifycardshortcutbtnkeycolor: "Màu phím thẻ",
+                notifycardshortcutbtnfontcolor: "Màu chữ thẻ"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Độ hiếm",
                 showhiddenicon: "Hiển thị biểu tượng ẩn",
                 hiddenicon: "Biểu tượng ẩn",
-                replacelogo: "Thay Đổi Logo"
+                replacelogo: "Thay Đổi Logo",
+                notifycardcustomkeys: "Phím thẻ tùy chỉnh",
+                notifycardcombolen: "Độ dài tổ hợp phím",
+                notifycardkeyimg1: "Hình ảnh tổ hợp phím 1",
+                notifycardkeyimg2: "Hình ảnh tổ hợp phím 2",
+                notifycardkeyimg3: "Hình ảnh tổ hợp phím 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Hiển thị thông báo RetroAchievements cho các trò chơi được giả lập qua PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Công cụ > Bật ghi vào file</span> phải được bật</span>`,
         duckstation: `Hiển thị thông báo RetroAchievements cho các trò chơi mô phỏng qua Duckstation<br><br><span class="ttdesc">❗ Tệp <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> phải được tải xuống và di chuyển vào <span class="hl">thư mục cài đặt của Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Cài đặt > Thành tựu > RAIntegration (Chỉ dành cho nhà phát triển)</span> phải được bật</span>`,
         ppsspp: `Hiển thị thông báo RetroAchievements cho các trò chơi được giả lập qua PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> phải được bật và cấu hình với các cài đặt sau:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Hiển thị thông báo RetroAchievements cho các trò chơi được mô phỏng thông qua Flycast<br><br><span class="ttdesc">❗ Yêu cầu Flycast <span class="hl">v2.7-308-g40e9377fa</span> (23 tháng 11, 2026) trở lên</span><br><br><span class="ttdesc">Phải bật <span class="hl">Flycast > Settings > Advanced > Log to File</span>, đồng thời bật RetroAchievements và đăng nhập tài khoản</span>`,
         retroarchpath: `Cài đặt đường dẫn đến file log của RetroArch <span class="hl">"retroarch.log"</span><br><br><span class="ttdesc">Với cài đặt mặc định, file log <span class="hl">"retroarch.log"</span> được lưu tại <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Cài đặt đường dẫn đến file log của Dolphin <span class="hl">"dolphin.log"</span><br><br><span class="ttdesc">Với cài đặt mặc định, file log <span class="hl">"dolphin.log"</span> được lưu tại một trong các vị trí sau:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Cài đặt đường dẫn đến file log của PCSX2<span class="hl">"emulog.txt"</span><br><br><span class="ttdesc">Với cài đặt mặc định, file log <span class="hl">"emulog.txt"</span> được lưu tại <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Đặt đường dẫn tới tệp nhật ký <span class="hl">"RALog.txt"</span> của Duckstation<br><br><span class="ttdesc">Với cài đặt mặc định, tệp <span class="hl">"RALog.txt"</span> được lưu tại <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Đặt đường dẫn đến tệp nhật ký <span class="hl">"log.txt"</span> của PPSSPP<br><br><span class="ttdesc">Với cài đặt mặc định khi cài đặt, <span class="hl">"log.txt"</span> được lưu tại <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Đặt đường dẫn đến tệp nhật ký <span class="hl">"flycast.log"</span> của Flycast<br><br><span class="ttdesc">Với cài đặt mặc định, tệp <span class="hl">"flycast.log"</span> được lưu trong <span class="hllb">thư mục cài đặt Flycast</span></span>`,
         usecustomfontcolors: "Tùy chỉnh màu sắc của từng phần văn bản trong thông báo",
         unlockmsgfontcolor: "Chọn màu cho phần văn bản đầu tiên",
         titlefontcolor: "Chọn màu cho phần văn bản thứ hai",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Thông báo mở khóa<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Thông báo mở khóa bị tắt</span>`,
         customtexttitle: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Tiêu đề thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Tiêu đề thành tích bị tắt</span>`,
         customtextdesc: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Mô tả thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Mô tả thành tích bị tắt</span>`,
+        customtextnotifycardprogresslbl: `Đặt thông báo tùy chỉnh sẽ được hiển thị làm nhãn cho tiến trình thành tích tổng thể trong thẻ thông báo<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Cài đặt > Thông báo > Thẻ thông báo bị tắt</span>`,
         notifylinemode: "Thiết lập số dòng văn bản tối đa hiển thị trong thông báo",
         notifyoverflow: "Thiết lập cách xử lý văn bản tràn trong thông báo",
         scrollrepeat: `Thiết lập số lần văn bản tràn sẽ cuộn trong khi thông báo đang hiển thị trên màn hình<br><br><span class="ttdesc">Tốc độ cuộn phụ thuộc vào Thời gian hiển thị, nhưng giá trị lặp lại cao có thể không phù hợp với tất cả các cấu hình cài đặt sẵn</span>`,
         setplat: "Hiển thị thông báo khi hoàn thành từng bộ thành tích trong các trò chơi tương thích",
-        platsubtype: `Chọn loại phụ của thông báo <span class="hl">100%</span> để tùy chỉnh<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Trò chơi</span>: Thông báo hiển thị khi tất cả thành tích trong trò chơi đã được mở khóa</li><li><span class="hl">Bộ thành tích</span>: Thông báo hiển thị khi tất cả thành tích trong một bộ thành tích đã được mở khóa</li></ul></span>`
+        platsubtype: `Chọn loại phụ của thông báo <span class="hl">100%</span> để tùy chỉnh<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Trò chơi</span>: Thông báo hiển thị khi tất cả thành tích trong trò chơi đã được mở khóa</li><li><span class="hl">Bộ thành tích</span>: Thông báo hiển thị khi tất cả thành tích trong một bộ thành tích đã được mở khóa</li></ul></span>`,
+        plugins: `Bật hỗ trợ tải tiện ích bổ sung trong ứng dụng<br><br><span class="ttdesc">Tiện ích bổ sung mở rộng chức năng cho các nền tảng/trò chơi khác, cho phép theo dõi thành tích và hiển thị thông báo trong ứng dụng</span>`,
+        loadplugin: "Tải tiện ích bổ sung từ ổ đĩa và giải nén vào thư mục tiện ích bổ sung của ứng dụng",
+        ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp",
+        notifycard: `Mở rộng thông báo hiện tại thành dạng xem "thẻ" bằng phím tắt bàn phím<br><br><span class="ttdesc">Thông báo hiện tại sẽ được tạm dừng hiển thị trên màn hình cho đến khi phím tắt bàn phím được chỉ định được nhấn lại</span><br><br><span class="ttdesc">Tùy chọn này chỉ khả dụng khi <span class="hl">Số lượng thông báo tối đa</span> được đặt thành 1</span>`,
+        notifycardshortcut: `Chỉ định phím tắt bàn phím được sử dụng để mở rộng thông báo hiện tại thành dạng xem "thẻ" hoặc đóng thẻ thông báo đang hoạt động`,
+        notifycardclick: `Cho phép nhấp vào thông báo để mở rộng thành chế độ xem "thẻ" hoặc nhấp vào nút phím tắt để đóng thẻ thông báo đang hoạt động<br><br><span class="ttdesc">Cho phép thông báo nhận thao tác nhấp chuột khi hiển thị phía trên một trò chơi đang chạy có thể khiến các thao tác nhấp chuột trong cửa sổ trò chơi không được ghi nhận</span>`,
+        notifycardprogresslblfontcolor: "Đặt màu cho nhãn văn bản của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardprogressnumfontcolor: "Đặt màu cho tỷ lệ phần trăm của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardshortcutbtncolor: "Đặt màu nền của nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnkeycolor: "Đặt màu nền của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnfontcolor: "Đặt màu chữ của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardcustomkeys: "Thay thế các phím bàn phím hiển thị trên thẻ thông báo bằng hình ảnh tùy chỉnh",
+        notifycardcombolen: "Đặt số lượng hình ảnh sẽ hiển thị thay cho các phím bàn phím mặc định trên thẻ thông báo",
+        notifycardkeyimg1: "Tải tệp hình ảnh để hiển thị làm phím đầu tiên trên thẻ thông báo",
+        notifycardkeyimg2: "Tải tệp hình ảnh để hiển thị làm phím thứ hai trên thẻ thông báo",
+        notifycardkeyimg3: "Tải tệp hình ảnh để hiển thị làm phím thứ ba trên thẻ thông báo"
     },
     update: {
         updateavailable: "Có bản cập nhật mới",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `URL của <span class="hl">trang trò chơi</span> trên trang RetroAchievements — đó là số nằm sau <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Đặt làm mặc định cho RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Kiểm tra kết nối",
+        success: {
+            title: "Đã kết nối",
+            sub: "Đã kết nối thành công với RetroAchievements."
+        },
+        failure: {
+            title: "Chưa kết nối",
+            sub: "Không thể kết nối với API RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Lỗi thông tin đăng nhập",
+                    sub: "Phải cung cấp cả tên người dùng RetroAchievements và Khóa API."
+                },
+                decrypt: {
+                    title: "Lỗi giải mã",
+                    sub: "Không thể giải mã Khóa API RetroAchievements được lưu trên ổ đĩa. Vui lòng nhập lại Khóa API RetroAchievements của bạn."
+                },
+                auth: {
+                    title: "Lỗi xác thực",
+                    sub: "Không thể truy cập RetroAchievements bằng thông tin đăng nhập đã cung cấp. Vui lòng kiểm tra tên người dùng/Khóa API RetroAchievements của bạn."
+                },
+                user: {
+                    title: "Không tìm thấy người dùng",
+                    sub: `Không tìm thấy người dùng RetroAchievements nào khớp với "$rauser". Vui lòng kiểm tra tên người dùng RetroAchievements của bạn.`
+                },
+                network: {
+                    title: "Lỗi mạng",
+                    sub: "Không thể truy cập RetroAchievements. Vui lòng kiểm tra kết nối Internet và thử lại."
+                },
+                server: {
+                    title: "Lỗi máy chủ",
+                    sub: "Không thể kết nối với RetroAchievements do lỗi máy chủ. Vui lòng thử lại sau."
+                }
+            }
         }
     }
 }

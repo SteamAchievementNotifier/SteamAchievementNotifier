@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ É necessária a versão <span class="hl">v2.7-308-g40e9377fa</span> do Flycast (23 de nov. de 2026) ou superior
+                    <br>
+                    <br>
+                    A opção <span class="hl">Flycast > Settings > Advanced > Log to File</span> deve estar ativada, com o RetroAchievements ativado e com sessão iniciada
+                    <br>
+                    <br>
+                    Com as configurações de instalação padrão, o ficheiro <span class="hl">"flycast.log"</span> está localizado em:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Diretório de instalação do Flycast</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Beta não suportada",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Percentagem desbloqueada/total"
         },
         customtextvarsset: "Nome do conjunto de conquistas",
-        customtextvarsplat: `Mensagem "$gamecomplete"`
+        customtextvarsplat: `Mensagem "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progresso total das conquistas"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Modo de transbordamento",
                 ellipsis: "Reticências",
                 scroll: "Rolagem",
-                setplat: "Notificações de conclusão a 100%"
+                setplat: "Notificações de conclusão a 100%",
+                notifycard: "Cartões de notificação",
+                notifycardshortcut: "Atalho do cartão",
+                notifycardclick: "Aceitar cliques do rato"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Mídia",
             content: {
-                steamss: "Tirar Captura de Tela do Steam",
-                screenshots: "Mídia Adicional",
+                steamss: "Captura de ecrã do Steam",
+                screenshots: "Tipo de mídia",
                 off: "Desligado",
                 ssonly: "Apenas Captura de Ecrã",
                 overlay: "Captura de Tela com Overlay de Notificação",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "Desativar Atalhos de Teclado"
             }
         },
+        plugins: {
+            title: "Plugins",
+            content: {
+                plugins: "Usar plugins",
+                loadplugin: "Carregar plugin"
+            }
+        },
         advanced: {
             title: "Avançado",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Caminho do arquivo de log",
                 rapercenttype: "Tipo de porcentagem",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Mensagem de desbloqueio",
                 customtexttitle: "Título da conquista",
                 customtextdesc: "Descrição da conquista",
+                customtextnotifycardprogresslbl: "Rótulo de progresso do cartão",
                 scrollrepeat: "Repetição da rolagem"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Escala da Sombra da Fonte",
                 fontshadowx: "Deslocamento Horizontal",
                 fontshadowy: "Deslocamento Vertical",
-                decorationshadow: "Sombra da decoração"
+                decorationshadow: "Sombra da decoração",
+                notifycardprogresslblfontcolor: "Rótulo de progresso do cartão",
+                notifycardprogressnumfontcolor: "Percentagem de progresso do cartão",
+                notifycardshortcutbtncolor: "Cor do botão do cartão",
+                notifycardshortcutbtnkeycolor: "Cor das teclas do cartão",
+                notifycardshortcutbtnfontcolor: "Cor do texto do cartão"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "Raridade",
                 showhiddenicon: "Mostrar Ícone Oculto",
                 hiddenicon: "Ícone Oculto",
-                replacelogo: "Substituir Logo"
+                replacelogo: "Substituir Logo",
+                notifycardcustomkeys: "Teclas personalizadas do cartão",
+                notifycardcombolen: "Comprimento da combinação",
+                notifycardkeyimg1: "Imagem da combinação 1",
+                notifycardkeyimg2: "Imagem da combinação 2",
+                notifycardkeyimg3: "Imagem da combinação 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `Exibir notificações do RetroAchievements para jogos emulados via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Ferramentas > Ativar registro de arquivo</span> deve estar ativado</span>`,
         duckstation: `Exibir notificações de RetroAchievements para jogos emulados via Duckstation<br><br><span class="ttdesc">❗ O arquivo <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> deve ser baixado e movido para o <span class="hl">diretório de instalação do Duckstation</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Configurações > Conquistas > RAIntegration (Somente para desenvolvedores)</span> deve estar ativado</span>`,
         ppsspp: `Exibir notificações do RetroAchievements para jogos emulados através do PPSSPP<br><br><span class="ttdesc"><span class="hl">Configurações > Ferramentas > Ferramentas de Desenvolvedor > Geral > Registrar em Arquivo</span> deve estar ativado e configurado com as seguintes definições:<br><br><ul><li><span class="hllb">Conquistas</span>: <span class="hlgreen">Informações</span></span>`,
+        flycast: `Apresentar notificações do RetroAchievements para jogos emulados através do Flycast<br><br><span class="ttdesc">❗ É necessária a versão <span class="hl">v2.7-308-g40e9377fa</span> do Flycast (23 de nov. de 2026) ou superior</span><br><br><span class="ttdesc">A opção <span class="hl">Flycast > Settings > Advanced > Log to File</span> deve estar ativada, com o RetroAchievements ativado e com sessão iniciada</span>`,
         retroarchpath: `Defina o caminho para o arquivo de log <span class="hl">"retroarch.log"</span> do RetroArch<br><br><span class="ttdesc">Com as configurações padrão de instalação, <span class="hl">"retroarch.log"</span> é armazenado em <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Defina o caminho para o arquivo de log <span class="hl">"dolphin.log"</span> do Dolphin<br><br><span class="ttdesc">Com as configurações padrão de instalação, <span class="hl">"dolphin.log"</span> é armazenado em um dos seguintes locais:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Defina o caminho para o arquivo de log <span class="hl">"emulog.txt"</span> do PCSX2<br><br><span class="ttdesc">Com as configurações padrão de instalação, <span class="hl">"emulog.txt"</span> é armazenado em <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Defina o caminho para o arquivo de log <span class="hl">"RALog.txt"</span> do Duckstation<br><br><span class="ttdesc">Com as configurações padrão de instalação, <span class="hl">"RALog.txt"</span> é armazenado em <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Definir o caminho para o arquivo de log <span class="hl">"log.txt"</span> do PPSSPP<br><br><span class="ttdesc">Com as configurações padrão de instalação, o arquivo <span class="hl">"log.txt"</span> é armazenado em <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Definir o caminho para o ficheiro de registo <span class="hl">"flycast.log"</span> do Flycast<br><br><span class="ttdesc">Com as configurações de instalação padrão, o ficheiro <span class="hl">"flycast.log"</span> está localizado no <span class="hllb">diretório de instalação do Flycast</span></span>`,
         usecustomfontcolors: "Definir individualmente a cor dos elementos de texto na notificação",
         unlockmsgfontcolor: "Definir a cor do primeiro elemento de texto",
         titlefontcolor: "Definir a cor do segundo elemento de texto",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `Definir uma mensagem personalizada a apresentar no elemento Mensagem de desbloqueio<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalização > Predefinição > Elementos de notificação > Mensagem de desbloqueio estiver desativado</span>`,
         customtexttitle: `Definir uma mensagem personalizada a apresentar no elemento Título da conquista<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalização > Predefinição > Elementos de notificação > Título da conquista estiver desativado</span>`,
         customtextdesc: `Definir uma mensagem personalizada a apresentar no elemento Descrição da conquista<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalização > Predefinição > Elementos de notificação > Descrição da conquista estiver desativado</span>`,
+        customtextnotifycardprogresslbl: `Define uma mensagem personalizada para ser apresentada como rótulo do progresso total das conquistas no cartão de notificação<br><br><span class="ttdesc">Esta opção ficará oculta quando Definições > Notificações > Cartões de notificação estiver desativado</span>`,
         notifylinemode: "Define o número máximo de linhas de texto a serem exibidas nas notificações",
         notifyoverflow: "Define o comportamento do texto que excede o espaço disponível nas notificações",
         scrollrepeat: `Define quantas vezes o texto excedente será rolado enquanto a notificação estiver visível na tela<br><br><span class="ttdesc">A velocidade de rolagem depende do tempo de exibição, mas valores de repetição mais altos podem não ser adequados para todas as predefinições</span>`,
         setplat: "Exibir notificações pela conclusão de cada conjunto de conquistas em jogos compatíveis",
-        platsubtype: `Selecione o subtipo de notificação de <span class="hl">100%</span> a personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jogo</span>: A notificação apresentada quando todas as conquistas do jogo são desbloqueadas</li><li><span class="hl">Conjunto</span>: A notificação apresentada quando todas as conquistas de um único conjunto são desbloqueadas</li></ul></span>`
+        platsubtype: `Selecione o subtipo de notificação de <span class="hl">100%</span> a personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jogo</span>: A notificação apresentada quando todas as conquistas do jogo são desbloqueadas</li><li><span class="hl">Conjunto</span>: A notificação apresentada quando todas as conquistas de um único conjunto são desbloqueadas</li></ul></span>`,
+        plugins: `Ativar o suporte para carregar plugins na aplicação<br><br><span class="ttdesc">Os plugins expandem as funcionalidades da aplicação, permitindo acompanhar conquistas e apresentar notificações para outras plataformas e jogos dentro da aplicação</span>`,
+        loadplugin: "Carregar um plugin do disco e extraí-lo para o diretório de plugins da aplicação",
+        ratestconnection: "Testar a ligação à API do RetroAchievements com as credenciais fornecidas",
+        notifycard: `Expande a notificação atual para uma vista em "cartão" utilizando um atalho de teclado<br><br><span class="ttdesc">A notificação atual ficará em pausa no ecrã até que o atalho de teclado especificado seja premido novamente</span><br><br><span class="ttdesc">Esta opção só estará disponível quando <span class="hl">Número máximo de notificações</span> estiver definido como 1</span>`,
+        notifycardshortcut: `Especifica o atalho de teclado utilizado para expandir a notificação atual para uma vista em "cartão" ou fechar um cartão de notificação ativo`,
+        notifycardclick: `Permitir clicar na notificação para a expandir para uma vista de "cartão" ou fechar um cartão de notificação ativo clicando no botão de atalho<br><br><span class="ttdesc">Permitir que as notificações aceitem cliques do rato enquanto estão posicionadas sobre um jogo ativo pode impedir que os cliques sejam registados na janela do jogo</span>`,
+        notifycardprogresslblfontcolor: "Define a cor do rótulo de texto do progresso total das conquistas no cartão de notificação",
+        notifycardprogressnumfontcolor: "Define a cor da percentagem do progresso total das conquistas no cartão de notificação",
+        notifycardshortcutbtncolor: "Define a cor de fundo do botão de atalho no cartão de notificação",
+        notifycardshortcutbtnkeycolor: "Define a cor de fundo das teclas apresentadas dentro do botão de atalho no cartão de notificação",
+        notifycardshortcutbtnfontcolor: "Define a cor do texto das teclas apresentadas dentro do botão de atalho no cartão de notificação",
+        notifycardcustomkeys: "Substituir as teclas apresentadas no cartão de notificação por imagens personalizadas",
+        notifycardcombolen: "Definir o número de imagens a apresentar em vez das teclas predefinidas no cartão de notificação",
+        notifycardkeyimg1: "Carregar um ficheiro de imagem para apresentar como a primeira tecla no cartão de notificação",
+        notifycardkeyimg2: "Carregar um ficheiro de imagem para apresentar como a segunda tecla no cartão de notificação",
+        notifycardkeyimg3: "Carregar um ficheiro de imagem para apresentar como a terceira tecla no cartão de notificação"
     },
     update: {
         updateavailable: "Atualização disponível",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `O <span class="hl">URL</span> da <span class="hl">página do jogo</span> no site do RetroAchievements — é o número após <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Definir como predefinição para RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Testar ligação",
+        success: {
+            title: "Ligado",
+            sub: "Ligação ao RetroAchievements estabelecida com sucesso."
+        },
+        failure: {
+            title: "Não ligado",
+            sub: "Não foi possível estabelecer ligação à API do RetroAchievements.",
+            reason: {
+                credentials: {
+                    title: "Erro nas credenciais",
+                    sub: "É necessário fornecer um nome de utilizador do RetroAchievements e uma chave API."
+                },
+                decrypt: {
+                    title: "Falha na desencriptação",
+                    sub: "Não foi possível desencriptar a chave API do RetroAchievements armazenada no disco. Introduza novamente a sua chave API do RetroAchievements."
+                },
+                auth: {
+                    title: "Erro de autenticação",
+                    sub: "Não foi possível aceder ao RetroAchievements com as credenciais fornecidas. Verifique o seu nome de utilizador e a chave API do RetroAchievements."
+                },
+                user: {
+                    title: "Utilizador não encontrado",
+                    sub: `Não foi encontrado nenhum utilizador do RetroAchievements correspondente a "$rauser". Verifique o seu nome de utilizador do RetroAchievements.`
+                },
+                network: {
+                    title: "Erro de rede",
+                    sub: "Não foi possível aceder ao RetroAchievements. Verifique a sua ligação à Internet e tente novamente."
+                },
+                server: {
+                    title: "Erro do servidor",
+                    sub: "Não foi possível estabelecer ligação ao RetroAchievements devido a um erro do servidor. Tente novamente mais tarde."
+                }
+            }
         }
     }
 }

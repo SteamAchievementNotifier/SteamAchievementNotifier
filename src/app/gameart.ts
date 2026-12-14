@@ -44,9 +44,10 @@ export const gameart = {
     },
     isparseabledir: (libcache: string,dir: string) => fs.statSync(path.join(libcache,dir)).isDirectory() && !isNaN(parseInt(dir)),
     hasnumdirs: (libcache: string) => fs.readdirSync(libcache).some(dir => gameart.isparseabledir(libcache,dir)),
-    get: async (obj: GameArt,files: string[]): Promise<string> => {
+    get: async (obj: GameArt): Promise<string> => {
+        const files: string[] = []
         const { appid, hqicon, steam3id, steampath, type } = obj
-        const fallback = type !== "library_hero" ? "../img/gameicon.png" : `../img/gameart/gameart${Math.floor(Math.random() * 3)}.jpg`
+        const fallback = type !== "library_hero" ? "../img/gameicon.png" : `../img/sanimgbg.png`
 
         if (!appid) {
             const randomuserdir = gameart.getrandomuserdir(steampath) as number | null
@@ -58,7 +59,7 @@ export const gameart = {
                 return Promise.reject(fallback)
             }
 
-            return Promise.resolve(await gameart.get({ ...obj, appid: randomuserdir },files))
+            return Promise.resolve(await gameart.get({ ...obj, appid: randomuserdir }))
         }
 
         const exts = ["jpg","png"].map(ext => `.${ext}`) as (".jpg" | ".png")[]
@@ -97,23 +98,28 @@ export const gameart = {
         const imgpath = (type === "library_hero" && gameart.libheroimg(appid,steam3id,steampath,exts) || type === "icon" && hqicon || libcachefilepath || defaultpath).replace(/\\/g,"/")
     
         if (!fs.existsSync(imgpath)) {
-            if (type === "icon") return gameart.get({ ...obj, type: "logo" },files)
+            if (type === "icon") return gameart.get({ ...obj, type: "logo" })
             return Promise.reject(fallback)
         }
         
         return Promise.resolve(imgpath)
     },
-    getall: async (obj: object,files: string[],temp: string,__root:string) => {
-        const icon = await gameart.get({ ...obj, type: "icon" } as GameArt,files).then(res => res).catch(fallback => fallback)
+    getall: async (obj: object,temp: string,__root: string) => {
+        const icon = await gameart.get({ ...obj, type: "icon" } as GameArt).then(res => res).catch(fallback => fallback)
         const gamearticon = await gameart.convertICO(icon,temp)
-        const gameartlibhero = await gameart.get({ ...obj, type: "library_hero" } as GameArt,files).then(res => res).catch(fallback => fallback)
-        const gameartlogo = await gameart.get({ ...obj, type: "logo" } as GameArt,files).then(res => res).catch(fallback => fallback)
+        const gameartlibhero = await gameart.get({ ...obj, type: "library_hero" } as GameArt).then(res => res).catch(fallback => fallback)
+        const gameartlogo = await gameart.get({ ...obj, type: "logo" } as GameArt).then(res => res).catch(fallback => fallback)
 
         return {
             icon: (gamearticon || icon).replace(/\\/g,"/"),
             libhero: gameartlibhero,
             logo: gameartlogo
         }
+    },
+    getlibherodirs: (dir: string) => {
+        const files: string[] = []
+        gameart.getfiles(dir,files)
+        return files.some(file => /(?:^|_)library_hero\.(?:jpg|png)$/i.test(path.basename(file)))
     },
     getrandomdirentries: (dir: string) => fs.readdirSync(dir).sort(() => Math.random() - 0.5).slice(0,100), // Limits to reading 100 randomly selected dir/file entries of `libcache` per call
     getrandomuserdir: (steampath: string,type?: "library_hero" | "icon" | "logo") => {
@@ -125,13 +131,7 @@ export const gameart = {
             const entries = gameart.getrandomdirentries(libcache)
     
             for (const dir of entries) {
-                if (gameart.isparseabledir(libcache,dir)) {
-                    const entrydir = fs.readdirSync(path.join(libcache,dir))
-    
-                    if (entrydir.length > 2) { // Prevents selecting dirs that are likely to not contain the required game art
-                        dirs.push(parseInt(dir))
-                    }
-                }
+                gameart.isparseabledir(libcache,dir) && gameart.getlibherodirs(path.join(libcache,dir)) && dirs.push(parseInt(dir))
             }
     
             return dirs.length ? dirs[Math.floor(Math.random() * dirs.length)] : null

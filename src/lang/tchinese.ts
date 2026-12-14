@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ 需要 Flycast <span class="hl">v2.7-308-g40e9377fa</span>（2026 年 11 月 23 日）或更新版本
+                    <br>
+                    <br>
+                    必須啟用 <span class="hl">Flycast > Settings > Advanced > Log to File</span>，並啟用 RetroAchievements 且登入帳號
+                    <br>
+                    <br>
+                    使用預設安裝設定時，<span class="hl">"flycast.log"</span> 會儲存於：
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast 的安裝目錄</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "不支援的Beta版",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "已解鎖/總百分比"
         },
         customtextvarsset: "成就集合名稱",
-        customtextvarsplat: `"$gamecomplete" 訊息`
+        customtextvarsplat: `"$gamecomplete" 訊息`,
+        customtextnotifycardprogresslbl: "總成就進度"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "溢出模式",
                 ellipsis: "省略號",
                 scroll: "捲動",
-                setplat: "100% 完成通知"
+                setplat: "100% 完成通知",
+                notifycard: "通知卡片",
+                notifycardshortcut: "卡片快捷鍵",
+                notifycardclick: "接受滑鼠點擊"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "媒體",
             content: {
-                steamss: "進行 Steam 截圖",
-                screenshots: "其他媒體",
+                steamss: "Steam 螢幕截圖",
+                screenshots: "媒體類型",
                 off: "關閉",
                 ssonly: "僅截圖",
                 overlay: "帶通知疊加的截圖",
@@ -328,6 +348,13 @@ export const translations = {
                 noshortcuts: "停用鍵盤快捷鍵"
             }
         },
+        plugins: {
+            title: "外掛程式",
+            content: {
+                plugins: "使用外掛程式",
+                loadplugin: "載入外掛程式"
+            }
+        },
         advanced: {
             title: "進階",
             content: {
@@ -370,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "日志文件路徑",
                 rapercenttype: "百分比類型",
                 hard: "Hardcore",
@@ -412,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "解鎖訊息",
                 customtexttitle: "成就標題",
                 customtextdesc: "成就描述",
+                customtextnotifycardprogresslbl: "卡片進度標籤",
                 scrollrepeat: "捲動重複次數"
             }
         },
@@ -498,7 +527,12 @@ export const translations = {
                 fontshadowscale: "字型陰影縮放",
                 fontshadowx: "水平偏移",
                 fontshadowy: "垂直偏移",
-                decorationshadow: "裝飾陰影"
+                decorationshadow: "裝飾陰影",
+                notifycardprogresslblfontcolor: "卡片進度標籤",
+                notifycardprogressnumfontcolor: "卡片進度百分比",
+                notifycardshortcutbtncolor: "卡片按鈕顏色",
+                notifycardshortcutbtnkeycolor: "卡片按鍵顏色",
+                notifycardshortcutbtnfontcolor: "卡片字體顏色"
             }
         },
         icons: {
@@ -531,7 +565,15 @@ export const translations = {
                 rarity: "稀有度",
                 showhiddenicon: "顯示隱藏圖示",
                 hiddenicon: "隱藏圖示",
-                replacelogo: "替換標誌"
+                replacelogo: "替換標誌",
+                notifycardcustomkeys: "自訂卡片按鍵",
+                notifycardcombolen: "組合鍵數量",
+                notifycardkeyimg1: "組合鍵圖片 1",
+                notifycardkeyimg2: "組合鍵圖片 2",
+                notifycardkeyimg3: "組合鍵圖片 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -845,11 +887,13 @@ export const translations = {
         pcsx2: `顯示 RetroAchievements 通知，適用於透過 PCSX2 模擬的遊戲<br><br><span class="ttdesc"><span class="hl">PCSX2 > 工具 > 啟用文件日誌</span> 必須啟用</span>`,
         duckstation: `顯示透過 Duckstation 模擬的遊戲的 RetroAchievements 通知<br><br><span class="ttdesc">❗ 檔案 <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> 必須下載並移動到 <span class="hl">Duckstation 的安裝目錄</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > 設定 > 成就 > RAIntegration（僅限開發者）</span> 必須啟用</span>`,
         ppsspp: `為透過 PPSSPP 模擬的遊戲顯示 RetroAchievements 通知<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> 必須啟用並依照以下設定進行配置：<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `為透過 Flycast 模擬的遊戲顯示 RetroAchievements 通知<br><br><span class="ttdesc">❗ 需要 Flycast <span class="hl">v2.7-308-g40e9377fa</span>（2026 年 11 月 23 日）或更新版本</span><br><br><span class="ttdesc">必須啟用 <span class="hl">Flycast > Settings > Advanced > Log to File</span>，並啟用 RetroAchievements 且登入帳號</span>`,
         retroarchpath: `設置 RetroArch 的 <span class="hl">"retroarch.log"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"retroarch.log"</span> 儲存在 <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `設置 Dolphin 的 <span class="hl">"dolphin.log"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"dolphin.log"</span> 儲存在以下位置之一：<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `設定 PCSX2 的 <span class="hl">"emulog.txt"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"emulog.txt"</span> 檔案儲存於 <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `設置 Duckstation 的 <span class="hl">"RALog.txt"</span> 日誌檔案路徑<br><br><span class="ttdesc">使用預設安裝設定，<span class="hl">"RALog.txt"</span> 檔案保存在 <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `設定 PPSSPP 的日誌檔案 <span class="hl">"log.txt"</span> 路徑<br><br><span class="ttdesc">使用預設安裝設定時，<span class="hl">"log.txt"</span> 會儲存在 <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `設定 Flycast 的 <span class="hl">"flycast.log"</span> 記錄檔路徑<br><br><span class="ttdesc">使用預設安裝設定時，<span class="hl">"flycast.log"</span> 會儲存於 <span class="hllb">Flycast 的安裝目錄</span></span>`,
         usecustomfontcolors: "單獨設定通知內文字元素的顏色",
         unlockmsgfontcolor: "設定第一個文字元素的顏色",
         titlefontcolor: "設定第二個文字元素的顏色",
@@ -898,11 +942,28 @@ export const translations = {
         customtextunlockmsg: `設定要在解鎖訊息元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 解鎖訊息停用時，此選項將會隱藏</span>`,
         customtexttitle: `設定要在成就標題元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 成就標題停用時，此選項將會隱藏</span>`,
         customtextdesc: `設定要在成就描述元素中顯示的自訂訊息<br><br><span class="ttdesc">當自訂 > 預設 > 通知元素 > 成就描述停用時，此選項將會隱藏</span>`,
+        customtextnotifycardprogresslbl: `設定自訂訊息，作為通知卡片中總成就進度的標籤顯示<br><br><span class="ttdesc">當「設定」>「通知」>「通知卡片」停用時，此選項將會隱藏</span>`,
         notifylinemode: "設定通知中顯示的最大文字行數",
         notifyoverflow: "設定通知中文字溢出時的處理方式",
         scrollrepeat: `設定通知顯示期間溢出文字的捲動次數<br><br><span class="ttdesc">捲動速度取決於顯示時間，但較高的重複次數可能不適用於所有預設設定</span>`,
         setplat: "在相容的遊戲中，於每個成就組合完成時顯示通知",
-        platsubtype: `選擇要自訂的 <span class="hl">100%</span> 通知子類型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">遊戲</span>：當遊戲中的所有成就都解鎖時顯示的通知</li><li><span class="hl">組合</span>：當單一成就組合中的所有成就都解鎖時顯示的通知</li></ul></span>`
+        platsubtype: `選擇要自訂的 <span class="hl">100%</span> 通知子類型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">遊戲</span>：當遊戲中的所有成就都解鎖時顯示的通知</li><li><span class="hl">組合</span>：當單一成就組合中的所有成就都解鎖時顯示的通知</li></ul></span>`,
+        plugins: `啟用應用程式內載入外掛程式的支援<br><br><span class="ttdesc">外掛程式可擴充其他平台／遊戲的功能，以便在應用程式內追蹤成就並顯示通知</span>`,
+        loadplugin: "從磁碟載入外掛程式，並將其解壓縮至應用程式的外掛程式目錄",
+        ratestconnection: "使用提供的憑證測試與 RetroAchievements API 的連線",
+        notifycard: `使用鍵盤快捷鍵將目前的通知展開為「卡片」檢視模式<br><br><span class="ttdesc">目前的通知將暫停顯示在畫面上，直到再次按下指定的鍵盤快捷鍵</span><br><br><span class="ttdesc">只有當 <span class="hl">最大通知數量</span> 設定為 1 時，才能使用此選項</span>`,
+        notifycardshortcut: `指定用於將目前的通知展開為「卡片」檢視模式，或關閉目前啟用的通知卡片的鍵盤快捷鍵`,
+        notifycardclick: `允許點擊通知以展開為「卡片」檢視，或點擊快捷按鈕以關閉目前啟用的通知卡片<br><br><span class="ttdesc">當通知顯示在執行中的遊戲上方時，允許通知接受滑鼠點擊可能會導致遊戲視窗無法正常接收點擊</span>`,
+        notifycardprogresslblfontcolor: "設定通知卡片中總成就進度文字標籤的顏色",
+        notifycardprogressnumfontcolor: "設定通知卡片中總成就進度百分比的顏色",
+        notifycardshortcutbtncolor: "設定通知卡片中快捷鍵按鈕的背景顏色",
+        notifycardshortcutbtnkeycolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的背景顏色",
+        notifycardshortcutbtnfontcolor: "設定通知卡片中快捷鍵按鈕內所顯示鍵盤按鍵的字體顏色",
+        notifycardcustomkeys: "使用自訂圖片取代通知卡片中顯示的鍵盤按鍵",
+        notifycardcombolen: "設定通知卡片中用來取代預設鍵盤按鍵的圖片數量",
+        notifycardkeyimg1: "載入圖片檔案，作為通知卡片中的第一個按鍵",
+        notifycardkeyimg2: "載入圖片檔案，作為通知卡片中的第二個按鍵",
+        notifycardkeyimg3: "載入圖片檔案，作為通知卡片中的第三個按鍵"
     },
     update: {
         updateavailable: "有可用更新",
@@ -1021,6 +1082,43 @@ export const translations = {
                 `RetroAchievements 網站上的 <span class="hl">遊戲頁面</span> URL —— 即 <span class="hl">game/</span> 之後的數字：<code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "設為 RetroAchievements 預設項目"
+        }
+    },
+    raconnection: {
+        title: "測試連線",
+        success: {
+            title: "已連線",
+            sub: "已成功連線至 RetroAchievements。"
+        },
+        failure: {
+            title: "未連線",
+            sub: "無法連線至 RetroAchievements API。",
+            reason: {
+                credentials: {
+                    title: "憑證錯誤",
+                    sub: "必須同時提供 RetroAchievements 使用者名稱和 API 金鑰。"
+                },
+                decrypt: {
+                    title: "解密失敗",
+                    sub: "無法解密儲存在磁碟上的 RetroAchievements API 金鑰。請重新輸入您的 RetroAchievements API 金鑰。"
+                },
+                auth: {
+                    title: "授權錯誤",
+                    sub: "無法使用提供的憑證連線至 RetroAchievements。請檢查您的 RetroAchievements 使用者名稱／API 金鑰。"
+                },
+                user: {
+                    title: "找不到使用者",
+                    sub: `找不到符合 "$rauser" 的 RetroAchievements 使用者。請檢查您的 RetroAchievements 使用者名稱。`
+                },
+                network: {
+                    title: "網路錯誤",
+                    sub: "無法連線至 RetroAchievements。請檢查您的網際網路連線，然後再試一次。"
+                },
+                server: {
+                    title: "伺服器錯誤",
+                    sub: "由於伺服器錯誤，無法連線至 RetroAchievements。請稍後再試。"
+                }
+            }
         }
     }
 }

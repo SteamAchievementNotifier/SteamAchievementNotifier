@@ -151,6 +151,22 @@ export const translations = {
                         <li><span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></li>
                     </ul>
                 </div>
+            </details>`,
+            `<details>
+                <summary id="flycast">Flycast</summary>
+                <div>
+                    ❗ Requires Flycast <span class="hl">v2.7-308-g40e9377fa</span> (Nov 23, 2026) or newer
+                    <br>
+                    <br>
+                    <span class="hl">Flycast > Settings > Advanced > Log to File</span> must be enabled, with RetroAchievements enabled and signed in
+                    <br>
+                    <br>
+                    Using default installation settings, <span class="hl">"flycast.log"</span> is stored in:
+                    <br>
+                    <ul>
+                        <li><span class="hllb">Flycast's installation directory</span></li>
+                    </ul>
+                </div>
             </details>`
         ],
         betaunsupported: "Unsupported Beta",
@@ -172,7 +188,8 @@ export const translations = {
             totalpercent: "Unlocked/total percentage"
         },
         customtextvarsset: "Achievement set name",
-        customtextvarsplat: `"$gamecomplete" message`
+        customtextvarsplat: `"$gamecomplete" message`,
+        customtextnotifycardprogresslbl: "Total achievement progress"
     },
     app: {
         content: {
@@ -232,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Overflow Mode",
                 ellipsis: "Ellipsis",
                 scroll: "Scroll",
-                setplat: "100% Set Notifications"
+                setplat: "100% Set Notifications",
+                notifycard: "Notification Cards",
+                notifycardshortcut: "Card Shortcut",
+                notifycardclick: "Accept Mouse Clicks"
             }
         },
         games: {
@@ -249,8 +269,8 @@ export const translations = {
         media: {
             title: "Media",
             content: {
-                steamss: "Take Steam Screenshot",
-                screenshots: "Additional Media",
+                steamss: "Steam Screenshot",
+                screenshots: "Media Type",
                 off: "Off",
                 ssonly: "Screenshot Only",
                 overlay: "Screenshot with Notification Overlay",
@@ -377,6 +397,7 @@ export const translations = {
                 pcsx2: "PCSX2",
                 duckstation: "Duckstation",
                 ppsspp: "PPSSPP",
+                flycast: "Flycast",
                 installdir: "Log File Path",
                 rapercenttype: "Percentage Type",
                 hard: "Hardcore",
@@ -419,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Unlock Message",
                 customtexttitle: "Achievement Title",
                 customtextdesc: "Achievement Description",
+                customtextnotifycardprogresslbl: "Card Progress Label",
                 scrollrepeat: "Scroll Repeat"
             }
         },
@@ -505,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Font Shadow Scale",
                 fontshadowx: "Horizontal Offset",
                 fontshadowy: "Vertical Offset",
-                decorationshadow: "Decoration Shadow"
+                decorationshadow: "Decoration Shadow",
+                notifycardprogresslblfontcolor: "Card Progress Label",
+                notifycardprogressnumfontcolor: "Card Progress Percentage",
+                notifycardshortcutbtncolor: "Card Button Color",
+                notifycardshortcutbtnkeycolor: "Card Key Color",
+                notifycardshortcutbtnfontcolor: "Card Font Color"
             }
         },
         icons: {
@@ -538,7 +565,15 @@ export const translations = {
                 rarity: "Rarity",
                 showhiddenicon: "Show Hidden Icon",
                 hiddenicon: "Hidden Icon",
-                replacelogo: "Replace Logo"
+                replacelogo: "Replace Logo",
+                notifycardcustomkeys: "Custom Card Keys",
+                notifycardcombolen: "Combo Length",
+                notifycardkeyimg1: "Combo Image 1",
+                notifycardkeyimg2: "Combo Image 2",
+                notifycardkeyimg3: "Combo Image 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -659,7 +694,7 @@ export const translations = {
         shortcuts: "Trigger a Test Notification via a keyboard shortcut. Shortcuts can be customised for each notification type",
         noiconcache: `Disable caching achievement icons while launching games<br><br><span class="ttdesc">This can greatly improve in-app performance when launching games, and may also resolve tracking issues with games that have a large number of achievements. However, in rare instances, disabling icon caching may result in missing achievement icons in notifications</span>`,
         steamss: "Take a Steam screenshot when an achievement is unlocked",
-        screenshots: "Select the type of Additional Media to create when a notification is displayed",
+        screenshots: "Select the type of media to create when a notification is displayed",
         monitors: "The monitor that will be captured when taking the screenshot",
         hdrmode: `Take screenshots using a method compatible with monitors using High Dynamic Range (HDR)`,
         ovpos: "The position of the notification overlay within the screenshot",
@@ -852,11 +887,13 @@ export const translations = {
         pcsx2: `Display RetroAchievements notifications for games emulated via PCSX2<br><br><span class="ttdesc"><span class="hl">PCSX2 > Tools > Enable File Logging</span> must be enabled</span>`,
         duckstation: `Display RetroAchievements notifications for games emulated via Duckstation<br><br><span class="ttdesc">❗ <span class="dialogcode" style="background-color: var(--mediumgrey);">RA_Integration-x64.dll</span> must be downloaded and moved to <span class="hl">Duckstation's installation directory</span></span><br><br><span class="ttdesc"><span class="hl">Duckstation > Settings > Achievements > RAIntegration (Developer Only)</span> must be enabled</span>`,
         ppsspp: `Display RetroAchievements notifications for games emulated via PPSSPP<br><br><span class="ttdesc"><span class="hl">Settings > Tools > Developer Tools > General > Log to File</span> must be enabled and configured with the following settings:<br><br><ul><li><span class="hllb">Achievements</span>: <span class="hlgreen">Info</span></span>`,
+        flycast: `Display RetroAchievements notifications for games emulated via Flycast<br><br><span class="ttdesc">❗ Requires Flycast <span class="hl">v2.7-308-g40e9377fa</span> (Nov 23, 2026) or newer</span><br><br><span class="ttdesc"><span class="hl">Flycast > Settings > Advanced > Log to File</span> must be enabled, with RetroAchievements enabled and signed in</span>`,
         retroarchpath: `Set the path to RetroArch's <span class="hl">"retroarch.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"retroarch.log"</span> is stored in <span class="hllb">%SYSTEMDRIVE%\\RetroArch-Win64\\Logs</span></span>`,
         dolphinpath: `Set the path to Dolphin's <span class="hl">"dolphin.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"dolphin.log"</span> is stored in one of the following locations:<br><br><ul><li><span class="hllb">%APPDATA%\\Dolphin Emulator\\Logs</span></li><li><span class="hllb">%USERPROFILE%\\Documents\\Dolphin Emulator\\Logs</span></li><li>🐧 <span class="hllb">$XDG_DATA_HOME/dolphin-emu/Logs</span></li></ul></span>`,
         pcsx2path: `Set the path to PCSX2's <span class="hl">"emulog.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"emulog.txt"</span> is stored in <span class="hllb">%USERPROFILE%\\Documents\\PCSX2\\Logs</span></span>`,
         duckstationpath: `Set the path to Duckstation's <span class="hl">"RALog.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"RALog.txt"</span> is stored in <span class="hllb">%USERPROFILE%\\Downloads\\duckstation-windows-x64-release\\RACache</span></span>`,
         ppsspppath: `Set the path to PPSSPP's <span class="hl">"log.txt"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"log.txt"</span> is stored in <span class="hllb">%PROGRAMFILES%\\PPSSPP\\PSP\\memstick\\PSP\\SYSTEM\\DUMP</span></span>`,
+        flycastpath: `Set the path to Flycast's <span class="hl">"flycast.log"</span> log file<br><br><span class="ttdesc">Using default installation settings, <span class="hl">"flycast.log"</span> is stored in <span class="hllb">Flycast's installation directory</span></span>`,
         usecustomfontcolors: "Individually set the color of text elements within the notification",
         unlockmsgfontcolor: "Set the color of the first text element",
         titlefontcolor: "Set the color of the second text element",
@@ -905,13 +942,28 @@ export const translations = {
         customtextunlockmsg: `Set a custom message to be displayed within the Unlock Message element<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Unlock Message is disabled</span>`,
         customtexttitle: `Set a custom message to be displayed within the Achievement Title element<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Achievement Title is disabled</span>`,
         customtextdesc: `Set a custom message to be displayed within the Achievement Description<br><br><span class="ttdesc">This option will be hidden when Customiser > Preset > Notification Elements > Achievement Description is disabled</span>`,
+        customtextnotifycardprogresslbl: `Set a custom message to be displayed as the label for total achievement progress within the notification card<br><br><span class="ttdesc">This option will be hidden when Settings > Notifications > Notification Cards is disabled</span>`,
         notifylinemode: "Set the maximum number of lines of text to display within notifications",
         notifyoverflow: "Set the behaviour of overflowing text within notifications",
         scrollrepeat: `Set how many times overflowing text will scroll while the notification is onscreen<br><br><span class="ttdesc">Scroll speed is dependent on Display Time, but higher repeat values may not be suitable for all presets</span>`,
         setplat: "Display notifications for completing each achievement set in compatible games",
         platsubtype: `Select the <span class="hl">100%</span> notification subtype to customise<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Game</span>: The notification displayed when all achievements in the game are unlocked</li><li><span class="hl">Set</span>: The notification displayed when all achievements in a single achievement set are unlocked</li></ul></span>`,
         plugins: `Enable support for loading in-app plugins<br><br><span class="ttdesc">Plugins extend functionality for other platforms/games to track achievements and display notifications within the app</span>`,
-        loadplugin: "Load a plugin from disk and extract into the app's plugin directory"
+        loadplugin: "Load a plugin from disk and extract into the app's plugin directory",
+        ratestconnection: "Test connection to the RetroAchievements API with the provided credentials",
+        notifycard: `Expand the current notification into a "card" view using a keyboard shortcut<br><br><span class="ttdesc">The current notification will be paused onscreen until the specified keyboard shortcut is pressed again</span><br><br><span class="ttdesc">This option will only be available when <span class="hl">Max Notifications</span> is set to 1</span>`,
+        notifycardshortcut: `Specify the keyboard shortcut used to expand the current notification into a "card" view or close an active notification card`,
+        notifycardclick: `Allow clicking the notification to expand into a "card" view or to close an active notification card by clicking the shortcut button<br><br><span class="ttdesc">Allowing notifications to accept mouse clicks while located above an active game may prevent clicks from being registered within the game window</span>`,
+        notifycardprogresslblfontcolor: "Set the color of the text label for total achievement progress within the notification card",
+        notifycardprogressnumfontcolor: "Set the color of the percentage for total achievement progress within the notification card",
+        notifycardshortcutbtncolor: "Set the background color of the shortcut button within the notification card",
+        notifycardshortcutbtnkeycolor: "Set the background color of the keyboard keys displayed inside the shortcut button within the notification card",
+        notifycardshortcutbtnfontcolor: "Set the font color of the keyboard keys displayed inside the shortcut button within the notification card",
+        notifycardcustomkeys: "Override the keyboard keys displayed in the notification card with custom images",
+        notifycardcombolen: "Set the number of images to be displayed in place of the default keyboard keys in the notification card",
+        notifycardkeyimg1: "Load an image file to display as the first key in the notification card",
+        notifycardkeyimg2: "Load an image file to display as the second key in the notification card",
+        notifycardkeyimg3: "Load an image file to display as the third key in the notification card"
     },
     update: {
         updateavailable: "Update available",
@@ -1030,6 +1082,43 @@ export const translations = {
                 `The <span class="hl">URL</span> of the <span class="hl">game page</span> on the RetroAchievements site - it will be the number listed after <span class="hl">game/</span>: <code class="helpcode">https://retroachievements.org/game/<span class="hl">10003</span></code>`
             ],
             radefault: "Set as default for RetroAchievements"
+        }
+    },
+    raconnection: {
+        title: "Test Connection",
+        success: {
+            title: "Connected",
+            sub: "Successfully connected to RetroAchievements."
+        },
+        failure: {
+            title: "Not connected",
+            sub: "Unable to connect to the RetroAchievements API.",
+            reason: {
+                credentials: {
+                    title: "Credentials error",
+                    sub: "Both a RetroAchievements username and API Key must be provided."
+                },
+                decrypt: {
+                    title: "Decryption failure",
+                    sub: "Unable to decrypt the RetroAchievements API Key stored on disk. Please re-enter your RetroAchievements API Key."
+                },
+                auth: {
+                    title: "Authorisation error",
+                    sub: "Unable to reach RetroAchievements with the provided credentials. Please check your RetroAchievements username/API Key."
+                },
+                user: {
+                    title: "User not found",
+                    sub: `No RetroAchievements user matching "$rauser" was found. Please check your RetroAchievements username.`
+                },
+                network: {
+                    title: "Network error",
+                    sub: "Unable to reach RetroAchievements. Please check your internet connection and try again."
+                },
+                server: {
+                    title: "Server error",
+                    sub: "Unable to connect to RetroAchievements due to a server error. Please try again later."
+                }
+            }
         }
     }
 }

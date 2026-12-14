@@ -1239,6 +1239,7 @@ export const listeners = {
             win.setSize(Math.round(width),Math.round(height))
 
             !isextwin && win.setPosition(Math.round(x as number),offscreenpx ?? Math.round(y as number))
+            gamescope.shownotify(win)
             istrackwin && win.show()
         }
 

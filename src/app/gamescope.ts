@@ -98,6 +98,7 @@ let host: BrowserWindow | null = null
 let hostready = false
 const attached = new Set<number>()
 const pending = new Map<number,any[]>() // Latest frame per window, held until the host page has loaded
+const readytoshow = new Set<number>() // Windows that have been sized/positioned and have content ready to show
 
 const sendframe = (id: number,...frame: any[]) => {
     if (!host || host.isDestroyed()) return
@@ -190,11 +191,11 @@ export const gamescope = {
         const { x: hostx, y: hosty } = target.getBounds()
 
         attached.add(id)
-        target.isVisible() || target.showInactive()
 
         win.webContents.setFrameRate(60)
-        win.webContents.on("paint",(event,dirty,image) => {
-            if (target.isDestroyed()) return
+        
+        win.webContents.on("paint",(event,_,image) => {
+            if (target.isDestroyed() || !readytoshow.has(id)) return
 
             const { width, height } = image.getSize()
             const { x, y } = win.getBounds()
@@ -208,13 +209,31 @@ export const gamescope = {
         win.webContents.once("did-finish-load",() => !ready && win.emit("ready-to-show"))
 
         win.once("closed",() => {
-            attached.delete(id)
-            pending.delete(id)
+            for (const set of [
+                attached,
+                pending,
+                readytoshow
+            ]) {
+                set.delete(id)
+            }
+            
             if (target.isDestroyed()) return
 
             target.webContents.send("remove",id)
             attached.size || target.hide() // Unmap the fullscreen overlay while no notifications are showing
         })
+    },
+    // Prevents frames from being drawn before content is ready
+    // Frames painted before `shownotify()` flash the default 800x600 `BrowserWindow`, centred on screen with a white background
+    shownotify: (win: BrowserWindow) => {
+        if (!gamescope.active || win.isDestroyed() || !attached.has(win.id)) return
+
+        readytoshow.add(win.id)
+
+        const target = gethost()
+        target.isVisible() || target.showInactive()
+
+        win.webContents.invalidate() // Only show frames at the intended size/position when ready to show
     },
     // The Decky plugin sets `SAN_STATUS_FILE` when launching SAN, and reads it to display the currently tracked game
     writestatus: () => {

@@ -108,7 +108,8 @@
             "icon": "img/sanlogo.png",
             "category": "Utility"
         },
-        "afterPack": "./afterpack.js"
+        "afterPack": "./afterpack.js",
+        "afterAllArtifactBuild": "./afterallartifactbuild.js"
     },
     "allowScripts": {
         "electron-winstaller@5.4.0": true

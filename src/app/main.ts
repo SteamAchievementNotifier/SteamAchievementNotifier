@@ -58,7 +58,8 @@ export const startmainprocess = async (starttime: string) => {
                 nodeIntegration: true,
                 contextIsolation: false,
                 backgroundThrottling: false,
-                webviewTag: true
+                webviewTag: true,
+                additionalArguments: gamescope.active ? ["--gamescopeui"] : []
             }
         })
     

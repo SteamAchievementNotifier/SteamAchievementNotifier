@@ -162,6 +162,8 @@ document.getElementById("settings")!.onclick = () => dialog.open({
     title: "settings"
 })
 
+document.body.toggleAttribute("gamescopeui",process.argv.includes("--gamescopeui"))
+
 let webview: Electron.WebviewTag | null = null
 let nopreview: HTMLSpanElement | null = null
 

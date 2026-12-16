@@ -2,6 +2,7 @@ import { app, BrowserWindow, BrowserWindowConstructorOptions, screen } from "ele
 import { execFileSync } from "child_process"
 import fs from "fs"
 import { log } from "./log"
+import { sanconfig } from "./config"
 
 declare interface TrackingStatus {
     appid: number,
@@ -241,16 +242,32 @@ export const gamescope = {
         if (!file) return
 
         try {
+            const { trophymode, setplat } = sanconfig.get().store
+
             // Written to a temp file first, so the plugin never reads a partially written file
             fs.writeFileSync(`${file}.tmp`,JSON.stringify({
                 tracking: tracking.steam ?? tracking.ra,
                 pid: process.pid,
                 testsignal: testsignal ? "SIGUSR2" : null,
-                updated: Date.now()
+                updated: Date.now(),
+                trophymode,
+                setplat
             }))
+            
             fs.renameSync(`${file}.tmp`,file)
         } catch (err) {
             log.write("WARN",`Unable to write status file "${file}": ${err instanceof Error ? err.message : err}`)
+        }
+    },
+    gettesttype: (): string | null => {
+        const file = process.env.SAN_TEST_FILE
+        if (!file) return null
+        
+        try {
+            const { type } = JSON.parse(fs.readFileSync(file,"utf-8"))
+            return typeof type === "string" ? type : null
+        } catch {
+            return null
         }
     },
     // Lets the Decky plugin trigger a test notification by signalling this process, which is much faster than launching a second instance with `--testnotify`

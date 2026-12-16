@@ -13,6 +13,8 @@ import decky
 # SAN itself detects gamescope and draws its notifications in a window marked with `STEAM_OVERLAY` (Steam's notification layer), so they are composited above the running game.
 
 SETTINGS_PATH = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "settings.json")
+TEST_PATH = os.path.join(decky.DECKY_PLUGIN_RUNTIME_DIR, "test.json")
+NOTIFY_TYPES = ("main", "semi", "rare", "set", "plat")
 # Written by this plugin: SAN's console output while launched from the plugin. Named distinctly from SAN's own `san.log` (in SAN's app data folder)
 LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san-decky-plugin.log")
 OLD_LOG_PATH = os.path.join(decky.DECKY_PLUGIN_LOG_DIR, "san-decky-plugin.old.log")
@@ -264,6 +266,7 @@ class Plugin:
         env.setdefault("HOME", decky.DECKY_USER_HOME)
         env.setdefault("XDG_CURRENT_DESKTOP", "gamescope")
         env["SAN_STATUS_FILE"] = STATUS_PATH
+        env["SAN_TEST_FILE"] = TEST_PATH
         return env
 
     def _gamemode_steam(self) -> dict:
@@ -453,7 +456,10 @@ class Plugin:
         return await self._stop()
 
     @_safe
-    async def test_notification(self) -> dict:
+    async def test_notification(self, type: str = "main") -> dict:
+        if type not in NOTIFY_TYPES:
+            type = "main"
+        
         sans = self._gamescope_sans()
         if not sans and not self._own_running():
             return {"ok": False, "message": "SAN is not running"}
@@ -464,6 +470,9 @@ class Plugin:
         pid = status.get("pid")
         if status.get("testsignal") == "SIGUSR2" and any(p["pid"] == pid for p in sans):
             try:
+                with open(f"{TEST_PATH}.tmp", "w") as f:
+                    json.dump({"type": type}, f)
+                os.replace(f"{TEST_PATH}.tmp", TEST_PATH)
                 os.kill(pid, signal.SIGUSR2)
                 return {"ok": True, "message": "Sent"}
             except ProcessLookupError:
@@ -474,7 +483,7 @@ class Plugin:
         appimage = (self.launched_appimage if self._own_running() else None) or (sans[0]["appimage"] if sans else None) or self._find_appimage()
         if not appimage:
             return {"ok": False, "message": self._missing_appimage_message()}
-        self._launch(appimage, self._gamemode_steam(), ["--testnotify"])
+        self._launch(appimage, self._gamemode_steam(), ["--testnotify", f"--testtype={type}"])
         return {"ok": True, "message": "Sent"}
 
     # ---- Lifecycle ----

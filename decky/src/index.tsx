@@ -1,8 +1,8 @@
-import { DialogButton, PanelSection, PanelSectionRow, ToggleField, staticClasses } from "@decky/ui"
+import { DialogButton, Focusable, NavEntryPositionPreferences, PanelSection, PanelSectionRow, ToggleField, staticClasses } from "@decky/ui"
 import { callable, definePlugin, openFilePicker, toaster } from "@decky/api"
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react"
-import { FaBell, FaFolderOpen, FaGamepad, FaPlay, FaStop, FaTrophy } from "react-icons/fa"
-import { santextlogo } from "./logo"
+import { FaBell, FaFolderOpen, FaGamepad, FaPlay, FaStop } from "react-icons/fa"
+import { santextlogo, sanlogo, santrophy } from "./logo"
 import { titilliumweb } from "./font"
 
 type Tracking = {
@@ -26,16 +26,19 @@ type Status = {
     plugin_version: string | null,
     tracking: Tracking | null,
     autostart: boolean,
-    home: string
+    home: string,
+    trophymode: boolean,
+    setplat: boolean
 }
 type Result = { ok: boolean, message: string }
 type Action = "start" | "stop" | "test" | "choose"
+type NotifyType = "main" | "semi" | "rare" | "set" | "plat"
 
 const getStatus = callable<[], Status>("get_status")
 const setAutostart = callable<[value: boolean], boolean>("set_autostart")
 const start = callable<[], Result>("start")
 const stop = callable<[], Result>("stop")
-const testNotification = callable<[], Result>("test_notification")
+const testNotification = callable<[type: NotifyType], Result>("test_notification")
 const setAppimage = callable<[path: string], Result>("set_appimage")
 
 const toast = (body: string) => toaster.toast({ title: "Steam Achievement Notifier", body })
@@ -94,6 +97,9 @@ const css = `
 .san-btn.san-bar { min-width: 0; border: none; text-transform: uppercase; letter-spacing: 0.02em; transition: filter 0.2s, box-shadow 0.2s; }
 .san-btn.san-bar.gpfocus, .san-btn.san-bar:hover { filter: brightness(1.18); box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.35) !important; }
 .san-btn.san-bar[disabled], .san-btn.san-bar.Disabled { opacity: 0.45; filter: none; box-shadow: none !important; }
+.san-tab { position: relative; }
+.san-tab.gpfocus { z-index: 1; filter: brightness(1.18); box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.35) !important; }
+.san-tab.gpfocus[aria-pressed="true"] { box-shadow: inset 0 0 0 2px ${san.primary}, 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.35) !important; }
 .san-btn.san-secondary { background: rgba(255, 255, 255, 0.08); }
 .san-note { font-size: 12px; line-height: 16px; color: ${san.muted}; word-break: break-word; margin-top: 6px; }
 .san-track { height: 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.35); overflow: hidden; margin: 8px 0 4px; }
@@ -135,7 +141,7 @@ const barbutton = (secondary?: boolean): CSSProperties => ({
 })
 
 // A SAN-style gradient bar button, built on `DialogButton` so it works with controller navigation
-const SanButton = ({ icon, label, onClick, disabled, secondary }: { icon: ReactNode, label: string, onClick: () => void, disabled?: boolean, secondary?: boolean }) => (
+const SANButton = ({ icon, label, onClick, disabled, secondary }: { icon: ReactNode, label: string, onClick: () => void, disabled?: boolean, secondary?: boolean }) => (
     <DialogButton className={`san-bar san-btn${secondary ? " san-secondary" : ""}`} style={barbutton(secondary)} disabled={disabled} onClick={onClick}>
         <span className="san-icon">{icon}</span>
         <span className="san-label">{label}</span>
@@ -213,9 +219,35 @@ const GameBar = ({ tracking, external }: { tracking: Tracking | null, external: 
     )
 }
 
+const settypetabstyle = (selected: boolean,start: boolean,end: boolean): CSSProperties => ({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 0,
+    minHeight: "2.5em",
+    margin: 0,
+    padding: "0.5em 0",
+    border: "none",
+    borderRadius: `${start ? san.radius : 0} ${end ? san.radius : 0} ${end ? san.radius : 0} ${start ? san.radius : 0}`,
+    background: selected ? "#fff" : san.gradient,
+    opacity: 1,
+    transition: "background 0.2s"
+})
+
+const SANTabs = ({ tabs, selected, onSelect }: { tabs: { id: NotifyType, src: string }[], selected: NotifyType, onSelect: (id: NotifyType) => void }) => (
+    <Focusable flow-children="horizontal" navEntryPreferPosition={NavEntryPositionPreferences.PREFERRED_CHILD} style={{ display: "grid", gridTemplateColumns: `repeat(${tabs.length},1fr)`, width: "100%", margin: "0.5em 0" }}>
+        {tabs.map(({ id, src },i) => (
+            <DialogButton key={id} className="san-tab" aria-pressed={selected === id} preferredFocus={selected === id} onGamepadFocus={() => onSelect(id)} onClick={() => onSelect(id)} style={settypetabstyle(selected === id,i === 0,i === tabs.length - 1)}>
+                <img src={src} style={{ width: "1.5em", height: "1.5em", objectFit: "contain" }} />
+            </DialogButton>
+        ))}
+    </Focusable>
+)
+
 const Content = () => {
     const [status, setStatus] = useState<Status | null>(null)
     const [action, setAction] = useState<Action | null>(null) // The action in progress, shown on its button
+    const [selectedType, setSelectedType] = useState<NotifyType>("main")
     const latest = useRef(0) // Only the newest request's response is applied, so a slow response can't overwrite a newer status
 
     const refresh = async () => {
@@ -272,6 +304,18 @@ const Content = () => {
 
     const busy = action !== null
     const choose = () => run("choose", () => chooseAppimage(status))
+    
+    const { trophymode, setplat } = status
+    
+    const tabs: { id: NotifyType, src: string }[] = [
+        { id: "main", src: santrophy[trophymode ? "bronze" : "main"] },
+        ...(trophymode ? [{ id: "semi" as const, src: santrophy.semi }] : []),
+        { id: "rare", src: santrophy.rare },
+        ...(setplat ? [{ id: "set" as const, src: santrophy.set }] : []),
+        { id: "plat", src: santrophy.plat }
+    ]
+    
+    const type = tabs.some(tab => tab.id === selectedType) ? selectedType : "main" // Falls back if the selected tab disappears
 
     return (
         <div className="san-panel">
@@ -291,9 +335,9 @@ const Content = () => {
             <PanelSection title="Controls">
                 <PanelSectionRow>
                     {needsAppimage(status) ? (
-                        <SanButton icon={<FaFolderOpen />} label={action === "choose" ? "Choosing..." : "Choose AppImage..."} disabled={busy} onClick={choose} />
+                        <SANButton icon={<FaFolderOpen />} label={action === "choose" ? "Choosing..." : "Choose AppImage..."} disabled={busy} onClick={choose} />
                     ) : (
-                        <SanButton
+                        <SANButton
                             icon={status.running ? <FaStop /> : <FaPlay />}
                             label={action === "start" ? "Starting..." : action === "stop" ? "Stopping..." : status.running ? "Stop" : "Start"}
                             disabled={busy || (!status.running && !status.gamemode)}
@@ -302,11 +346,14 @@ const Content = () => {
                     )}
                 </PanelSectionRow>
                 <PanelSectionRow>
-                    <SanButton
+                    <SANTabs tabs={tabs} selected={type} onSelect={setSelectedType} />
+                </PanelSectionRow>
+                <PanelSectionRow>
+                    <SANButton
                         icon={<FaBell />}
                         label={action === "test" ? "Sending..." : "Show Test Notification"}
                         disabled={busy || !status.running || !status.ready}
-                        onClick={() => run("test", testNotification)}
+                        onClick={() => run("test",() => testNotification(type))}
                     />
                 </PanelSectionRow>
             </PanelSection>
@@ -327,7 +374,7 @@ const Content = () => {
                     />
                 </PanelSectionRow>
                 <PanelSectionRow>
-                    <SanButton icon={<FaFolderOpen />} label={action === "choose" ? "Applying..." : "Choose AppImage..."} disabled={busy} onClick={choose} secondary />
+                    <SANButton icon={<FaFolderOpen />} label={action === "choose" ? "Applying..." : "Choose AppImage..."} disabled={busy} onClick={choose} secondary />
                     <div className="san-note">
                         {!status.configured ? "No AppImage chosen" : status.configured_missing ? `${tidyPath(status.configured)} no longer exists` : tidyPath(status.configured)}
                     </div>
@@ -342,5 +389,9 @@ export default definePlugin(() => ({
     // Left empty: Decky's title row (with its back button) can't be removed, and the SAN logo at the top of the panel acts as the header instead
     titleView: <div className={staticClasses.Title} />,
     content: <Content />,
-    icon: <FaTrophy />
+        icon: (
+        <div style={{ width: "2em", height: "2em", display: "flex" }}>
+            <img src={sanlogo} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+        </div>
+    )
 }))

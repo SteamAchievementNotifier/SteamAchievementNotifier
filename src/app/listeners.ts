@@ -73,17 +73,19 @@ export const listeners = {
         sanconfig.get().store.logresourceusage && resourceusage.init()
 
         // Game Mode only: `--testnotify`/`SIGUSR2` allow a test notification to be triggered externally by the Decky plugin, as the main window can't be used
-        const testnotify = () => {
-            win.webContents.executeJavaScript(`document.getElementById("test")?.click()`)
-            .catch(err => log.write("WARN",`Unable to trigger test notification: ${err instanceof Error ? err.message : err}`))
+        const testtypes = ["main","semi","rare","plat","set"]
+        const testnotify = (type?: string | null) => {
+            if (type && testtypes.includes(type)) return win.webContents.send("shortcut",type as NotifyType)
+            
+            win.webContents.executeJavaScript(`document.getElementById("test")?.click()`).catch(err => log.write("WARN",`Unable to trigger test notification: ${err instanceof Error ? err.message : err}`))
         }
 
         app.on("second-instance",(event,argv) => {
-            if (gamescope.active && argv.includes("--testnotify")) return testnotify()
+            if (gamescope.active && argv.includes("--testnotify")) return testnotify(argv.find(arg => arg.startsWith("--testtype="))?.split("=")[1])
             !gamescope.active && win.show()
         })
 
-        gamescope.listentestsignal(testnotify)
+        gamescope.listentestsignal(() => testnotify(gamescope.gettesttype()))
 
         win.webContents.on("before-input-event",(event,input) => ((input.code === "Minus" || input.code === "Equal") && (input.control || input.meta)) && event.preventDefault()) // Prevent page zoom
 

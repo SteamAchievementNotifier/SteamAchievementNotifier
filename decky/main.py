@@ -311,7 +311,7 @@ class Plugin:
                 raise LaunchError(f"Unable to launch {name} ({err.strerror}). If it's on an SD card or USB drive, move it to ~/Applications")
 
     def _read_status(self) -> dict:
-        # Written by SAN when launched by the plugin: `{tracking, pid, testsignal, updated}`
+        # Written by SAN when launched by the plugin: `{tracking, pid, testsignal, updated, trophymode, setplat}`
         try:
             with open(STATUS_PATH) as f:
                 status = json.load(f)
@@ -388,6 +388,8 @@ class Plugin:
             "version": version.group(1) if version else None,
             "plugin_version": self.plugin_version,
             "tracking": status.get("tracking") if managed else None,
+            "trophymode": bool(status.get("trophymode", False)) if managed else False,
+            "setplat": bool(status.get("setplat", True)) if managed else True,
             "autostart": self.settings.get("autostart", True),
             "home": decky.DECKY_USER_HOME,
         }

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+__pycache__/
+# The root .gitignore ignores *.txt, but the font licence must ship with the plugin
+!LICENSE-TitilliumWeb.txt

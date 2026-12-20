@@ -25,9 +25,17 @@ let testsignal = false // Whether `SIGUSR2` triggers a test notification (see `g
 // - Narrower windows are drawn in Steam's notification layer, which is composited independently of the "external overlay" layer (`GAMESCOPE_EXTERNAL_OVERLAY`)
 //   used by `mangoapp` (Steam's Performance Overlay). Using the external overlay layer instead would hide notifications while the Performance Overlay is shown,
 //   as gamescope only draws one external overlay at a time, and always prefers `mangoapp`'s
-// The atom is set via `xprop` if available, otherwise via `libX11` using Python's `ctypes` (both ship with SteamOS).
+// Atoms are set via `xprop` if available, otherwise via `libX11` using Python's `ctypes` (both ship with SteamOS).
 
 const atom = "STEAM_OVERLAY"
+
+// Games aren't visible to `desktopCapturer` in Game Mode, so gamescope is asked for a screenshot instead, by setting this atom on the root window
+// Type 1 ("base_plane_only") captures the game without any overlays (incl. SAN's own notification, which is added to the screenshot separately)
+const ssatom = "GAMESCOPECTRL_REQUEST_SCREENSHOT"
+const sstype = 1
+const sspath = "/tmp/gamescope.png" // Hardcoded in gamescope
+const pngsignature = Buffer.from("89504e470d0a1a0a","hex")
+const pngend = Buffer.from("0000000049454e44ae426082","hex") // `IEND` chunk, which is always last in a complete PNG
 
 const pyscript = `
 import ctypes, sys
@@ -41,9 +49,12 @@ x.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
 x.XCloseDisplay.argtypes = [ctypes.c_void_p]
 d = x.XOpenDisplay(None)
 if not d: sys.exit("Unable to open X display")
-val = (ctypes.c_long * 1)(1)
+x.XDefaultRootWindow.restype = ctypes.c_ulong
+x.XDefaultRootWindow.argtypes = [ctypes.c_void_p]
+win = x.XDefaultRootWindow(d) if sys.argv[1] == "root" else int(sys.argv[1])
+val = (ctypes.c_long * 1)(int(sys.argv[3]))
 # XA_CARDINAL = 6, PropModeReplace = 0
-x.XChangeProperty(d, int(sys.argv[1]), x.XInternAtom(d, b"${atom}", 0), 6, 32, 0, val, 1)
+x.XChangeProperty(d, win, x.XInternAtom(d, sys.argv[2].encode(), 0), 6, 32, 0, val, 1)
 x.XSync(d, 0)
 x.XCloseDisplay(d)
 `
@@ -94,6 +105,49 @@ const hosthtml = `<!DOCTYPE html>
         </script>
     </body>
 </html>`
+
+// Sets a CARDINAL atom on a window, or on the root window
+const setatom = (win: number | "root",name: string,value: number): boolean => {
+    const setters: [string,string[]][] = [
+        ["xprop",[...(win === "root" ? ["-root"] : ["-id",`${win}`]),"-f",name,"32c","-set",name,`${value}`]],
+        ["python3",["-c",pyscript,`${win}`,name,`${value}`]]
+    ]
+
+    for (const [cmd,args] of setters) {
+        try {
+            execFileSync(cmd,args,{ timeout: 2000, stdio: "pipe" })
+            return true
+        } catch (err) {
+            log.write("WARN",`Unable to set "${name}" on window ${win} via "${cmd}": ${err instanceof Error ? err.message : err}`)
+        }
+    }
+
+    return false
+}
+
+const capture = async (dest: string,timeout = 4000,interval = 50) => {
+    fs.rmSync(sspath,{ force: true }) // Ensures a previous screenshot can't be mistaken for the new one
+    if (!setatom("root",ssatom,sstype)) throw new Error(`Unable to request a screenshot from gamescope`)
+
+    const max = Date.now() + timeout
+
+    while (Date.now() < max) {
+        await new Promise(resolve => setTimeout(resolve,interval))
+
+        try {
+            const png = fs.readFileSync(sspath)
+            if (!png.subarray(0,pngsignature.length).equals(pngsignature) || !png.subarray(-pngend.length).equals(pngend)) continue // Still being written
+
+            return fs.writeFileSync(dest,png)
+        } catch (err) {
+            if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err
+        }
+    }
+
+    throw new Error(`gamescope did not write a screenshot to "${sspath}" within ${timeout}ms`)
+}
+
+let lastcapture: Promise<void> = Promise.resolve()
 
 let host: BrowserWindow | null = null
 let hostready = false
@@ -160,22 +214,16 @@ export const gamescope = {
         if (!gamescope.active || win.isDestroyed()) return false
 
         const xid = gamescope.xid(win)
-        const setters: [string,string[]][] = [
-            ["xprop",["-id",`${xid}`,"-f",atom,"32c","-set",atom,"1"]],
-            ["python3",["-c",pyscript,`${xid}`]]
-        ]
-
-        for (const [cmd,args] of setters) {
-            try {
-                execFileSync(cmd,args,{ timeout: 2000, stdio: "pipe" })
-                return true
-            } catch (err) {
-                log.write("WARN",`Unable to set "${atom}" on window ${xid} via "${cmd}": ${err instanceof Error ? err.message : err}`)
-            }
-        }
+        if (setatom(xid,atom,1)) return true
 
         log.write("ERROR",`Unable to set "${atom}" on window ${xid} - notifications will not be visible in Game Mode`)
         return false
+    },
+    // Writes a PNG of the game (without overlays) to `dest`. Requests run one at a time, as gamescope always writes to the same file
+    screenshot: (dest: string): Promise<void> => {
+        const current = lastcapture.then(() => capture(dest))
+        lastcapture = current.catch(() => {})
+        return current
     },
     // Window options for a notification window under gamescope: rendered offscreen, then drawn by the host via `attach()`
     options: (options: BrowserWindowConstructorOptions): BrowserWindowConstructorOptions => !gamescope.active ? options : {

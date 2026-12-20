@@ -3,6 +3,7 @@ import path from "path"
 import fs from "fs"
 import { sanconfig } from "./config"
 import { log } from "./log"
+import { gamescope } from "./gamescope"
 import { __root, sanhelper } from "./sanhelper"
 
 const invalidexes = ["steam","steamwebhelper"].flatMap(exe => [exe,`${exe}.exe`])
@@ -155,7 +156,9 @@ export const screenshot = {
 
             sswins.has(notify.id) && sswins.delete(notify.id)
 
-            ipcMain.once(`${notify.id}`,() => screenshot.checkwindowtitle(notify.ra ? "screen" : config.get("ssmode"),notify))
+            const configmode: "screen" | "window" = gamescope.active ? "screen" : config.get("ssmode") // In Game Mode, gamescope always captures the game itself
+
+            ipcMain.once(`${notify.id}`,() => screenshot.checkwindowtitle(notify.ra ? "screen" : configmode,notify))
 
             const delay = config.get("ssdelay")
             const srcpath = screenshot.srcpath(notify.id)
@@ -167,7 +170,7 @@ export const screenshot = {
 
             const sswin = sswins.get(notify.id)!
 
-            if (worker && config.get("ssmode") === "window" && !notify.ra) {
+            if (worker && configmode === "window" && !notify.ra) {
                 const focusedwin = appid ? sanhelper.getfocusedwin : null
                 const isgamewin = !!focusedwin && focusedwin.width > 0 && focusedwin.height > 0 && !screenshot.isinvalidwin(focusedwin.path)
                 
@@ -188,7 +191,7 @@ export const screenshot = {
                 })
             }
 
-            notify.ra && config.get("ssmode") === "window" && log.write("WARN",`Unable to use "window" mode for screenshot for RetroAchievements emulators - defaulting to "screen" mode...`)
+            notify.ra && configmode === "window" && log.write("WARN",`Unable to use "window" mode for screenshot for RetroAchievements emulators - defaulting to "screen" mode...`)
 
             // Fall back to provided "screen" src if no monitor is assigned when config.ssmode === "window"
             if (sswin.src === -1) {
@@ -201,7 +204,7 @@ export const screenshot = {
             const { monitor } = screenshot.monitor(sswin.src)
             if (!monitor) return log.write("ERROR",`Error configuring screenshot src: Could not locate monitor with id ${config.get("monitor")}, and no primary fallback found.\n\n${JSON.stringify(config.get("monitors"))}`)
 
-            const ssmode: "screen" | "window" = !notify.ra && config.get("ssmode") === "window" && sswin.windowtitle ? "window" : "screen"
+            const ssmode: "screen" | "window" = !notify.ra && configmode === "window" && sswin.windowtitle ? "window" : "screen"
             log.write("INFO",`Using "${ssmode}" mode for Screenshot (ssmode: "${config.get("ssmode")}" | windowtitle: "${sswin.windowtitle}")`)
 
             const { id, label } = monitor
@@ -277,6 +280,22 @@ export const screenshot = {
         const sswin = sswins.get(notify.id)
         if (!sswin) return log.write("WARN",`"sswin" not found for ID ${notify.id}`)
         
+        if (gamescope.active) {
+            sswin.capturing = true
+
+            try {
+                await gamescope.screenshot(srcpath)
+                log.write("INFO",`gamescope screenshot for ID ${notify.id} written successfully`)
+            } catch (err) {
+                log.write("ERROR",err as Error)
+                return screenshot.clearsswin(notify.id)
+            } finally {
+                sswin.capturing = false
+            }
+
+            return
+        }
+
         if (config.get("hdrmode")) {
             let area: [number,number,number,number] | undefined
             
@@ -518,7 +537,8 @@ export const screenshot = {
                     webviewTag: true,
                     additionalArguments: [
                         `--notifyid=${notify.id}`,
-                        `--sstype=${type}`
+                        `--sstype=${type}`,
+                        ...(gamescope.active ? ["--gamescopeui"] : [])
                     ]
                 }
             })

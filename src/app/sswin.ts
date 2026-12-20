@@ -39,6 +39,7 @@ const setnotifypos = (customisation: Customisation) => {
 ipcRenderer.once(`src_${notifyid}`,(event,path: string) => {
     try {
         const img = document.getElementById("ss")! as HTMLImageElement
+        process.argv.includes("--gamescopeui") && Object.assign(img.style,{ objectFit: "contain", backgroundColor: "black" }) // gamescope captures at the game's resolution, which may not match the screen's aspect ratio
         img.src = path
 
         checkreadystate(img,`src_${notifyid}`)

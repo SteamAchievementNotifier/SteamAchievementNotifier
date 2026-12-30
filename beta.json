@@ -58,5 +58,6 @@
     "extraMetadata": {
         "beta": true
     },
-    "afterPack": "./afterpack.js"
+    "afterPack": "./afterpack.js",
+    "afterAllArtifactBuild": "./afterallartifactbuild.js"
 }

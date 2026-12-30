@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Innstillinger > Utviklerverktøy > Generelt > Logg til fil</span> må være aktivert og konfigurert med følgende innstillinger:
                     <br>

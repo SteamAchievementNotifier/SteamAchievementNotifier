@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Impostazioni > Strumenti per sviluppatori > Generale > Registra su file</span> deve essere abilitato e configurato con le seguenti impostazioni:
                     <br>

@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Settings > Developer Tools > General > Log to File</span> ต้องเปิดใช้งานและกำหนดค่าด้วยการตั้งค่าดังต่อไปนี้:
                     <br>

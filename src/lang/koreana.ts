@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > 설정 > 개발자 도구 > 일반 > 파일에 로그 기록</span> 옵션이 활성화되어 있으며, 다음 설정으로 구성되어야 합니다:
                     <br>

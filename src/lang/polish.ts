@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Ustawienia > Narzędzia deweloperskie > Ogólne > Zapisuj do pliku</span> musi być włączone i skonfigurowane z następującymi ustawieniami:
                     <br>

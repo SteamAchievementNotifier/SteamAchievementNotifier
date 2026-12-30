@@ -132,7 +132,7 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
     try {
         window.localised.clear()
     
-        const { steam3id, steam64id, personaname } = user
+        const { steam3id, personaname } = user
         const { appid, gamename, pollrate, noiconcache } = appinfo
 
         // Handles game exits/AppID changes if `UserGameStats_<steam3id>_<appid>.bin` cannot be found and triggers early return

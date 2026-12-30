@@ -163,8 +163,8 @@ export const sanachievement = {
         return name?.[lang] ?? name?.english ?? `Set ${groupid}`
     },
     getcompletedsets: (live: Achievement[],unlocked: Achievement[]) => {
-        const setids = new Set(live.map(achievement => achievement.setid).filter(id => id !== undefined))
-        if (setids.size < 2) return [] // 0-1 Sets: Trigger normal 100% notification
+        const setids = new Set(live.map(achievement => achievement.setid ?? 0))
+        if (setids.size < 2) return []
         
         const unlockset = new Set(unlocked.filter(achievement => achievement.unlocked && achievement.setid !== undefined).map(achievement => achievement.setid!))
         return [...unlockset].filter(id => live.filter(achievement => achievement.setid === id).every(achievement => achievement.unlocked))

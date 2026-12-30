@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Setări > Instrumente pentru dezvoltatori > General > Înregistrare în fișier</span> trebuie să fie activată și configurată cu următoarele setări:
                     <br>

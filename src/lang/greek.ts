@@ -137,7 +137,7 @@ export const translations = {
                 </div>
             </details>`,
             `<details>
-                <summary id="dolphin">PPSSPP</summary>
+                <summary id="ppsspp">PPSSPP</summary>
                 <div>
                     <span class="hl">PPSSPP > Ρυθμίσεις > Εργαλεία προγραμματιστή > Γενικά > Καταγραφή σε αρχείο</span> πρέπει να είναι ενεργοποιημένο και ρυθμισμένο με τις ακόλουθες ρυθμίσεις:
                     <br>

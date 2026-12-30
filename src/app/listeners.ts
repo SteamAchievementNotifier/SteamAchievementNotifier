@@ -369,6 +369,8 @@ export const listeners = {
         ipcMain.on("gameid",(event,workerinfo: WorkerInfo) => gameid = updategameinfo(workerinfo,!sanconfig.get().store.raui))
 
         ipcMain.on("nostats",(event,workerinfo: WorkerInfo) => {
+            appid = workerinfo.appid
+
             gamedisplaystate.steam = {
                 ...gamedisplaystate.steam,
                 gamename: workerinfo.gamename || `AppID ${workerinfo.appid}`,

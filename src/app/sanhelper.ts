@@ -70,6 +70,11 @@ export const sanhelper = {
     // `process.env.npm_package_version` is not available in the Renderer on build
     get semver(): string | undefined { return sanhelper.devmode ? process.env.npm_package_version! : (process.type === "renderer" ? ipcRenderer.sendSync("version") : app.getVersion()) },
     get version(): string { return `${semver.major(sanhelper.semver ?? "0.0.0")}.${semver.minor(sanhelper.semver ?? "0.0.0")}` },
+    // Portable mode is enabled when `portable.txt` exists in the app folder
+    get portabledir(): string | undefined {
+        const appdir = path.dirname(process.execPath)
+        return fs.existsSync(path.join(appdir,"portable.txt")) ? appdir : undefined
+    },
     get appdata(): string { return path.join(process.platform === "linux" ? path.join(process.env.HOME!,".local","share") : process.env.localappdata!,`Steam Achievement Notifier (V${sanhelper.version})${sanhelper.devmode ? " [DEVMODE]" : ""}`) },
     get temp(): string { return sanhelper.devmode ? path.join(__root,"temp") : (process.platform === "linux" ? path.join(sanhelper.appdata,"resources","temp") : path.join(__root,"..","temp")) },
     get icon(): string {
